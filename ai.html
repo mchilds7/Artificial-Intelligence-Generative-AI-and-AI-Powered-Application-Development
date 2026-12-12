@@ -275,6 +275,49 @@
   .slider-row input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--cobalt); }
   .warn { border-left: 5px solid var(--bad); background: #fbe5e3; border-radius: 8px; padding: .7rem 1rem; font-size: 1rem; max-width: 70ch; }
 
+  /* ---------- Part 3 ---------- */
+  .selected { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+  .selected a { display: inline-block; text-decoration: none; font: 600 .95rem var(--head); background: var(--sky); color: var(--ink); border-radius: 999px; padding: .3rem .9rem; }
+  .selected a:hover { background: var(--cobalt); color: #fff; }
+  .notice { background: var(--amber-bg); border-left: 5px solid var(--amber); border-radius: 8px; padding: .8rem 1rem; font-size: 1rem; max-width: 70ch; margin: 1rem 0; }
+
+  .toolcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem 1.5rem; margin: 1.75rem 0; }
+  .toolcard header { margin-bottom: .75rem; }
+  .toolcard header h3 { font-size: 1.8rem; font-weight: 800; margin: 0 0 .25rem; }
+  .toolcard .by { margin: 0; color: var(--muted); font-size: 1rem; }
+  .badge { font: 700 .8rem var(--head); background: var(--cobalt); color: #fff; border-radius: 4px; padding: .1rem .5rem; margin-left: .4rem; vertical-align: 1px; }
+  .toolcard h4 { font-family: var(--head); font-size: 1.05rem; margin: 1.1rem 0 .3rem; color: var(--cobalt-dark); }
+  .toolcard p { font-size: 1.05rem; }
+  .toolcard ul { margin: 0 0 .5rem; padding-left: 1.2rem; max-width: 70ch; }
+  .toolcard li { margin-bottom: .3rem; font-size: 1.05rem; }
+  .tgrid { display: grid; gap: 0 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .tgrid { grid-template-columns: 1fr 1fr; } }
+  .proscons { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: .5rem; }
+  @media (min-width: 720px) { .proscons { grid-template-columns: 1fr 1fr; } }
+  .proscons > div { background: #fff; border-radius: 8px; padding: .2rem 1rem .8rem; }
+  .proscons .pros { border-top: 5px solid var(--good); }
+  .proscons .cons { border-top: 5px solid var(--bad); }
+  .proscons h4 { margin-top: .8rem; }
+  .myuse { margin-top: 1.1rem; border: 2px dashed var(--amber); background: #fffaf0; border-radius: 8px; padding: .3rem 1rem .8rem; }
+  .myuse h4 { color: var(--amber); }
+  .myuse p { margin: 0 0 .4rem; font-size: 1rem; }
+  .fill { background: #ffec99; padding: 0 .25rem; border-radius: 3px; }
+
+  #compare table { min-width: 980px; font-size: .95rem; }
+  #compare tbody th { width: auto; min-width: 8.5rem; position: sticky; left: 0; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+  #compare thead th:first-child { position: sticky; left: 0; z-index: 1; }
+  .catrow th, .catrow td { background: var(--sky); font-family: var(--head); font-weight: 700; font-size: .85rem; padding: .3rem .9rem; }
+
+  .picker { background: var(--ink); color: #eef2fb; border-radius: 12px; padding: 1.25rem 1.5rem; margin-top: 2rem; }
+  .picker h3 { color: #fff; margin: 0 0 .5rem; font-size: 1.3rem; }
+  .picker label { font-family: var(--head); font-weight: 700; display: block; margin-bottom: .35rem; }
+  .picker select { font: inherit; font-size: 1rem; padding: .55rem .75rem; border-radius: 6px; border: 2px solid #3a4a6b; background: #0e1830; color: #fff; width: 100%; max-width: 28rem; }
+  .picker select:focus-visible { outline: 3px solid #8fb0ff; }
+  #pickOut { margin-top: 1rem; background: #fff; color: var(--ink); border-radius: 8px; padding: .8rem 1rem; max-width: 60ch; min-height: 3.5rem; }
+  #pickOut b { font-family: var(--head); }
+  #pickOut p { margin: 0 0 .4rem; font-size: 1.02rem; }
+  #pickOut p:last-child { margin-bottom: 0; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
@@ -311,7 +354,17 @@
       <li><a href="#genai-tech">2.3 Generative AI</a></li>
     </ol>
 
-    <!-- PART 3+ NAV LINKS GO HERE -->
+    <h2>Part 3: AI tools</h2>
+    <ol id="toc3">
+      <li><a href="#tools-chat">3.1 Chatbots and LLMs</a></li>
+      <li><a href="#tools-code">3.2 Programming assistants</a></li>
+      <li><a href="#tools-image">3.3 Image generation</a></li>
+      <li><a href="#tools-video">3.4 Video generation</a></li>
+      <li><a href="#tools-productivity">3.5 Presentations and productivity</a></li>
+      <li><a href="#compare">Comparison table</a></li>
+    </ol>
+
+    <!-- PART 4+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -915,7 +968,373 @@
       </div>
     </section>
 
-    <!-- PART 3+ SECTIONS GO HERE -->
+    <!-- ===================== PART 3 ===================== -->
+    <header class="partbanner">
+      <h2>Part 3. AI Tools Exploration and Comparison</h2>
+      <p>This part looks at eight real AI tools, two or fewer per category, covering all five categories from the assignment. Each tool is described by its purpose, features, how it works, uses, strengths, and limits, followed by a side-by-side comparison.</p>
+      <ul class="selected" aria-label="The eight selected tools">
+        <li><a href="#tool-chatgpt">ChatGPT</a></li>
+        <li><a href="#tool-gemini">Google Gemini</a></li>
+        <li><a href="#tool-copilot">GitHub Copilot</a></li>
+        <li><a href="#tool-antigravity">Google Antigravity</a></li>
+        <li><a href="#tool-midjourney">Midjourney</a></li>
+        <li><a href="#tool-runway">Runway</a></li>
+        <li><a href="#tool-notebooklm">NotebookLM</a></li>
+        <li><a href="#tool-gamma">Gamma</a></li>
+      </ul>
+      <p class="notice">AI products change fast. The descriptions below were checked in December 2026 against company announcements and news coverage. Plans, limits, and prices change often, so confirm details on each tool's official site before relying on them.</p>
+    </header>
+
+    <!-- ========== 3.1 CHATBOTS ========== -->
+    <section class="concept" id="tools-chat" aria-labelledby="h-chat">
+      <h2 id="h-chat">3.1 AI Chatbots and Large Language Models</h2>
+      <p class="definition">AI chatbots let you work with a large language model through conversation, asking questions, giving instructions, and refining the answers.</p>
+
+      <article class="toolcard" id="tool-chatgpt" aria-labelledby="n-chatgpt">
+        <header><h3 id="n-chatgpt">ChatGPT</h3><p class="by">Made by OpenAI <span class="badge">Chatbot / LLM</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>A general-purpose AI assistant for writing, learning, analysis, problem solving, and increasingly for carrying out multi-step tasks on your behalf.</p></div>
+          <div><h4>How it works</h4><p>It runs on OpenAI's GPT family of large language models, which were trained on huge amounts of text and then refined using human feedback to follow instructions. For each reply the model predicts text token by token. It can also call tools, such as web search, file analysis, or an image model, and fold the results into its answer.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Text conversation plus voice conversation and image input.</li>
+          <li>Web search, file uploads, and data analysis.</li>
+          <li>Image generation inside the chat.</li>
+          <li>Connected apps, plugins, and a coding and task-automation experience called Codex.</li>
+          <li>Free and paid plans with different limits and model access.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Tutoring: explain a topic, then quiz you on it.</li>
+          <li>Drafting and editing emails, essays, and reports.</li>
+          <li>Summarizing documents and analyzing spreadsheets.</li>
+          <li>Helping debug and explain code.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Very versatile: one tool for many kinds of tasks.</li><li>Large ecosystem of features and integrations.</li><li>Handles text, voice, images, and files.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Can state wrong information confidently.</li><li>Models, features, and limits change often and depend on your plan.</li><li>Anything you type is shared with a company, so avoid private data.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> ask it to explain transformers to a high school student, then to write three quiz questions about the explanation.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[summarize the result or add a screenshot]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation, including anything you had to correct]</span></p>
+        </div>
+      </article>
+
+      <article class="toolcard" id="tool-gemini" aria-labelledby="n-gemini">
+        <header><h3 id="n-gemini">Google Gemini</h3><p class="by">Made by Google <span class="badge">Chatbot / LLM</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>Google's AI assistant, designed to work across text, images, audio, and video and to connect with the Google services you already use.</p></div>
+          <div><h4>How it works</h4><p>It is powered by Google's Gemini family of models, which were built to handle several kinds of data (text, images, audio, video) in one model rather than separate ones. It can pull in results from Google Search, and with your permission it can connect to apps such as Gmail, Calendar, and Maps to act on your information.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Multimodal chat: ask questions about photos, documents, and more.</li>
+          <li>Deep Research for longer, multi-source reports.</li>
+          <li>Voice conversations and connections to Google apps.</li>
+          <li>Desktop apps for Windows and macOS.</li>
+          <li>Agent-style features announced in 2026, with availability varying by plan and region.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Turning a photo of handwritten notes into a study guide.</li>
+          <li>Researching a topic and getting a structured report.</li>
+          <li>Planning schedules and events using your calendar and email.</li>
+          <li>Summarizing long documents or videos.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Strong multimodal abilities.</li><li>Tight integration with Google Workspace and Android.</li><li>Free tier available.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>The most advanced features are tied to paid Google AI plans.</li><li>Connecting it to your accounts means deciding what data to share.</li><li>Like any LLM, it can make mistakes.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> upload a photo of a diagram or page of notes and ask Gemini to turn it into a one-page summary with three key terms.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[summarize the result or add a screenshot]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== 3.2 PROGRAMMING ========== -->
+    <section class="concept" id="tools-code" aria-labelledby="h-code">
+      <h2 id="h-code">3.2 AI Programming Assistants</h2>
+      <p class="definition">AI programming assistants help write, explain, fix, and test code, from suggesting the next line to carrying out whole tasks across a project.</p>
+      <p class="notice">Cursor, one of the examples in the assignment, was renamed Grok Build on November 30, 2026, after SpaceX acquired it. I chose GitHub Copilot and Google Antigravity instead.</p>
+
+      <article class="toolcard" id="tool-copilot" aria-labelledby="n-copilot">
+        <header><h3 id="n-copilot">GitHub Copilot</h3><p class="by">Made by GitHub (Microsoft) <span class="badge">Programming assistant</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>An AI pair programmer that lives in your code editor and on GitHub, helping you write code faster and take on larger tasks with an agent.</p></div>
+          <div><h4>How it works</h4><p>Copilot sends your prompt along with context, such as the open file and project, to a large language model that has learned from large amounts of code. It returns suggestions or edits. In agent mode it works in a loop: it plans, edits files, runs commands, reads errors, and tries again. A separate coding agent can take a GitHub issue, work in the background, and submit a pull request.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Code completion as you type.</li>
+          <li>Chat for questions about your code.</li>
+          <li>Agent mode for multi-file changes inside the editor.</li>
+          <li>A coding agent that opens pull requests from assigned issues.</li>
+          <li>Works in VS Code, Visual Studio, JetBrains IDEs, and more, with a choice of underlying models.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Writing repetitive boilerplate and unit tests.</li>
+          <li>Explaining unfamiliar or legacy code.</li>
+          <li>Fixing bugs from error messages.</li>
+          <li>Drafting documentation and reviewing changes.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Works inside the editor and platform developers already use.</li><li>Pull-request workflow keeps AI changes visible and reviewable.</li><li>Supports many editors and languages.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Suggestions can be wrong, outdated, or insecure, so all code needs review.</li><li>Heavier agent use is limited by plan allowances.</li><li>Relies on the quality of your prompts and project context.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> in VS Code, ask Copilot to add a dark-mode toggle to a small JavaScript page, then read and test every change it makes.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[describe the code it wrote or add a screenshot]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[did it run correctly? what did you fix?]</span></p>
+        </div>
+      </article>
+
+      <article class="toolcard" id="tool-antigravity" aria-labelledby="n-antigravity">
+        <header><h3 id="n-antigravity">Google Antigravity</h3><p class="by">Made by Google <span class="badge">Programming assistant</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>An agent-first development platform where you hand tasks to AI agents and review their work, rather than writing every line yourself.</p></div>
+          <div><h4>How it works</h4><p>Antigravity pairs a familiar code editor with a Manager view for running several agents at once. Each agent, powered by Google's Gemini models, can plan a task and then use the editor, the terminal, and a web browser to carry it out and test it. Instead of long logs, agents produce Artifacts such as task lists, plans, screenshots, and browser recordings that you review and comment on.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Editor view with tab completion and inline commands.</li>
+          <li>Manager view to start, watch, and coordinate multiple agents.</li>
+          <li>Agents that control the browser to test what they build.</li>
+          <li>Artifacts you can comment on while the agent keeps working.</li>
+          <li>Now also built into the Gemini app on macOS.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Building a small web app from a written description.</li>
+          <li>Making and checking user-interface changes in a live browser.</li>
+          <li>Reproducing a bug, writing a test, and proposing a fix.</li>
+          <li>Running long background tasks while you work on something else.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Artifacts make agent work easier to verify than raw logs.</li><li>Agents can test their own work in a real browser.</li><li>Parallel agents save time on separate tasks.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>A newer platform that is still evolving quickly.</li><li>Autonomy means mistakes can spread if you do not review carefully.</li><li>Usage limits and plans may change; check current terms.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> ask the agent to build a simple to-do list web page, open it in the browser, and show you screenshots as proof it works.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[describe the Artifacts and the result or add a screenshot]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== 3.3 IMAGE ========== -->
+    <section class="concept" id="tools-image" aria-labelledby="h-image">
+      <h2 id="h-image">3.3 AI Image Generation</h2>
+      <p class="definition">Image generators create pictures from a written description, usually with diffusion models like the one illustrated in Part 2.</p>
+
+      <article class="toolcard" id="tool-midjourney" aria-labelledby="n-midjourney">
+        <header><h3 id="n-midjourney">Midjourney</h3><p class="by">Made by Midjourney, Inc. <span class="badge">Image generation</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>Creating high-quality, artistic images from text prompts, popular with designers, illustrators, and hobbyists.</p></div>
+          <div><h4>How it works</h4><p>Midjourney uses a diffusion model: it starts from random noise and removes it step by step, guided by your prompt, until an image appears. It typically returns several candidates, and you pick one to vary, upscale, or refine. New model versions are released regularly.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Text-to-image with adjustable settings for style, aspect ratio, and detail.</li>
+          <li>Variations and upscaling of a chosen result.</li>
+          <li>Personalization and style references to keep a consistent look.</li>
+          <li>An "Animate" option that turns an image into a short video clip.</li>
+          <li>Available through its website, originally launched on Discord.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Concept art and mood boards.</li>
+          <li>Book covers, posters, and social media graphics.</li>
+          <li>Product and interior design ideas.</li>
+          <li>Storyboard frames and character exploration.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Known for striking, polished artistic style.</li><li>Fine control through parameters and references.</li><li>Large community sharing prompts and techniques.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Paid subscription; it has not offered a free tier.</li><li>Less precise than some tools at exact text or layouts.</li><li>Facing copyright lawsuits over its training data, so commercial use deserves care.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> use the lighthouse prompt from Part 2 ("A watercolor painting of a lighthouse at sunrise, soft pastel colors"), then change one detail and compare the results.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[add the image and describe it]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== 3.4 VIDEO ========== -->
+    <section class="concept" id="tools-video" aria-labelledby="h-video">
+      <h2 id="h-video">3.4 AI Video Generation</h2>
+      <p class="definition">Video generators produce short clips from text, images, or other video, keeping objects and motion consistent from frame to frame.</p>
+
+      <article class="toolcard" id="tool-runway" aria-labelledby="n-runway">
+        <header><h3 id="n-runway">Runway</h3><p class="by">Made by Runway <span class="badge">Video generation</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>A creative platform for generating and editing AI video, built for filmmakers, marketers, and content creators.</p></div>
+          <div><h4>How it works</h4><p>Runway's video models, such as Gen-4.5 released in late 2025, are trained on large amounts of video to learn how things look and move. Given a prompt or a starting image, the model generates a sequence of frames while keeping characters and scenes consistent. Generation is paid for with credits, charged per second of video.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Text-to-video and image-to-video.</li>
+          <li>Keyframes to set where a shot starts and ends.</li>
+          <li>Video-to-video to restyle existing footage.</li>
+          <li>Editing tools and upscaling in the same workspace.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Short ads and social media clips.</li>
+          <li>Pre-visualizing scenes before a real shoot.</li>
+          <li>Animating still images and artwork.</li>
+          <li>Visual effects and background footage.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>High visual quality and realistic motion in its latest models.</li><li>Several control modes, not just a text box.</li><li>Fits into a professional editing workflow.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Clips are short, and credits run out quickly.</li><li>Physics and fine details can still look wrong.</li><li>Newest models require a paid plan, and realistic video raises misuse and consent concerns.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> upload a still image, such as your lighthouse picture, and generate a five-second clip with gentle camera movement.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[describe the clip or link to it]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation, including how many credits it used]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== 3.5 PRODUCTIVITY ========== -->
+    <section class="concept" id="tools-productivity" aria-labelledby="h-prod">
+      <h2 id="h-prod">3.5 AI Presentation and Productivity Tools</h2>
+      <p class="definition">These tools use AI to turn your ideas or documents into finished study material, slides, and pages, saving formatting and organizing time.</p>
+
+      <article class="toolcard" id="tool-notebooklm" aria-labelledby="n-notebooklm">
+        <header><h3 id="n-notebooklm">NotebookLM</h3><p class="by">Made by Google <span class="badge">Research / productivity</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>An AI research and study assistant that works from the sources you give it, such as your own notes, readings, and documents.</p></div>
+          <div><h4>How it works</h4><p>You upload sources and the tool uses Google's Gemini models to answer questions based on that material, showing citations that point back to the passages it used. From the same sources it can generate other formats, such as a podcast-style audio discussion or a narrated video.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Chat with your sources and get cited answers.</li>
+          <li>Audio Overviews: a spoken, podcast-style discussion of your material.</li>
+          <li>Video Overviews, plus more cinematic versions for some paid, adult accounts.</li>
+          <li>Mind maps, reports, flashcards, quizzes, slide decks, and infographics.</li>
+          <li>Web and mobile apps.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Studying for exams from lecture notes and textbooks.</li>
+          <li>Summarizing and comparing research papers.</li>
+          <li>Turning dense reading into audio for listening on the go.</li>
+          <li>Onboarding guides from a team's documents.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Answers stay tied to your sources, with citations you can check.</li><li>Many output formats from one set of documents.</li><li>Free to start.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Only as good as the sources you upload.</li><li>It can still misread or oversimplify, so check the citations.</li><li>Some formats are limited by plan or age.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> upload your class notes or this assignment's instructions, generate an Audio Overview and a short quiz, and check three answers against the original.</p>
+          <p><b>Sources I uploaded:</b> <span class="fill">[list the sources]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[describe the overview or quiz, or add a screenshot]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        </div>
+      </article>
+
+      <article class="toolcard" id="tool-gamma" aria-labelledby="n-gamma">
+        <header><h3 id="n-gamma">Gamma</h3><p class="by">Made by Gamma <span class="badge">Presentation tool</span></p></header>
+        <div class="tgrid">
+          <div><h4>Main purpose</h4><p>Generating presentations, documents, and simple websites from a prompt, outline, or existing file.</p></div>
+          <div><h4>How it works</h4><p>A language model first drafts the outline and text from what you give it. Gamma then places that content into designed, card-based layouts and adds visuals. You can edit everything by hand or ask the AI to rewrite, shorten, or restyle parts. Its 2026 rebuild, Gamma 5, focuses on matching a team's brand and avoiding a generic look.</p></div>
+        </div>
+        <h4>Major features</h4>
+        <ul>
+          <li>Create from a short prompt, a pasted outline, or an uploaded document.</li>
+          <li>Import existing PowerPoint files and PDFs to edit them.</li>
+          <li>Brand themes, AI-generated illustrations, and connectors to outside data.</li>
+          <li>Share by link or export to PowerPoint and PDF.</li>
+        </ul>
+        <h4>Practical applications</h4>
+        <ul>
+          <li>Class presentations and pitch decks in minutes.</li>
+          <li>One-page summaries and simple reports.</li>
+          <li>Quick landing pages or event pages.</li>
+          <li>Redesigning an old slide deck.</li>
+        </ul>
+        <div class="proscons">
+          <div class="pros"><h4>Advantages</h4><ul><li>Very fast first draft that already looks designed.</li><li>Flexible editing and easy export.</li><li>Free plan available.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>AI-written content still needs fact-checking.</li><li>Results can look similar to other AI-made decks without customization.</li><li>Free plan limits and export quirks can matter.</li></ul></div>
+        </div>
+        <div class="myuse">
+          <h4>Example of how I used it</h4>
+          <p><b>Suggested activity:</b> generate a five-slide deck on a topic from this course, edit two slides by hand, and export it to PowerPoint.</p>
+          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
+          <p><b>What it produced:</b> <span class="fill">[describe the deck or add a screenshot]</span></p>
+          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation, including what you had to fix]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== COMPARISON ========== -->
+    <section class="concept" id="compare" aria-labelledby="h-compare">
+      <h2 id="h-compare">Comparison of the Eight AI Tools</h2>
+      <p class="definition">The tools solve different problems, so the table compares what each one takes in, what it produces, and where it fits.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr" style="position:absolute;left:-999px">Comparison of eight AI tools</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th><th scope="col">Category</th><th scope="col">Company</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Best for</th><th scope="col">Cost model</th><th scope="col">Main limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">ChatGPT</th><td>Chatbot / LLM</td><td>OpenAI</td><td>Text, voice, images, files</td><td>Text, images, files, actions</td><td>All-round assistant</td><td>Free and paid plans</td><td>Can be confidently wrong</td></tr>
+            <tr><th scope="row">Google Gemini</th><td>Chatbot / LLM</td><td>Google</td><td>Text, images, audio, video, files</td><td>Text, images, reports</td><td>Multimodal tasks and Google apps</td><td>Free and paid Google AI plans</td><td>Top features need paid plans</td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>Programming</td><td>GitHub (Microsoft)</td><td>Code, project context, prompts</td><td>Code, edits, pull requests</td><td>Everyday coding inside an editor</td><td>Plans with usage allowances</td><td>Output needs careful review</td></tr>
+            <tr><th scope="row">Google Antigravity</th><td>Programming</td><td>Google</td><td>Task descriptions</td><td>Code changes plus Artifacts (plans, screenshots)</td><td>Delegating whole tasks to agents</td><td>Free for individuals at launch; check current plans</td><td>New and fast-changing</td></tr>
+            <tr><th scope="row">Midjourney</th><td>Image</td><td>Midjourney, Inc.</td><td>Text prompts, reference images</td><td>Images, short clips</td><td>Artistic, polished visuals</td><td>Paid subscription</td><td>Weaker at exact text and layouts</td></tr>
+            <tr><th scope="row">Runway</th><td>Video</td><td>Runway</td><td>Text, images, video</td><td>Video clips</td><td>Creative and professional video</td><td>Credits; newest models on paid plans</td><td>Short clips, credits use up fast</td></tr>
+            <tr><th scope="row">NotebookLM</th><td>Productivity</td><td>Google</td><td>Your own documents and sources</td><td>Cited answers, audio and video overviews, quizzes</td><td>Studying and research</td><td>Free and paid tiers</td><td>Limited to the sources you add</td></tr>
+            <tr><th scope="row">Gamma</th><td>Presentation</td><td>Gamma</td><td>Prompts, outlines, documents</td><td>Slides, documents, web pages</td><td>Fast, designed presentations</td><td>Free and paid plans</td><td>Content needs fact-checking</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Cost models describe the general structure only. Confirm current limits and prices on each tool's official site.</p>
+
+      <h3>How to choose</h3>
+      <p>No single tool is best. A common pattern is to combine them: a chatbot to plan and draft, NotebookLM to study from sources, Gamma to build slides, and an image or video tool for visuals. Developers often pair a coding assistant with their own review and testing.</p>
+
+      <div class="picker">
+        <h3>Try it: which tool fits my task?</h3>
+        <label for="pickTask">I want to...</label>
+        <select id="pickTask">
+          <option value="">Choose a task</option>
+          <option value="ask">Ask questions or draft writing</option>
+          <option value="google">Work with my Gmail, Calendar, or photos</option>
+          <option value="code">Get help writing code in my editor</option>
+          <option value="agent">Hand a whole coding task to an AI agent</option>
+          <option value="image">Create an artistic image</option>
+          <option value="video">Create a short video clip</option>
+          <option value="study">Study from my own notes and readings</option>
+          <option value="slides">Build a presentation quickly</option>
+        </select>
+        <div id="pickOut" aria-live="polite"><p>Pick a task to see a suggestion.</p></div>
+      </div>
+    </section>
+
+    <!-- PART 4+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -928,7 +1347,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -1220,6 +1639,33 @@
     pb.addEventListener("click", runPal);
     document.getElementById("palIn").addEventListener("keydown", function (e) { if (e.key === "Enter") runPal(); });
   }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var picks = {
+    ask:    [["ChatGPT", "A flexible all-round assistant for questions, writing, and analysis."], ["Google Gemini", "A strong alternative, especially if you work with images or Google apps."]],
+    google: [["Google Gemini", "It can connect, with your permission, to Gmail, Calendar, and other Google services."]],
+    code:   [["GitHub Copilot", "Suggests and edits code directly inside your editor and on GitHub."]],
+    agent:  [["Google Antigravity", "Built so that agents plan, build, and test a task while you review their Artifacts."], ["GitHub Copilot", "Its coding agent can take an issue and open a pull request."]],
+    image:  [["Midjourney", "Known for polished, artistic results from a text prompt."], ["ChatGPT", "Can also generate images inside a chat, which is handy for quick drafts."]],
+    video:  [["Runway", "Text-to-video, image-to-video, and editing tools in one workspace."], ["NotebookLM", "If you only need a video summary of your documents, its Video Overviews may be enough."]],
+    study:  [["NotebookLM", "Answers from your own sources with citations, plus audio overviews, flashcards, and quizzes."]],
+    slides: [["Gamma", "Turns a prompt or outline into a designed deck you can export to PowerPoint."], ["NotebookLM", "Can generate a slide deck from sources you have already uploaded."]]
+  };
+  var sel = document.getElementById("pickTask"), out = document.getElementById("pickOut");
+  if (sel) sel.addEventListener("change", function () {
+    out.textContent = "";
+    var list = picks[sel.value];
+    if (!list) { var p0 = document.createElement("p"); p0.textContent = "Pick a task to see a suggestion."; out.appendChild(p0); return; }
+    list.forEach(function (x, i) {
+      var p = document.createElement("p");
+      var b = document.createElement("b"); b.textContent = (i === 0 ? "Best fit: " : "Also consider: ") + x[0];
+      p.appendChild(b); p.appendChild(document.createTextNode(". " + x[1]));
+      out.appendChild(p);
+    });
+  });
 })();
 </script>
 </body>
