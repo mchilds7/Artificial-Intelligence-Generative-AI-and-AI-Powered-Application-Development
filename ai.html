@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Learning Website</title>
+<meta name="description" content="An interactive introduction to artificial intelligence, machine learning, deep learning, generative AI, LLMs, AI agents, and multimodal AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #edf1f7;
+    --surface: #f8faff;
+    --ink: #142038;
+    --muted: #4a5873;
+    --line: #c5d0e4;
+    --cobalt: #2754d8;
+    --cobalt-dark: #1b3da3;
+    --sky: #cfdcf7;
+    --amber: #b9770e;
+    --amber-bg: #fbeccb;
+    --good: #1c7a4b;
+    --bad: #b3322e;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0 0 1rem; max-width: 66ch; }
+  a { color: var(--cobalt-dark); }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 3px; }
+
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: 0; }
+
+  /* ---------- layout ---------- */
+  .shell { display: grid; grid-template-columns: 1fr; max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+  @media (min-width: 960px) {
+    .shell { grid-template-columns: 250px minmax(0, 1fr); gap: 3.5rem; }
+  }
+
+  /* ---------- sidebar ---------- */
+  .side { padding: 1.5rem 0 0; }
+  @media (min-width: 960px) {
+    .side { position: sticky; top: 0; align-self: start; padding: 2.5rem 0; max-height: 100vh; overflow-y: auto; }
+  }
+  .brand { font-family: var(--head); font-weight: 800; font-size: 1.25rem; margin-bottom: .25rem; }
+  .brand-sub { font-size: .95rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .side h2 { font-size: .95rem; font-weight: 700; color: var(--muted); margin: 1.25rem 0 .4rem; }
+  .side ol, .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li a {
+    display: block; padding: .35rem .7rem; margin-left: -.7rem;
+    font-family: var(--head); font-weight: 500; font-size: 1rem;
+    text-decoration: none; color: var(--ink);
+    border-left: 3px solid transparent;
+  }
+  .side li a:hover { background: var(--sky); }
+  .side li a.active { border-left-color: var(--cobalt); font-weight: 700; background: var(--surface); }
+  .side .later { color: var(--muted); font-family: var(--head); font-size: .95rem; padding: .25rem 0; }
+
+  /* ---------- main ---------- */
+  main { padding: 1.5rem 0 4rem; min-width: 0; }
+  @media (min-width: 960px) { main { padding-top: 2.5rem; } }
+
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; max-width: 14ch; margin-bottom: 1rem; }
+  .hero .lede { font-size: 1.3rem; color: var(--muted); max-width: 52ch; }
+
+  .layers {
+    margin: 2rem 0 .5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .75rem;
+  }
+  .layers svg { display: block; width: 100%; height: auto; }
+  .layers a rect { transition: fill .15s; }
+  .layers a:hover rect, .layers a:focus-visible rect { fill: var(--cobalt); }
+  .layers a:hover text, .layers a:focus-visible text { fill: #fff; }
+  .layers text { font-family: var(--head); font-weight: 700; font-size: 17px; fill: var(--ink); pointer-events: none; }
+  .caption { font-size: .95rem; color: var(--muted); max-width: 70ch; }
+
+  /* concept sections */
+  .concept { padding: 3.5rem 0 0; }
+  .concept h2 { font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 800; margin-bottom: 1rem; }
+  .concept h3 { font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 .4rem; }
+  .definition {
+    font-size: 1.25rem; font-weight: 600;
+    border-left: 5px solid var(--cobalt);
+    padding: .25rem 0 .25rem 1rem;
+    margin-bottom: 1.25rem;
+    max-width: 58ch;
+  }
+  .concept ul.plain { margin: 0 0 1rem; padding-left: 1.2rem; max-width: 64ch; }
+  .concept ul.plain li { margin-bottom: .35rem; }
+  .example {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    margin: 1.25rem 0;
+    max-width: 68ch;
+  }
+  .example strong { font-family: var(--head); }
+  .example p:last-child { margin-bottom: 0; }
+
+  .terms { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 1rem 0; }
+  .terms div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
+  .terms b { display: block; font-family: var(--head); margin-bottom: .2rem; }
+  .terms span { font-size: 1rem; color: var(--muted); display: block; line-height: 1.45; }
+
+  /* agent loop (a real sequence) */
+  .loop { list-style: none; counter-reset: step; padding: 0; margin: 1.25rem 0; display: grid; gap: .6rem; max-width: 68ch; }
+  .loop li {
+    counter-increment: step;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: .7rem 1rem .7rem 3.2rem; position: relative;
+  }
+  .loop li::before {
+    content: counter(step);
+    position: absolute; left: .8rem; top: .65rem;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--cobalt); color: #fff;
+    font-family: var(--head); font-weight: 700; text-align: center; line-height: 1.7rem; font-size: .95rem;
+  }
+  .loop b { font-family: var(--head); }
+
+  /* modality chips */
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+  .chip {
+    font-family: var(--head); font-weight: 500; font-size: .95rem;
+    background: var(--sky); border-radius: 999px; padding: .3rem .9rem;
+  }
+
+  /* comparison table */
+  .table-wrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 1rem; }
+  th, td { text-align: left; padding: .7rem .9rem; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { font-family: var(--head); background: var(--sky); }
+  tbody th { font-family: var(--head); font-weight: 700; width: 24%; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+  /* flow comparison */
+  .flows { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 1.25rem 0; }
+  .flow { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.15rem; }
+  .flow h3 { margin-top: 0; }
+  .flow .eq { font-family: var(--head); font-weight: 600; font-size: 1.02rem; line-height: 1.5; }
+  .flow.trad { border-top: 5px solid var(--amber); }
+  .flow.ml { border-top: 5px solid var(--cobalt); }
+
+  /* ---------- demo ---------- */
+  .demo {
+    background: var(--ink); color: #eef2fb;
+    border-radius: 12px; padding: 1.5rem; margin-top: 2rem;
+  }
+  .demo h3 { color: #fff; margin-top: 0; font-size: 1.4rem; }
+  .demo p { color: #c9d4ea; }
+  .demo label { font-family: var(--head); font-weight: 700; display: block; margin-bottom: .35rem; }
+  .demo textarea, .demo input[type="text"], .demo select {
+    width: 100%; font: inherit; font-size: 1rem;
+    padding: .6rem .75rem; border-radius: 6px; border: 2px solid #3a4a6b;
+    background: #0e1830; color: #fff;
+  }
+  .demo textarea { min-height: 5rem; resize: vertical; }
+  .demo textarea:focus-visible, .demo input:focus-visible, .demo select:focus-visible { outline: 3px solid #8fb0ff; border-color: #8fb0ff; }
+  .btn {
+    font-family: var(--head); font-weight: 700; font-size: 1rem;
+    background: var(--cobalt); color: #fff; border: 0; border-radius: 6px;
+    padding: .6rem 1.1rem; cursor: pointer;
+  }
+  .btn:hover { background: #3a66ee; }
+  .btn.ghost { background: transparent; border: 2px solid #5a6d97; color: #dbe5fb; }
+  .btn.ghost:hover { background: #22304f; }
+  .btn.small { padding: .25rem .6rem; font-size: .85rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .75rem 0; }
+  .samples button {
+    font: inherit; font-size: .92rem; cursor: pointer;
+    background: #1a2a4b; color: #dbe5fb; border: 1px solid #3a4a6b; border-radius: 999px; padding: .25rem .8rem;
+  }
+  .samples button:hover { background: #2a3c63; }
+
+  .results { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 1.25rem 0; }
+  .result { background: #fff; color: var(--ink); border-radius: 8px; padding: 1rem 1.15rem; min-height: 9rem; }
+  .result.trad { border-top: 6px solid #e8a317; }
+  .result.ml { border-top: 6px solid #5b86ff; }
+  .result h4 { font-family: var(--head); margin: 0 0 .5rem; font-size: 1.05rem; }
+  .verdict { font-family: var(--head); font-weight: 800; font-size: 1.6rem; }
+  .verdict.spam { color: var(--bad); }
+  .verdict.ham { color: var(--good); }
+  .result small { display: block; color: var(--muted); font-size: .92rem; line-height: 1.45; margin-top: .4rem; }
+  .bar { height: 10px; border-radius: 5px; background: #dde4f3; overflow: hidden; margin-top: .5rem; }
+  .bar > i { display: block; height: 100%; background: var(--cobalt); }
+  .placeholder { color: var(--muted); font-style: italic; }
+
+  .train { margin-top: 1.5rem; border-top: 1px solid #3a4a6b; padding-top: 1.25rem; }
+  .train h4 { font-family: var(--head); margin: 0 0 .5rem; color: #fff; font-size: 1.1rem; }
+  .addform { display: grid; gap: .6rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .addform { grid-template-columns: 1fr 170px auto; align-items: end; } }
+  .examples { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .35rem; max-height: 14rem; overflow-y: auto; }
+  .examples li { display: flex; gap: .6rem; align-items: center; background: #162546; border-radius: 6px; padding: .35rem .6rem; font-size: .95rem; }
+  .tag { font-family: var(--head); font-weight: 700; font-size: .78rem; border-radius: 4px; padding: .1rem .45rem; flex: none; }
+  .tag.spam { background: #f6c9c7; color: #7e1d1a; }
+  .tag.ham { background: #c6ebd7; color: #11502f; }
+  .examples .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+  .note {
+    margin-top: 1.25rem; font-size: 1rem; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 1rem;
+  }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <nav class="side" aria-label="Page sections">
+    <div class="brand">AI Learning Website</div>
+    <div class="brand-sub">Assignment 15</div>
+
+    <h2>Part 1: Introduction to AI</h2>
+    <ol id="toc">
+      <li><a href="#what-is-ai">What is AI?</a></li>
+      <li><a href="#machine-learning">Machine learning</a></li>
+      <li><a href="#deep-learning">Deep learning</a></li>
+      <li><a href="#generative-ai">Generative AI</a></li>
+      <li><a href="#llm">Large language models</a></li>
+      <li><a href="#ai-agent">AI agents</a></li>
+      <li><a href="#multimodal">Multimodal AI</a></li>
+      <li><a href="#traditional-vs-ai">Traditional programming vs AI</a></li>
+    </ol>
+
+    <!-- PART 2+ NAV LINKS GO HERE -->
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+  <main id="main">
+
+    <header class="hero">
+      <h1>How modern AI works</h1>
+      <p class="lede">Eight core ideas, explained in plain language, with a demo at the end where you can compare a hand-written program with one that learns from examples.</p>
+
+      <div class="layers">
+        <svg viewBox="0 0 720 420" role="group" aria-label="Nested diagram: artificial intelligence contains machine learning, which contains deep learning, which contains generative AI, which contains large language models">
+          <a href="#what-is-ai" aria-label="Artificial intelligence">
+            <rect x="0" y="0" width="720" height="420" rx="14" fill="#e3eafa" stroke="#9fb3dd"/>
+            <text x="18" y="28">Artificial intelligence</text>
+          </a>
+          <a href="#machine-learning" aria-label="Machine learning">
+            <rect x="24" y="38" width="672" height="344" rx="12" fill="#cdd9f5" stroke="#8aa2d6"/>
+            <text x="42" y="66">Machine learning</text>
+          </a>
+          <a href="#deep-learning" aria-label="Deep learning">
+            <rect x="48" y="76" width="624" height="268" rx="10" fill="#b5c8f0" stroke="#7491cf"/>
+            <text x="66" y="104">Deep learning</text>
+          </a>
+          <a href="#generative-ai" aria-label="Generative AI">
+            <rect x="72" y="114" width="576" height="192" rx="8" fill="#98b2ea" stroke="#5f80c6"/>
+            <text x="90" y="142">Generative AI</text>
+          </a>
+          <a href="#llm" aria-label="Large language models">
+            <rect x="96" y="152" width="528" height="116" rx="8" fill="#7a9be2" stroke="#4a6dba"/>
+            <text x="114" y="180">Large language models (LLMs)</text>
+          </a>
+        </svg>
+      </div>
+      <p class="caption">Each layer is a narrower, more specific idea inside the one around it. Select a layer to jump to its section. AI agents and multimodal AI are not layers: they describe how these models are used and what data they handle.</p>
+    </header>
+
+    <!-- 1 -->
+    <section class="concept" id="what-is-ai" aria-labelledby="h-ai">
+      <h2 id="h-ai">1. What is Artificial Intelligence?</h2>
+      <p class="definition">Artificial intelligence (AI) is the field of building computer systems that can do tasks that normally require human intelligence, such as understanding language, recognizing images, making decisions, and solving problems.</p>
+      <p>The term covers a wide range of techniques, from simple rule-based programs to systems that learn from data. What they share is the goal: getting a machine to behave intelligently in some task.</p>
+      <h3>Two broad kinds</h3>
+      <ul class="plain">
+        <li><b>Narrow AI</b> is built for one job or a small set of jobs, like recommending movies or detecting fraud. Every AI product in use today is narrow AI, even the ones that seem very flexible.</li>
+        <li><b>General AI (AGI)</b> would match human ability across almost any task. It is a research goal and a topic of debate, not something that exists today.</li>
+      </ul>
+      <div class="example">
+        <p><strong>Everyday examples:</strong> route suggestions in Google Maps, Netflix and YouTube recommendations, spam filters in email, voice assistants, and face unlock on a phone.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="concept" id="machine-learning" aria-labelledby="h-ml">
+      <h2 id="h-ml">2. What is Machine Learning?</h2>
+      <p class="definition">Machine learning (ML) is a branch of AI where a computer learns patterns from data instead of being given step-by-step rules by a programmer.</p>
+      <p>A developer collects data, picks a learning method, and trains a <b>model</b>. The model adjusts itself until its predictions match the data well. After training, it can make predictions on new data it has never seen.</p>
+      <h3>Three main ways machines learn</h3>
+      <div class="terms">
+        <div><b>Supervised learning</b><span>Learns from examples that already have the right answer (labels). Example: emails marked spam or not spam.</span></div>
+        <div><b>Unsupervised learning</b><span>Finds structure in data with no labels. Example: grouping customers with similar buying habits.</span></div>
+        <div><b>Reinforcement learning</b><span>Learns by trial and error, earning rewards for good actions. Example: a program learning to play a game.</span></div>
+      </div>
+      <div class="example">
+        <p><strong>Example:</strong> Show a model 100,000 house sales with size, location, and final price. It learns how those factors relate to price, then estimates the price of a house it has not seen.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="concept" id="deep-learning" aria-labelledby="h-dl">
+      <h2 id="h-dl">3. What is Deep Learning?</h2>
+      <p class="definition">Deep learning is a type of machine learning that uses artificial neural networks with many layers to learn complex patterns directly from large amounts of data.</p>
+      <p>A neural network is a set of connected mathematical units, loosely inspired by the brain. Data passes through many layers. In image recognition, early layers tend to pick up edges, middle layers combine them into shapes, and later layers recognize whole objects. The word "deep" refers to the number of layers.</p>
+      <ul class="plain">
+        <li>It works especially well on messy data like images, audio, and text.</li>
+        <li>It needs a lot of data and powerful hardware, usually GPUs.</li>
+        <li>It is harder to explain why a deep network made a particular decision.</li>
+      </ul>
+      <div class="example">
+        <p><strong>Examples:</strong> speech recognition, face unlock, reading medical scans, the vision systems in self-driving research, and language translation.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="concept" id="generative-ai" aria-labelledby="h-gen">
+      <h2 id="h-gen">4. What is Generative AI?</h2>
+      <p class="definition">Generative AI is AI that creates new content, such as text, images, audio, video, or code, based on patterns it learned from training data.</p>
+      <p>Most earlier AI was <b>predictive</b>: it labeled or scored something that already existed ("is this a cat?"). Generative AI produces something new ("draw a cat wearing a space suit").</p>
+      <div class="chips" aria-label="Kinds of content generative AI can produce">
+        <span class="chip">Text</span><span class="chip">Images</span><span class="chip">Audio and music</span><span class="chip">Video</span><span class="chip">Computer code</span>
+      </div>
+      <div class="example">
+        <p><strong>Examples:</strong> ChatGPT and Gemini writing and answering questions, image generators creating artwork from a description, and GitHub Copilot suggesting code as you type.</p>
+      </div>
+      <h3>Limits to keep in mind</h3>
+      <ul class="plain">
+        <li><b>Hallucinations:</b> the output can sound confident and still be wrong, so important facts need checking.</li>
+        <li><b>Bias:</b> models can repeat unfair patterns found in their training data.</li>
+        <li><b>Ownership and privacy:</b> questions remain about copyright and about what data is safe to share.</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section class="concept" id="llm" aria-labelledby="h-llm">
+      <h2 id="h-llm">5. What is a Large Language Model (LLM)?</h2>
+      <p class="definition">A large language model is a deep learning model trained on huge amounts of text so it can understand and generate human language.</p>
+      <p>At its core, an LLM predicts the next piece of text. Given "The capital of France is", it ranks likely continuations and picks one. Repeating that step thousands of times produces whole paragraphs, essays, or programs. Most modern LLMs use an architecture called the <b>transformer</b>, which is good at tracking how words relate to each other across long passages.</p>
+      <div class="terms">
+        <div><b>Token</b><span>A chunk of text, often a word or part of a word, that the model reads and writes.</span></div>
+        <div><b>Parameters</b><span>The numbers a model adjusts during training. Large models have billions.</span></div>
+        <div><b>Prompt</b><span>The instruction or question you give the model.</span></div>
+        <div><b>Context window</b><span>How much text the model can consider at once.</span></div>
+      </div>
+      <div class="example">
+        <p><strong>Examples:</strong> the models behind ChatGPT (GPT), Google Gemini, Anthropic's Claude, and Meta's Llama.</p>
+        <p>An LLM does not look facts up in a database by default. It generates likely text from patterns, which is why it can be wrong and why tools like web search are often added.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="concept" id="ai-agent" aria-labelledby="h-agent">
+      <h2 id="h-agent">6. What is an AI Agent?</h2>
+      <p class="definition">An AI agent is a system that uses an AI model to work toward a goal on its own: it plans steps, uses tools, checks the results, and keeps going until the task is done.</p>
+      <p>A chatbot answers one message at a time. An agent can take a goal like "fix this failing test" and carry it out across many steps, deciding what to do next based on what it observes.</p>
+      <h3>The agent loop</h3>
+      <ol class="loop">
+        <li><b>Goal.</b> The user states what they want done.</li>
+        <li><b>Plan.</b> The model decides the next step.</li>
+        <li><b>Act.</b> It uses a tool: search the web, run code, edit a file, send a request.</li>
+        <li><b>Observe.</b> It reads the result of that action.</li>
+        <li><b>Repeat or finish.</b> It loops back to planning until the goal is met.</li>
+      </ol>
+      <div class="example">
+        <p><strong>Examples:</strong> a coding agent that reads a project, edits files, runs tests, and fixes errors; a research agent that gathers and summarizes sources; a customer-support agent that looks up an order and issues a refund.</p>
+        <p>Because agents take real actions, they need limits and human review for anything risky.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="concept" id="multimodal" aria-labelledby="h-multi">
+      <h2 id="h-multi">7. What is Multimodal AI?</h2>
+      <p class="definition">Multimodal AI can work with more than one type of data, such as text, images, audio, and video, as input, output, or both.</p>
+      <p>A "modality" is a type of information. People combine modalities naturally: we read, look, and listen at once. Older AI systems usually handled just one. Multimodal models connect them, so they can reason about a picture and a question about it together.</p>
+      <div class="chips" aria-label="Modalities">
+        <span class="chip">Text</span><span class="chip">Images</span><span class="chip">Audio and speech</span><span class="chip">Video</span><span class="chip">Documents and charts</span>
+      </div>
+      <div class="example">
+        <p><strong>Examples:</strong></p>
+        <ul class="plain">
+          <li>Photograph a plant with spotted leaves and ask what is wrong with it (image in, text out).</li>
+          <li>Upload a chart and ask for a summary of the trend (image in, text out).</li>
+          <li>Speak a question and hear a spoken answer (audio in, audio out).</li>
+          <li>Describe a scene and get an image or short video back (text in, image or video out).</li>
+        </ul>
+      </div>
+      <p>This matters for accessibility, such as describing images to people who are blind, and for fields like healthcare and manufacturing where the data includes scans, sensor readings, and camera feeds.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="concept" id="traditional-vs-ai" aria-labelledby="h-trad">
+      <h2 id="h-trad">8. What is the difference between traditional programming and AI?</h2>
+      <p class="definition">In traditional programming a person writes the rules and the computer follows them. In AI built with machine learning, the person provides examples and the computer works out the rules.</p>
+
+      <div class="flows">
+        <div class="flow trad">
+          <h3>Traditional programming</h3>
+          <p class="eq">Data + Rules → Answers</p>
+          <p>A developer writes explicit logic: <i>if the email contains "free prize", mark it as spam.</i></p>
+        </div>
+        <div class="flow ml">
+          <h3>Machine learning</h3>
+          <p class="eq">Data + Answers → Rules (the model)</p>
+          <p>A developer supplies thousands of emails already labeled spam or not spam, and the model learns what spam looks like.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">&nbsp;</th><th scope="col">Traditional programming</th><th scope="col">AI / machine learning</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Who creates the logic</th><td>The programmer, by hand</td><td>The model, learned from data</td></tr>
+            <tr><th scope="row">What you provide</th><td>Instructions</td><td>Examples (data)</td></tr>
+            <tr><th scope="row">Best for</th><td>Clear, fixed rules: payroll, tax math, sorting</td><td>Fuzzy problems: speech, images, language, recommendations</td></tr>
+            <tr><th scope="row">Predictability</th><td>Same input always gives the same output</td><td>Outputs are probabilistic and can vary or be wrong</td></tr>
+            <tr><th scope="row">Handling new situations</th><td>Fails unless a rule covers it</td><td>Can generalize to cases it never saw</td></tr>
+            <tr><th scope="row">Main weakness</th><td>Impossible to write rules for every case</td><td>Needs good data and can be biased or hard to explain</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Neither approach replaces the other. Real products combine them: ordinary code handles logins, payments, and safety checks, while AI handles the parts that are too fuzzy for rules.</p>
+
+      <!-- ===== Interactive demo ===== -->
+      <div class="demo" id="demo">
+        <h3>Try it: rules vs. learning</h3>
+        <p>Both detectors below look at the same message. The left one uses a fixed list of rules written by hand. The right one is a small machine learning model (naive Bayes) trained in your browser on the examples listed underneath. Add your own examples and watch its answer change.</p>
+
+        <label for="msg">Type a message</label>
+        <textarea id="msg" placeholder="For example: Claim your free prize now"></textarea>
+        <div class="row samples" aria-label="Sample messages">
+          <button type="button" data-s="Claim your free prize now">Claim your free prize now</button>
+          <button type="button" data-s="Is the parking lot free tonight?">Is the parking lot free tonight?</button>
+          <button type="button" data-s="Please review the homework before class">Please review the homework before class</button>
+          <button type="button" data-s="You won cash, click here">You won cash, click here</button>
+        </div>
+        <div class="row"><button class="btn" id="check" type="button">Check message</button></div>
+
+        <div class="results" aria-live="polite">
+          <div class="result trad" id="outTrad"><h4>Traditional rules</h4><p class="placeholder">Enter a message and select Check message.</p></div>
+          <div class="result ml" id="outML"><h4>Machine learning model</h4><p class="placeholder">Enter a message and select Check message.</p></div>
+        </div>
+
+        <div class="train">
+          <h4>Teach the model</h4>
+          <p>Rule list used on the left: <b id="ruleList"></b>. A message is marked spam if it contains any of these words.</p>
+          <div class="addform">
+            <div><label for="newText">New example message</label><input type="text" id="newText" placeholder="Type an example message"></div>
+            <div><label for="newLabel">Label</label>
+              <select id="newLabel"><option value="spam">Spam</option><option value="ham">Not spam</option></select>
+            </div>
+            <button class="btn" id="addBtn" type="button">Add and retrain</button>
+          </div>
+          <div class="row">
+            <span id="trainCount"></span>
+            <button class="btn ghost small" id="resetBtn" type="button">Reset examples</button>
+          </div>
+          <ul class="examples" id="exList"></ul>
+        </div>
+      </div>
+
+      <p class="note">What this shows: the rule list never changes unless a programmer edits it, so a legitimate message that happens to use a flagged word gets caught. The model has no rules at all. It counts which words appeared in spam and in normal messages, and gets better as it sees more labeled examples. With only a dozen examples it is also easy to fool, which is why real systems train on millions.</p>
+    </section>
+
+    <!-- PART 2+ SECTIONS GO HERE -->
+
+    <footer>
+      Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- sidebar highlight ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    sections.forEach(function (s) { if (s) io.observe(s); });
+  }
+
+  /* ---------- demo: rules vs learning ---------- */
+  var RULES = ["free", "win", "prize", "cash", "click"];
+  var DEFAULTS = [
+    { t: "win a free prize now", l: "spam" },
+    { t: "free money click here", l: "spam" },
+    { t: "claim your free gift card now", l: "spam" },
+    { t: "urgent you won cash prize click", l: "spam" },
+    { t: "limited offer buy cheap pills", l: "spam" },
+    { t: "congratulations you won a free vacation", l: "spam" },
+    { t: "are we still meeting for lunch tomorrow", l: "ham" },
+    { t: "please review the homework before class", l: "ham" },
+    { t: "can you send me the project notes", l: "ham" },
+    { t: "dinner at my place tonight", l: "ham" },
+    { t: "the meeting moved to three pm", l: "ham" },
+    { t: "thanks for helping with the assignment", l: "ham" }
+  ];
+  var examples = DEFAULTS.slice();
+  var model = null;
+
+  function tokens(text) {
+    return (text.toLowerCase().match(/[a-z']+/g) || []).map(function (w) { return w.replace(/^'+|'+$/g, ""); }).filter(Boolean);
+  }
+
+  function train() {
+    var m = { spam: {}, ham: {}, total: { spam: 0, ham: 0 }, docs: { spam: 0, ham: 0 }, vocab: {} };
+    examples.forEach(function (ex) {
+      m.docs[ex.l]++;
+      tokens(ex.t).forEach(function (w) {
+        m[ex.l][w] = (m[ex.l][w] || 0) + 1;
+        m.total[ex.l]++;
+        m.vocab[w] = true;
+      });
+    });
+    m.size = Object.keys(m.vocab).length;
+    model = m;
+  }
+
+  function wordScore(w) {
+    // log( P(word|spam) / P(word|ham) ) with add-one smoothing
+    var ps = ((model.spam[w] || 0) + 1) / (model.total.spam + model.size + 1);
+    var ph = ((model.ham[w] || 0) + 1) / (model.total.ham + model.size + 1);
+    return Math.log(ps / ph);
+  }
+
+  function predict(text) {
+    var seen = tokens(text).filter(function (w) { return model.vocab[w]; });
+    var score = Math.log((model.docs.spam + 1) / (model.docs.ham + 1));
+    var detail = {};
+    seen.forEach(function (w) { var s = wordScore(w); score += s; detail[w] = s; });
+    var p = 1 / (1 + Math.exp(-score));
+    var list = Object.keys(detail).map(function (w) { return { w: w, s: detail[w] }; });
+    return { p: p, words: list, known: seen.length, all: tokens(text).length };
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function show(box, title, nodes) {
+    box.textContent = "";
+    box.appendChild(el("h4", null, title));
+    nodes.forEach(function (n) { box.appendChild(n); });
+  }
+
+  function check() {
+    var text = document.getElementById("msg").value.trim();
+    var tradBox = document.getElementById("outTrad");
+    var mlBox = document.getElementById("outML");
+    if (!text) {
+      show(tradBox, "Traditional rules", [el("p", "placeholder", "Type a message first.")]);
+      show(mlBox, "Machine learning model", [el("p", "placeholder", "Type a message first.")]);
+      return;
+    }
+
+    // rules
+    var words = tokens(text);
+    var hit = RULES.filter(function (r) { return words.indexOf(r) !== -1; });
+    var isSpam = hit.length > 0;
+    var v1 = el("div", "verdict " + (isSpam ? "spam" : "ham"), isSpam ? "Spam" : "Not spam");
+    var why1 = el("small", null, isSpam
+      ? "Matched rule word: " + hit.join(", ") + ". The rule does not look at the rest of the message."
+      : "No rule word found, so the message passes.");
+    show(tradBox, "Traditional rules", [v1, why1]);
+
+    // model
+    var r = predict(text);
+    var spamish = r.p >= 0.5;
+    var pct = Math.round((spamish ? r.p : 1 - r.p) * 100);
+    var v2 = el("div", "verdict " + (spamish ? "spam" : "ham"), spamish ? "Spam" : "Not spam");
+    var conf = el("small", null, "Confidence: " + pct + "%");
+    var bar = el("div", "bar"); var fill = document.createElement("i"); fill.style.width = pct + "%"; bar.appendChild(fill);
+    var nodes = [v2, conf, bar];
+
+    if (r.known === 0) {
+      nodes.push(el("small", null, "None of these words appeared in the training examples, so the model is only guessing from its starting bias. Add examples below."));
+    } else {
+      var sorted = r.words.slice().sort(function (a, b) { return Math.abs(b.s) - Math.abs(a.s); }).slice(0, 4);
+      var txt = sorted.map(function (x) { return x.w + " (" + (x.s > 0 ? "spam-like" : "normal") + ")"; }).join(", ");
+      nodes.push(el("small", null, "Words that mattered most: " + txt + ". Words it has never seen (" + (r.all - r.known) + ") are ignored."));
+    }
+    show(mlBox, "Machine learning model", nodes);
+  }
+
+  function renderExamples() {
+    var ul = document.getElementById("exList");
+    ul.textContent = "";
+    examples.forEach(function (ex, i) {
+      var li = el("li");
+      li.appendChild(el("span", "tag " + ex.l, ex.l === "spam" ? "Spam" : "Not spam"));
+      li.appendChild(el("span", "txt", ex.t));
+      var rm = el("button", "btn ghost small", "Remove");
+      rm.type = "button";
+      rm.setAttribute("aria-label", "Remove example: " + ex.t);
+      rm.addEventListener("click", function () { examples.splice(i, 1); refresh(true); });
+      li.appendChild(rm);
+      ul.appendChild(li);
+    });
+    document.getElementById("trainCount").textContent = examples.length + " training examples";
+  }
+
+  function refresh(rerun) {
+    train();
+    renderExamples();
+    if (rerun && document.getElementById("msg").value.trim()) check();
+  }
+
+  document.getElementById("ruleList").textContent = RULES.join(", ");
+  document.getElementById("check").addEventListener("click", check);
+  document.getElementById("msg").addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") check();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".samples button"), function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById("msg").value = b.getAttribute("data-s");
+      check();
+    });
+  });
+  document.getElementById("addBtn").addEventListener("click", function () {
+    var inp = document.getElementById("newText");
+    var t = inp.value.trim();
+    if (!t || tokens(t).length === 0) { inp.focus(); return; }
+    examples.push({ t: t, l: document.getElementById("newLabel").value });
+    inp.value = "";
+    refresh(true);
+    inp.focus();
+  });
+  document.getElementById("newText").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("addBtn").click();
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    examples = DEFAULTS.slice();
+    refresh(true);
+  });
+
+  refresh(false);
+})();
+</script>
+</body>
+</html>
