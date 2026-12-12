@@ -223,6 +223,58 @@
   }
   footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted); }
 
+  /* ---------- Part 2 ---------- */
+  .partbanner { margin-top: 5rem; padding-top: 2rem; border-top: 4px solid var(--ink); }
+  .partbanner h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; margin-bottom: .75rem; max-width: 20ch; }
+  .partbanner p { color: var(--muted); font-size: 1.2rem; }
+
+  .minis { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 1.25rem 0; }
+  .fig { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 1.25rem 0; }
+  .minis .fig { margin: 0; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig h4 { font-family: var(--head); font-size: 1.1rem; margin: .6rem 0 .25rem; }
+  .fig p { font-size: 1rem; margin: 0 0 .5rem; color: var(--muted); }
+  .fig figcaption { font-size: .95rem; color: var(--muted); margin-top: .6rem; max-width: 70ch; }
+  .fig svg text { font-family: var(--head); font-size: 12px; fill: var(--ink); }
+  .fig svg .sm { font-size: 11px; fill: var(--muted); }
+  .scroll-x { overflow-x: auto; }
+  .scroll-x svg { min-width: 680px; }
+
+  .pipe { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1rem 0; font-family: var(--head); font-weight: 600; font-size: .95rem; }
+  .pipe span { background: var(--sky); border-radius: 6px; padding: .35rem .7rem; }
+  .pipe i { font-style: normal; color: var(--muted); }
+  .pipe .rep { background: var(--cobalt); color: #fff; }
+
+  .attn { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .tok { display: inline-flex; flex-direction: column; align-items: center; min-width: 3.2rem; padding: .35rem .5rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; font: 600 1rem var(--head); color: var(--ink); }
+  .tok small { font: 500 .75rem var(--head); color: var(--muted); height: 1em; }
+  button.tok { cursor: pointer; border: 2px dashed var(--cobalt); }
+  button.tok.sel { border-style: solid; background: var(--ink); color: #fff; }
+  button.tok.sel small { color: #cfdcf7; }
+
+  .tabs { margin-top: 1.25rem; }
+  .tablist { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .tab { font: 700 1rem var(--head); padding: .5rem 1rem; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .tab:hover { border-color: var(--cobalt); }
+  .tab[aria-selected="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .tabpanel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.4rem; }
+  .tabpanel[hidden] { display: none; }
+  .tabpanel h3 { margin-top: 0; }
+  .prompt, .output { border-radius: 8px; padding: .8rem 1rem; margin: .8rem 0; max-width: 70ch; font-size: 1.02rem; }
+  .prompt { background: var(--amber-bg); border-left: 5px solid var(--amber); }
+  .output { background: #fff; border-left: 5px solid var(--cobalt); }
+  .prompt b, .output b { font-family: var(--head); display: block; font-size: .92rem; margin-bottom: .2rem; }
+  .output p:last-child, .output ul:last-child { margin-bottom: 0; }
+  .output ol, .output ul { margin: .3rem 0; padding-left: 1.3rem; }
+  pre.code { background: var(--ink); color: #e8eefc; border-radius: 8px; padding: 1rem; overflow-x: auto; font: .95rem/1.5 ui-monospace, Consolas, "Courier New", monospace; margin: .6rem 0; max-width: 70ch; }
+  .runner { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+  .runner input[type="text"] { flex: 1; min-width: 220px; font: inherit; font-size: 1rem; padding: .5rem .7rem; border: 2px solid var(--line); border-radius: 6px; }
+  .runner button, .slider-row button { font: 700 1rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 6px; padding: .55rem 1rem; cursor: pointer; }
+  .runner output { font-family: var(--head); font-weight: 700; }
+  .slider-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .6rem; font-family: var(--head); }
+  .slider-row input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--cobalt); }
+  .warn { border-left: 5px solid var(--bad); background: #fbe5e3; border-radius: 8px; padding: .7rem 1rem; font-size: 1rem; max-width: 70ch; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
@@ -252,7 +304,14 @@
       <li><a href="#traditional-vs-ai">Traditional programming vs AI</a></li>
     </ol>
 
-    <!-- PART 2+ NAV LINKS GO HERE -->
+    <h2>Part 2: AI technologies</h2>
+    <ol id="toc2">
+      <li><a href="#ml-tech">2.1 Machine learning</a></li>
+      <li><a href="#dl-tech">2.2 Deep learning</a></li>
+      <li><a href="#genai-tech">2.3 Generative AI</a></li>
+    </ol>
+
+    <!-- PART 3+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -486,7 +545,377 @@
       <p class="note">What this shows: the rule list never changes unless a programmer edits it, so a legitimate message that happens to use a flagged word gets caught. The model has no rules at all. It counts which words appeared in spam and in normal messages, and gets better as it sees more labeled examples. With only a dozen examples it is also easy to fool, which is why real systems train on millions.</p>
     </section>
 
-    <!-- PART 2+ SECTIONS GO HERE -->
+    <!-- ===================== PART 2 ===================== -->
+    <header class="partbanner">
+      <h2>Part 2. AI Technologies and Applications</h2>
+      <p>Part 1 named the big ideas. This part looks inside them: how machines learn, which kinds of neural networks do which jobs, and how generative AI produces text, images, video, sound, code, and documents.</p>
+    </header>
+
+    <!-- ========== 2.1 MACHINE LEARNING ========== -->
+    <section class="concept" id="ml-tech" aria-labelledby="h-mltech">
+      <h2 id="h-mltech">2.1 Machine Learning</h2>
+      <p class="definition">The three main learning approaches differ in the data the computer receives and in how it finds out whether it is doing well.</p>
+
+      <h3>Supervised learning</h3>
+      <p>The model learns from <b>labeled</b> examples: each example includes an input and the correct answer. The model makes a prediction, compares it with the correct answer, measures the error, and adjusts itself to reduce that error. This repeats over many examples. Classification and regression are the two main supervised tasks.</p>
+      <div class="example">
+        <p><strong>Real-world examples:</strong> an email service trained on messages labeled spam or not spam; a bank training on past transactions labeled fraud or legitimate; a hospital system trained on skin photos labeled benign or malignant.</p>
+      </div>
+
+      <h3>Unsupervised learning</h3>
+      <p>The model gets data with <b>no correct answers</b> and looks for structure on its own, such as groups of similar items or items that do not fit. Clustering is the main unsupervised task. Anomaly detection and simplifying large datasets are other common uses.</p>
+      <div class="example">
+        <p><strong>Real-world examples:</strong> a retailer grouping customers by shopping habits to design offers; a factory monitoring machine sensors to flag readings that look unlike normal operation; a streaming service grouping viewers with similar tastes.</p>
+      </div>
+
+      <h3>Reinforcement learning</h3>
+      <p>An <b>agent</b> learns by trial and error inside an <b>environment</b>. It takes an action, sees the new situation, and gets a reward or penalty. Over many attempts it learns a strategy that earns the most reward in the long run. No one tells it the correct move; it discovers good moves by trying.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 560 190" role="img" aria-label="Reinforcement learning loop: the agent sends an action to the environment, and the environment returns a new state and a reward">
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <rect x="30" y="65" width="150" height="62" rx="8" fill="#cfdcf7" stroke="#2754d8" stroke-width="2"/>
+          <text x="105" y="102" text-anchor="middle" style="font-size:16px;font-weight:700">Agent</text>
+          <rect x="380" y="65" width="150" height="62" rx="8" fill="#fbeccb" stroke="#b9770e" stroke-width="2"/>
+          <text x="455" y="102" text-anchor="middle" style="font-size:16px;font-weight:700">Environment</text>
+          <path d="M105 65 C105 15 455 15 455 63" fill="none" stroke="#142038" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="280" y="30" text-anchor="middle">Action</text>
+          <path d="M455 127 C455 177 105 177 105 129" fill="none" stroke="#142038" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="280" y="170" text-anchor="middle">New state + reward</text>
+        </svg>
+        <figcaption>The reinforcement learning loop. The agent repeats it thousands or millions of times, gradually favoring actions that led to higher rewards.</figcaption>
+      </figure>
+      <div class="example">
+        <p><strong>Real-world examples:</strong> DeepMind's AlphaGo learned to beat top Go players partly by playing against itself; robots learning to grasp objects by practicing; systems that tune traffic lights or data center cooling to save time or energy. Chatbots are also refined with a related method that uses human ratings as the reward.</p>
+      </div>
+
+      <h3>Classification, regression, and clustering</h3>
+      <p>These are the three most common <i>tasks</i>. Classification and regression are supervised. Clustering is unsupervised.</p>
+      <div class="minis">
+        <figure class="fig">
+          <svg viewBox="0 0 240 180" role="img" aria-label="Classification: two labeled groups of points separated by a line">
+            <rect x="1" y="1" width="238" height="178" fill="#fff" stroke="#c5d0e4"/>
+            <line x1="30" y1="10" x2="190" y2="170" stroke="#142038" stroke-width="2" stroke-dasharray="6 4"/>
+            <g fill="#2754d8"><circle cx="40" cy="130" r="6"/><circle cx="60" cy="110" r="6"/><circle cx="55" cy="150" r="6"/><circle cx="85" cy="135" r="6"/><circle cx="35" cy="95" r="6"/><circle cx="80" cy="160" r="6"/></g>
+            <g fill="#b9770e"><rect x="144" y="39" width="12" height="12"/><rect x="169" y="59" width="12" height="12"/><rect x="189" y="29" width="12" height="12"/><rect x="164" y="89" width="12" height="12"/><rect x="124" y="24" width="12" height="12"/><rect x="194" y="74" width="12" height="12"/></g>
+          </svg>
+          <h4>Classification</h4>
+          <p><b>Predicts a category.</b> The model learns a boundary between labeled groups, then places new items on one side.</p>
+          <p>Examples: spam or not spam, tumor benign or malignant, which digit a handwritten number is.</p>
+        </figure>
+        <figure class="fig">
+          <svg viewBox="0 0 240 180" role="img" aria-label="Regression: points rising along a line with a predicted value marked on the line">
+            <rect x="1" y="1" width="238" height="178" fill="#fff" stroke="#c5d0e4"/>
+            <line x1="20" y1="150" x2="215" y2="30" stroke="#2754d8" stroke-width="2"/>
+            <g fill="#142038"><circle cx="30" cy="140" r="5"/><circle cx="55" cy="128" r="5"/><circle cx="75" cy="112" r="5"/><circle cx="100" cy="98" r="5"/><circle cx="125" cy="88" r="5"/><circle cx="150" cy="68" r="5"/><circle cx="175" cy="52" r="5"/><circle cx="200" cy="38" r="5"/></g>
+            <line x1="165" y1="61" x2="165" y2="170" stroke="#b9770e" stroke-dasharray="4 3"/>
+            <circle cx="165" cy="61" r="8" fill="#b9770e"/>
+            <text x="112" y="172" class="sm">new input</text>
+            <text x="172" y="48" class="sm" style="font-weight:700">prediction</text>
+          </svg>
+          <h4>Regression</h4>
+          <p><b>Predicts a number.</b> The model learns how inputs relate to a numeric outcome, then estimates it for new inputs.</p>
+          <p>Examples: a house's price from its size and location, tomorrow's temperature, a delivery time.</p>
+        </figure>
+        <figure class="fig">
+          <svg viewBox="0 0 240 180" role="img" aria-label="Clustering: unlabeled points grouped into three clusters">
+            <rect x="1" y="1" width="238" height="178" fill="#fff" stroke="#c5d0e4"/>
+            <ellipse cx="65" cy="56" rx="38" ry="32" fill="none" stroke="#2754d8" stroke-width="2" stroke-dasharray="5 3"/>
+            <ellipse cx="175" cy="62" rx="38" ry="32" fill="none" stroke="#b9770e" stroke-width="2" stroke-dasharray="5 3"/>
+            <ellipse cx="120" cy="142" rx="38" ry="28" fill="none" stroke="#1c7a4b" stroke-width="2" stroke-dasharray="5 3"/>
+            <g fill="#5a6b8c"><circle cx="60" cy="50" r="5"/><circle cx="80" cy="40" r="5"/><circle cx="70" cy="65" r="5"/><circle cx="50" cy="70" r="5"/><circle cx="170" cy="60" r="5"/><circle cx="190" cy="45" r="5"/><circle cx="180" cy="80" r="5"/><circle cx="160" cy="75" r="5"/><circle cx="120" cy="140" r="5"/><circle cx="100" cy="150" r="5"/><circle cx="140" cy="155" r="5"/><circle cx="125" cy="125" r="5"/></g>
+          </svg>
+          <h4>Clustering</h4>
+          <p><b>Finds groups with no labels.</b> The model discovers which items resemble each other and groups them.</p>
+          <p>Examples: customer segments, grouping news stories about the same event, sorting photos by person.</p>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Approach</th><th scope="col">Training data</th><th scope="col">Goal</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Supervised</th><td>Inputs with correct answers</td><td>Predict the answer for new inputs</td><td>Spam filter, house price estimate</td></tr>
+            <tr><th scope="row">Unsupervised</th><td>Inputs only</td><td>Find hidden groups or patterns</td><td>Customer segmentation</td></tr>
+            <tr><th scope="row">Reinforcement</th><td>Rewards from trying actions</td><td>Learn a strategy that maximizes reward</td><td>Game-playing AI, robot control</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== 2.2 DEEP LEARNING ========== -->
+    <section class="concept" id="dl-tech" aria-labelledby="h-dltech">
+      <h2 id="h-dltech">2.2 Deep Learning</h2>
+      <p class="definition">Deep learning uses neural networks, and different network designs are suited to different kinds of data: general numbers, images, sequences, and language.</p>
+
+      <h3>Artificial neural networks (ANN)</h3>
+      <p>An artificial neural network is built from simple units called <b>neurons</b> arranged in layers. Each neuron multiplies its inputs by weights, adds them up, and passes the result through an activation function that decides how strongly to fire. The <b>input layer</b> receives the data, <b>hidden layers</b> transform it, and the <b>output layer</b> gives the answer.</p>
+      <p>Training adjusts the weights. The network makes a prediction, measures the error, and uses a method called backpropagation to work out how each weight should change to reduce it. Repeated over many examples, the weights settle into values that make good predictions.</p>
+      <figure class="fig">
+        <svg id="nnSvg" viewBox="0 0 560 270" role="img" aria-label="A neural network with an input layer of three nodes, two hidden layers of five nodes, and an output layer of two nodes, with every node connected to every node in the next layer"></svg>
+        <figcaption>A small fully connected network. Each line is a weight that training adjusts.</figcaption>
+      </figure>
+      <div class="example">
+        <p><strong>Practical examples:</strong> estimating the chance that a loan applicant will default from a set of numbers about them; predicting equipment failure from sensor readings; recognizing handwritten digits.</p>
+      </div>
+
+      <h3>Convolutional neural networks (CNN)</h3>
+      <p>A CNN is designed for images. Instead of looking at every pixel at once, it slides small <b>filters</b> across the image. Each filter detects one simple pattern, such as an edge or a corner. Later layers combine those into textures, shapes, and eventually whole objects. <b>Pooling</b> layers shrink the result so the network focuses on what was found rather than exactly where.</p>
+      <figure class="fig scroll-x">
+        <svg viewBox="0 0 780 210" role="img" aria-label="CNN pipeline: input image, convolution, pooling, convolution, pooling, flatten, fully connected layer, then output probabilities">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a6b8c"/></marker></defs>
+          <rect x="15" y="55" width="90" height="90" fill="#e8eefb" stroke="#142038" stroke-width="1.5"/>
+          <path d="M15 85H105M15 115H105M45 55V145M75 55V145" stroke="#9fb3dd"/>
+          <text x="60" y="170" text-anchor="middle">Input image</text>
+          <path d="M108 100H138" stroke="#5a6b8c" stroke-width="2" marker-end="url(#ar2)"/>
+          <g fill="#b5c8f0" stroke="#2754d8" stroke-width="1.5"><rect x="165" y="64" width="70" height="70"/><rect x="157" y="72" width="70" height="70"/><rect x="149" y="80" width="70" height="70"/></g>
+          <text x="190" y="175" text-anchor="middle">Convolution</text>
+          <path d="M240 100H268" stroke="#5a6b8c" stroke-width="2" marker-end="url(#ar2)"/>
+          <g fill="#98b2ea" stroke="#2754d8" stroke-width="1.5"><rect x="295" y="76" width="46" height="46"/><rect x="287" y="84" width="46" height="46"/><rect x="279" y="92" width="46" height="46"/></g>
+          <text x="312" y="175" text-anchor="middle">Pooling</text>
+          <path d="M346 105H374" stroke="#5a6b8c" stroke-width="2" marker-end="url(#ar2)"/>
+          <g fill="#b5c8f0" stroke="#2754d8" stroke-width="1.5"><rect x="400" y="82" width="42" height="42"/><rect x="392" y="90" width="42" height="42"/><rect x="384" y="98" width="42" height="42"/><rect x="376" y="106" width="42" height="42"/></g>
+          <text x="410" y="175" text-anchor="middle">Convolution</text>
+          <path d="M450 108H478" stroke="#5a6b8c" stroke-width="2" marker-end="url(#ar2)"/>
+          <g fill="#98b2ea" stroke="#2754d8" stroke-width="1.5"><rect x="500" y="92" width="26" height="26"/><rect x="494" y="98" width="26" height="26"/><rect x="488" y="104" width="26" height="26"/></g>
+          <text x="508" y="175" text-anchor="middle">Pooling</text>
+          <path d="M534 112H558" stroke="#5a6b8c" stroke-width="2" marker-end="url(#ar2)"/>
+          <rect x="572" y="50" width="14" height="100" fill="#7a9be2" stroke="#2754d8"/>
+          <text x="579" y="175" text-anchor="middle">Flatten</text>
+          <g fill="#fff" stroke="#2754d8" stroke-width="1.5"><circle cx="630" cy="75" r="8"/><circle cx="630" cy="100" r="8"/><circle cx="630" cy="125" r="8"/></g>
+          <path d="M638 75L690 70M638 100L690 100M638 125L690 130" stroke="#9fb3dd"/>
+          <text x="630" y="175" text-anchor="middle">Fully connected</text>
+          <rect x="690" y="52" width="80" height="26" rx="4" fill="#cfdcf7" stroke="#2754d8"/><text x="730" y="70" text-anchor="middle">Cat 92%</text>
+          <rect x="690" y="87" width="80" height="26" rx="4" fill="#e8eefb" stroke="#9fb3dd"/><text x="730" y="105" text-anchor="middle">Dog 6%</text>
+          <rect x="690" y="122" width="80" height="26" rx="4" fill="#e8eefb" stroke="#9fb3dd"/><text x="730" y="140" text-anchor="middle">Other 2%</text>
+          <text x="730" y="175" text-anchor="middle">Output</text>
+        </svg>
+        <figcaption>A CNN turns an image into a set of probabilities. The percentages are example values.</figcaption>
+      </figure>
+      <div class="example">
+        <p><strong>Practical examples:</strong> flagging possible pneumonia on chest X-rays for a radiologist to review; spotting cracks or defects on a manufacturing line; automatic photo tagging; reading license plates.</p>
+      </div>
+
+      <h3>Recurrent neural networks (RNN)</h3>
+      <p>An RNN is designed for <b>sequences</b>, where order matters, such as sentences, speech, or sensor readings over time. It reads one item at a time and carries a <b>hidden state</b>, a kind of running memory, from one step to the next. Variants called LSTM and GRU were created to remember information over longer stretches.</p>
+      <figure class="fig scroll-x">
+        <svg viewBox="0 0 620 210" role="img" aria-label="An RNN unrolled over three steps. Each step takes a word, updates a hidden state, and passes the state to the next step">
+          <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <g fill="#cfdcf7" stroke="#2754d8" stroke-width="2"><rect x="50" y="75" width="120" height="60" rx="8"/><rect x="250" y="75" width="120" height="60" rx="8"/><rect x="450" y="75" width="120" height="60" rx="8"/></g>
+          <g text-anchor="middle" style="font-weight:700"><text x="110" y="110">RNN cell</text><text x="310" y="110">RNN cell</text><text x="510" y="110">RNN cell</text></g>
+          <g stroke="#142038" stroke-width="2" marker-end="url(#ar3)"><path d="M172 105H248" marker-end="url(#ar3)"/><path d="M372 105H448"/></g>
+          <text x="210" y="95" text-anchor="middle" class="sm">memory</text><text x="410" y="95" text-anchor="middle" class="sm">memory</text>
+          <g stroke="#142038" stroke-width="2"><path d="M110 175V137" marker-end="url(#ar3)"/><path d="M310 175V137" marker-end="url(#ar3)"/><path d="M510 175V137" marker-end="url(#ar3)"/>
+          <path d="M110 73V40" marker-end="url(#ar3)"/><path d="M310 73V40" marker-end="url(#ar3)"/><path d="M510 73V40" marker-end="url(#ar3)"/></g>
+          <g text-anchor="middle"><text x="110" y="195">"The"</text><text x="310" y="195">"cat"</text><text x="510" y="195">"sat"</text>
+          <text x="110" y="30" class="sm">prediction</text><text x="310" y="30" class="sm">prediction</text><text x="510" y="30" class="sm">next word: "on"</text></g>
+        </svg>
+        <figcaption>The same cell is reused at every step, passing its memory forward. Reading left to right is why RNNs are slow to train and tend to forget early words.</figcaption>
+      </figure>
+      <div class="example">
+        <p><strong>Practical examples:</strong> early voice assistants and predictive keyboards, forecasting from sensor or stock data, and speech recognition. For language, RNNs have been largely replaced by transformers.</p>
+      </div>
+
+      <h3>Transformers</h3>
+      <p>A transformer reads a whole passage at once and uses <b>self-attention</b> to decide which other words matter most for understanding each word. In "The animal didn't cross the street because it was too tired," attention lets the model connect "it" with "animal" rather than "street". Because it does not read strictly one word at a time, a transformer trains much faster on modern hardware and handles long text better than an RNN. Transformers are the foundation of today's LLMs.</p>
+      <div class="pipe" aria-label="Transformer steps">
+        <span>Text split into tokens</span><i>→</i><span>Tokens become numbers (embeddings) plus position</span><i>→</i><span class="rep">Self-attention + feed-forward layers, repeated many times</span><i>→</i><span>Probabilities for the next token</span>
+      </div>
+      <div class="fig">
+        <h4>Try it: attention</h4>
+        <p>Select a word with a dashed outline to see which other words the model might pay attention to when processing it. Darker means more attention. These weights are illustrative values chosen to show the idea, not the output of a real model.</p>
+        <div class="attn" id="attn" role="group" aria-label="Sentence with selectable words"></div>
+        <p id="attnNote" aria-live="polite">Select a word to begin.</p>
+      </div>
+      <div class="example">
+        <p><strong>Practical examples:</strong> ChatGPT, Gemini, and Claude; machine translation; code completion; and vision transformers that analyze images.</p>
+      </div>
+
+      <h3>Computer vision</h3>
+      <p>Computer vision is the field of getting computers to understand images and video. It is a <i>goal</i>, not a single network type. CNNs have long been its main tool, and transformers are increasingly used too.</p>
+      <div class="terms">
+        <div><b>Image classification</b><span>Name what is in a picture.</span></div>
+        <div><b>Object detection</b><span>Find and box each object, as in a self-driving car spotting pedestrians.</span></div>
+        <div><b>Segmentation</b><span>Label every pixel, such as outlining a tumor in a scan.</span></div>
+        <div><b>Face recognition and OCR</b><span>Match faces, or read printed and handwritten text.</span></div>
+      </div>
+      <div class="example">
+        <p><strong>Practical examples:</strong> quality inspection in factories, crop-health monitoring from drone photos, reading medical images, and checkout-free stores.</p>
+      </div>
+
+      <h3>Natural language processing (NLP)</h3>
+      <p>NLP is the field of getting computers to understand and produce human language, in text or speech. Modern NLP is dominated by transformer-based language models.</p>
+      <div class="terms">
+        <div><b>Sentiment analysis</b><span>Decide whether a review is positive or negative.</span></div>
+        <div><b>Translation</b><span>Convert text between languages.</span></div>
+        <div><b>Summarization</b><span>Shorten long documents while keeping the main points.</span></div>
+        <div><b>Speech recognition</b><span>Turn spoken audio into text.</span></div>
+        <div><b>Question answering and chat</b><span>Respond to questions in natural language.</span></div>
+        <div><b>Entity extraction</b><span>Pull out names, dates, and amounts from text.</span></div>
+      </div>
+      <div class="example">
+        <p><strong>Practical examples:</strong> customer-support chatbots, live captions, scanning contracts for key dates, and sorting product reviews by sentiment.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Technology</th><th scope="col">Best suited to</th><th scope="col">Example use</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ANN</th><td>General numeric data</td><td>Loan risk scoring</td></tr>
+            <tr><th scope="row">CNN</th><td>Images and other grid data</td><td>X-ray screening, defect detection</td></tr>
+            <tr><th scope="row">RNN</th><td>Short sequences and time series</td><td>Sensor forecasting</td></tr>
+            <tr><th scope="row">Transformer</th><td>Language, and increasingly images, audio, and code</td><td>ChatGPT, translation</td></tr>
+            <tr><th scope="row">Computer vision</th><td>Field: understanding images and video</td><td>Factory inspection</td></tr>
+            <tr><th scope="row">NLP</th><td>Field: understanding and producing language</td><td>Chatbots, captions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== 2.3 GENERATIVE AI ========== -->
+    <section class="concept" id="genai-tech" aria-labelledby="h-gentech">
+      <h2 id="h-gentech">2.3 Generative AI</h2>
+      <p class="definition">Generative AI learns the patterns in huge collections of existing content, then uses those patterns to produce new content from a short instruction called a prompt.</p>
+      <p>Choose a type of content below to see how it is made, which tools are used, and an example.</p>
+
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Kinds of AI-generated content" id="gtabs">
+          <button class="tab" role="tab" id="t-text" aria-controls="p-text" aria-selected="true">Text</button>
+          <button class="tab" role="tab" id="t-img" aria-controls="p-img" aria-selected="false" tabindex="-1">Images</button>
+          <button class="tab" role="tab" id="t-vid" aria-controls="p-vid" aria-selected="false" tabindex="-1">Videos</button>
+          <button class="tab" role="tab" id="t-aud" aria-controls="p-aud" aria-selected="false" tabindex="-1">Audio and music</button>
+          <button class="tab" role="tab" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Computer programs</button>
+          <button class="tab" role="tab" id="t-doc" aria-controls="p-doc" aria-selected="false" tabindex="-1">Presentations and documents</button>
+        </div>
+
+        <!-- TEXT -->
+        <div class="tabpanel" role="tabpanel" id="p-text" aria-labelledby="t-text">
+          <h3>Generating text</h3>
+          <p><b>How it works:</b> a large language model predicts the next token, over and over, guided by your prompt and the conversation so far. Because it learned from a vast amount of writing, the result reads naturally and can follow instructions about tone, length, and audience.</p>
+          <p><b>Tools:</b> ChatGPT, Google Gemini, Claude, Microsoft Copilot.</p>
+          <div class="prompt"><b>Example prompt</b>Explain photosynthesis to a 10-year-old in three sentences.</div>
+          <div class="output"><b>Example output (written by Claude for this page)</b>
+            <p>Plants make their own food using sunlight. Their green leaves catch the light, take in a gas called carbon dioxide from the air, and soak up water through their roots. The plant turns these into sugar to grow, and gives off oxygen that we breathe.</p>
+          </div>
+          <p><b>Common uses:</b> drafting emails, summarizing articles, tutoring, brainstorming, and translation.</p>
+        </div>
+
+        <!-- IMAGES -->
+        <div class="tabpanel" role="tabpanel" id="p-img" aria-labelledby="t-img" hidden>
+          <h3>Generating images</h3>
+          <p><b>How it works:</b> most image generators use <b>diffusion</b>. During training, the model sees real images being gradually buried in random noise and learns to reverse that. To create a new image, it starts from pure noise and removes a little noise at each step, steered by the words of your prompt, until a clear picture appears.</p>
+          <p><b>Tools:</b> Midjourney, Stable Diffusion, Google Imagen, OpenAI image models, Adobe Firefly.</p>
+          <div class="prompt"><b>Example prompt</b>A watercolor painting of a lighthouse at sunrise, soft pastel colors.</div>
+          <div class="fig">
+            <svg viewBox="0 0 400 240" role="img" aria-label="A simple illustration of a lighthouse at sunrise, covered by a layer of noise that the slider below removes">
+              <defs>
+                <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c6a0"/><stop offset="1" stop-color="#fbe8c8"/></linearGradient>
+                <filter id="noiseF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+              </defs>
+              <rect width="400" height="240" fill="url(#skyG)"/>
+              <circle cx="300" cy="158" r="40" fill="#f7a24b"/>
+              <rect y="160" width="400" height="80" fill="#6f9bc9"/>
+              <path d="M0 185Q50 175 100 185T200 185T300 185T400 185" fill="none" stroke="#a9c5e3" stroke-width="3"/>
+              <path d="M0 210Q50 200 100 210T200 210T300 210T400 210" fill="none" stroke="#a9c5e3" stroke-width="3"/>
+              <ellipse cx="125" cy="163" rx="45" ry="11" fill="#5b6475"/>
+              <polygon points="108,163 142,163 135,85 115,85" fill="#f4f1ea" stroke="#8a8a8a"/>
+              <polygon points="113,110 137,110 135,125 115,125" fill="#b3322e"/>
+              <rect x="113" y="70" width="24" height="15" fill="#ffd96b" stroke="#8a8a8a"/>
+              <polygon points="110,70 140,70 125,54" fill="#b3322e"/>
+              <g id="noiseG" opacity="1"><rect width="400" height="240" fill="#808080"/><rect width="400" height="240" filter="url(#noiseF)"/></g>
+            </svg>
+            <div class="slider-row">
+              <label for="denoise">Noise removed:</label>
+              <input type="range" id="denoise" min="0" max="10" value="0">
+              <output id="denoiseLbl" for="denoise">Step 0 of 10: pure noise</output>
+            </div>
+            <figcaption>An illustration of the diffusion idea, drawn by hand for this page. Real models work mathematically, guided by the prompt, rather than by fading a layer of noise.</figcaption>
+          </div>
+          <!-- Add your own AI-generated image here, for example:
+          <figure class="fig"><img src="images/lighthouse.png" alt="Describe the image" style="max-width:100%;height:auto"><figcaption>Generated with [tool name] using the prompt above.</figcaption></figure>
+          -->
+          <p><b>Common uses:</b> concept art, marketing graphics, product mockups, and editing or extending existing photos.</p>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="tabpanel" role="tabpanel" id="p-vid" aria-labelledby="t-vid" hidden>
+          <h3>Generating videos</h3>
+          <p><b>How it works:</b> a video is a sequence of images shown quickly. Video generators apply diffusion-style methods across many frames at once and must keep objects, lighting, and motion consistent from frame to frame. Some tools create a clip from text; others animate a still image you provide.</p>
+          <p><b>Tools:</b> OpenAI Sora, Google Veo, Runway, Pika.</p>
+          <div class="prompt"><b>Example prompt</b>A red ball bouncing across a sunny park, camera follows from the side, 5 seconds.</div>
+          <figure class="fig scroll-x">
+            <svg viewBox="0 0 520 120" role="img" aria-label="Five frames of a ball bouncing from left to right">
+              <g stroke="#c5d0e4"><rect x="10" y="5" width="90" height="90" fill="#e3eefc"/><rect x="110" y="5" width="90" height="90" fill="#e3eefc"/><rect x="210" y="5" width="90" height="90" fill="#e3eefc"/><rect x="310" y="5" width="90" height="90" fill="#e3eefc"/><rect x="410" y="5" width="90" height="90" fill="#e3eefc"/></g>
+              <g fill="#8fc48a"><rect x="11" y="78" width="88" height="16"/><rect x="111" y="78" width="88" height="16"/><rect x="211" y="78" width="88" height="16"/><rect x="311" y="78" width="88" height="16"/><rect x="411" y="78" width="88" height="16"/></g>
+              <g fill="#b3322e"><circle cx="30" cy="30" r="10"/><circle cx="135" cy="52" r="10"/><circle cx="255" cy="66" r="10"/><circle cx="360" cy="52" r="10"/><circle cx="470" cy="30" r="10"/></g>
+              <g text-anchor="middle" class="sm"><text x="55" y="112">frame 1</text><text x="155" y="112">frame 2</text><text x="255" y="112">frame 3</text><text x="355" y="112">frame 4</text><text x="455" y="112">frame 5</text></g>
+            </svg>
+            <figcaption>A hand-drawn illustration: each frame must agree with its neighbors so the ball appears to move smoothly.</figcaption>
+          </figure>
+          <p><b>Common uses:</b> ads, storyboards, explainer clips, and visual effects. <b>Limits:</b> clips are usually short, and the physics or details can look wrong.</p>
+          <p class="warn">Realistic fake videos of real people can mislead viewers. Many platforms ask creators to label AI-generated video.</p>
+        </div>
+
+        <!-- AUDIO -->
+        <div class="tabpanel" role="tabpanel" id="p-aud" aria-labelledby="t-aud" hidden>
+          <h3>Generating audio and music</h3>
+          <p><b>How it works:</b> audio is converted into a form a model can learn from, such as a spectrogram (a picture of sound over time) or a sequence of audio tokens. The model learns the patterns of speech, instruments, and song structure, then generates new sound from a text description. Speech systems also read text aloud in a chosen voice.</p>
+          <p><b>Tools:</b> ElevenLabs for voices, Suno and Udio for songs, and music and speech models from Google and OpenAI.</p>
+          <div class="prompt"><b>Example prompt</b>An upbeat lo-fi instrumental with soft piano and a slow drum beat, about 60 seconds.</div>
+          <div class="output"><b>What a tool would return</b>
+            <ul>
+              <li>An audio track matching the described mood, instruments, and length.</li>
+              <li>For a song prompt with lyrics, a sung vocal that follows them.</li>
+              <li>For a script, a narration in the voice you selected.</li>
+            </ul>
+          </div>
+          <p><b>Common uses:</b> background music, voice-overs, audiobooks, accessibility tools that read text aloud, and sound effects.</p>
+          <p class="warn">Copying a real person's voice without permission raises serious consent and fraud concerns. Use only voices you have the right to use.</p>
+        </div>
+
+        <!-- CODE -->
+        <div class="tabpanel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
+          <h3>Generating computer programs</h3>
+          <p><b>How it works:</b> language models are trained on large amounts of public code and documentation, so they learn the syntax and common patterns of many programming languages. Given a description, they write code; given an error message, they suggest a fix. AI coding agents go further, editing several files and running tests.</p>
+          <p><b>Tools:</b> GitHub Copilot, Cursor, ChatGPT, Gemini, Claude.</p>
+          <div class="prompt"><b>Example prompt</b>Write a JavaScript function that checks whether a word or phrase is a palindrome, ignoring case and punctuation.</div>
+          <div class="output"><b>Example output (written by Claude for this page)</b>
+<pre class="code">function isPalindrome(text) {
+  const cleaned = text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return cleaned === cleaned.split("").reverse().join("");
+}</pre>
+          </div>
+          <p>This is the real function running below, so you can test it.</p>
+          <div class="runner">
+            <label for="palIn">Try a phrase:</label>
+            <input type="text" id="palIn" value="A man, a plan, a canal: Panama">
+            <button type="button" id="palBtn">Test it</button>
+            <output id="palOut" for="palIn" aria-live="polite"></output>
+          </div>
+          <p class="warn">AI-written code can contain bugs and security flaws. Read it, test it, and make sure you understand it before using it.</p>
+        </div>
+
+        <!-- DOCS -->
+        <div class="tabpanel" role="tabpanel" id="p-doc" aria-labelledby="t-doc" hidden>
+          <h3>Generating presentations and documents</h3>
+          <p><b>How it works:</b> a language model writes the content, such as an outline, slide text, speaker notes, or a report, and the tool places it in a layout. Some tools do this inside the program you already use; others create a downloadable file. The model can also summarize or rewrite documents you give it.</p>
+          <p><b>Tools:</b> Microsoft Copilot in PowerPoint and Word, Gemini in Google Slides and Docs, Gamma, and chat assistants that create files.</p>
+          <div class="prompt"><b>Example prompt</b>Create a 5-slide presentation on recycling for middle school students.</div>
+          <div class="output"><b>Example output (written by Claude for this page)</b>
+            <ol>
+              <li><b style="display:inline">Why recycling matters.</b> Less waste in landfills and less raw material taken from nature.</li>
+              <li><b style="display:inline">What can be recycled.</b> Paper, cardboard, glass, metal cans, and many plastics.</li>
+              <li><b style="display:inline">How to sort correctly.</b> Rinse containers and keep food waste out of the bin.</li>
+              <li><b style="display:inline">What happens next.</b> Materials are collected, sorted, cleaned, and made into new products.</li>
+              <li><b style="display:inline">What you can do.</b> Reduce, reuse, then recycle, and start a bin at school.</li>
+            </ol>
+          </div>
+          <p><b>Common uses:</b> first drafts of slide decks, meeting summaries, reports, lesson plans, and formatting or rewriting existing documents.</p>
+          <p class="warn">Always check names, numbers, and claims. The layout may look polished even when a fact is wrong.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -499,7 +928,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -672,6 +1101,125 @@
   });
 
   refresh(false);
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function s(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  /* ---------- neural network diagram ---------- */
+  var nn = document.getElementById("nnSvg");
+  if (nn) {
+    var layers = [3, 5, 5, 2], pos = [];
+    layers.forEach(function (n, i) {
+      var x = 70 + i * 140, col = [];
+      for (var j = 0; j < n; j++) col.push({ x: x, y: 120 + (j - (n - 1) / 2) * 44 });
+      pos.push(col);
+    });
+    for (var i = 0; i < pos.length - 1; i++)
+      pos[i].forEach(function (a) { pos[i + 1].forEach(function (b) {
+        s("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#9fb3dd", "stroke-width": 1 }, nn);
+      }); });
+    var fills = ["#cfdcf7", "#98b2ea", "#98b2ea", "#fbeccb"];
+    pos.forEach(function (col, i) { col.forEach(function (p) {
+      s("circle", { cx: p.x, cy: p.y, r: 13, fill: fills[i], stroke: "#2754d8", "stroke-width": 2 }, nn);
+    }); });
+    [["Input layer", 70], ["Hidden layers", 280], ["Output layer", 490]].forEach(function (l) {
+      var t = s("text", { x: l[1], y: 250, "text-anchor": "middle" }, nn);
+      t.textContent = l[0];
+    });
+  }
+
+  /* ---------- attention demo ---------- */
+  var words = ["The", "animal", "didn't", "cross", "the", "street", "because", "it", "was", "tired"];
+  var W = {
+    7: [.02, .52, .03, .04, .02, .14, .03, .05, .05, .10],
+    9: [.01, .30, .03, .02, .01, .05, .05, .20, .08, .25],
+    3: [.03, .28, .12, .10, .05, .32, .02, .02, .02, .04],
+    1: [.12, .30, .08, .10, .04, .06, .04, .12, .04, .10]
+  };
+  var box = document.getElementById("attn"), note = document.getElementById("attnNote");
+  var toks = [];
+  if (box) {
+    words.forEach(function (w, i) {
+      var el = document.createElement(W[i] ? "button" : "span");
+      el.className = "tok";
+      if (W[i]) el.type = "button";
+      var t = document.createElement("span"); t.textContent = w;
+      var sm = document.createElement("small");
+      el.appendChild(t); el.appendChild(sm);
+      box.appendChild(el); toks.push({ el: el, sm: sm });
+      if (W[i]) el.addEventListener("click", function () { pick(i); });
+    });
+  }
+  function pick(q) {
+    toks.forEach(function (t, i) {
+      var w = W[q][i];
+      t.el.style.background = "rgba(39,84,216," + Math.min(1, w * 1.7).toFixed(2) + ")";
+      t.el.style.color = w > .22 ? "#fff" : "";
+      t.sm.textContent = Math.round(w * 100) + "%";
+      t.sm.style.color = w > .22 ? "#fff" : "";
+      if (W[i]) t.el.classList.toggle("sel", i === q);
+    });
+    var top = -1;
+    W[q].forEach(function (w, i) { if (i !== q && (top === -1 || w > W[q][top])) top = i; });
+    note.textContent = "When processing \"" + words[q] + "\", the strongest attention (outside itself) goes to \"" + words[top] + "\" at " + Math.round(W[q][top] * 100) + "%.";
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("#gtabs [role=tab]"));
+  function selectTab(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") n = tabs[0];
+      if (e.key === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n); }
+    });
+  });
+
+  /* ---------- denoising slider ---------- */
+  var sl = document.getElementById("denoise"), g = document.getElementById("noiseG"), lbl = document.getElementById("denoiseLbl");
+  if (sl) sl.addEventListener("input", function () {
+    var v = +sl.value;
+    g.setAttribute("opacity", (1 - v / 10).toFixed(2));
+    lbl.textContent = v === 0 ? "Step 0 of 10: pure noise" : v === 10 ? "Step 10 of 10: finished image" : "Step " + v + " of 10";
+  });
+
+  /* ---------- palindrome (the generated function) ---------- */
+  function isPalindrome(text) {
+    var cleaned = text.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return cleaned === cleaned.split("").reverse().join("");
+  }
+  var pb = document.getElementById("palBtn");
+  function runPal() {
+    var v = document.getElementById("palIn").value;
+    var out = document.getElementById("palOut");
+    if (!v.trim()) { out.textContent = "Type something first."; return; }
+    out.textContent = isPalindrome(v) ? "true: it is a palindrome" : "false: it is not a palindrome";
+  }
+  if (pb) {
+    pb.addEventListener("click", runPal);
+    document.getElementById("palIn").addEventListener("keydown", function (e) { if (e.key === "Enter") runPal(); });
+  }
 })();
 </script>
 </body>
