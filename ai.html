@@ -405,6 +405,39 @@
   .findings li { margin-bottom: .55rem; }
   .fig select { font: inherit; font-size: 1rem; padding: .35rem .6rem; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
 
+  /* ---------- Part 5 ---------- */
+  .fig svg .node { cursor: pointer; }
+  .fig svg .node rect { fill: #e8eefb; stroke: #2754d8; stroke-width: 2; transition: fill .2s; }
+  .fig svg .node.done rect { fill: #cfdcf7; }
+  .fig svg .node.active rect { fill: #2754d8; }
+  .fig svg .node.active text { fill: #fff; }
+  .fig svg .node circle { fill: #142038; }
+  .fig svg .node text.num { fill: #fff; font-weight: 700; }
+  .fig svg .node text.lbl { font-weight: 700; font-size: 14px; }
+  .scroll-x.wide svg { min-width: 900px; }
+  .wfctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .8rem 0; }
+  .wfctl label { font: 700 .95rem var(--head); }
+  .wfctl select { font: inherit; font-size: 1rem; padding: .4rem .6rem; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); max-width: 100%; }
+  .wfctl button { font: 700 .95rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 6px; padding: .45rem .9rem; cursor: pointer; }
+  .wfctl button.alt { background: var(--ink); }
+  .wfctl button:disabled { opacity: .45; cursor: not-allowed; }
+  .wfsteps { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .8rem; }
+  .wfsteps button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--cobalt); background: #fff; color: var(--cobalt-dark); font: 700 1rem var(--head); cursor: pointer; }
+  .wfsteps button.on { background: var(--cobalt); color: #fff; }
+  .wfsteps button.past { background: var(--sky); }
+  .wfpanel { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--cobalt); border-radius: 8px; padding: .9rem 1.1rem; max-width: 76ch; }
+  .wfpanel h4 { font: 800 1.2rem var(--head); margin: 0 0 .4rem; }
+  .wfpanel p { margin: 0 0 .6rem; font-size: 1.04rem; }
+  .wfpanel .req { background: var(--amber-bg); border-left: 5px solid var(--amber); border-radius: 6px; padding: .5rem .8rem; margin-bottom: .8rem; }
+  .wfpanel .req b, .wfpanel .exs b { font: 700 .78rem var(--head); text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: .1rem; }
+  .wfpanel .exs { background: #eef3fd; border-radius: 6px; padding: .5rem .8rem; margin: 0; }
+  .ladder { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: .6rem; max-width: 78ch; }
+  .ladder li { display: grid; grid-template-columns: 1fr; gap: .25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; }
+  .ladder b { font-family: var(--head); }
+  .ladder .bar { height: 8px; border-radius: 4px; background: #dde4f3; overflow: hidden; }
+  .ladder .bar i { display: block; height: 100%; background: var(--cobalt); }
+  .ladder span.t { font-size: 1rem; color: var(--muted); }
+
   @media (prefers-reduced-motion: reduce) {
     .typing i { animation: none; opacity: .6; }
     html { scroll-behavior: auto; }
@@ -459,7 +492,14 @@
       <li><a href="#app-data">Application 3: Data analysis</a></li>
     </ol>
 
-    <!-- PART 5+ NAV LINKS GO HERE -->
+    <h2>Part 5: AI agents</h2>
+    <ol id="toc5">
+      <li><a href="#agents-concepts">5.1 Understanding AI agents</a></li>
+      <li><a href="#agents-workflow">5.2 Agent workflow</a></li>
+      <li><a href="#agents-examples">5.3 Practical examples</a></li>
+    </ol>
+
+    <!-- PART 6+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -1739,7 +1779,260 @@
 
     <!-- Application 3 JavaScript is in the script block near the end of this file -->
 
-    <!-- PART 5+ SECTIONS GO HERE -->
+    <!-- ===================== PART 5 ===================== -->
+    <header class="partbanner">
+      <h2>Part 5. AI Agents and Autonomous Decision-Making</h2>
+      <p>A chatbot answers. An agent gets things done. This part explains what AI agents are, how they take in information, make decisions, and act, how teams of agents cooperate, and what the broader idea of agentic AI means. It ends with an interactive workflow and practical examples.</p>
+    </header>
+
+    <!-- ========== 5.1 CONCEPTS ========== -->
+    <section class="concept" id="agents-concepts" aria-labelledby="h-agc">
+      <h2 id="h-agc">5.1 Understanding AI Agents</h2>
+
+      <h3>1. What is an AI agent?</h3>
+      <p class="definition">An AI agent is a software system that uses an AI model, usually a large language model, to pursue a goal on its own: it takes in information, decides what to do, and acts through tools, repeating until the job is done.</p>
+      <p>Four traits set an agent apart:</p>
+      <ul class="plain">
+        <li><b>Goal-directed:</b> it works toward an outcome you describe, not just a reply to one message.</li>
+        <li><b>Autonomous:</b> it chooses its own next steps instead of waiting to be told each one.</li>
+        <li><b>Tool-using:</b> it can search, run code, read and edit files, or call other software.</li>
+        <li><b>Adaptive:</b> it watches the results of its actions and changes course when something goes wrong.</li>
+      </ul>
+
+      <h3>2. What is the difference between an AI chatbot and an AI agent?</h3>
+      <p>A chatbot is built to <b>talk</b>. An agent is built to <b>do</b>. The chatbot answers your question and waits; the agent takes a goal and works through the steps needed to reach it.</p>
+      <figure class="fig scroll-x wide">
+        <svg viewBox="0 0 860 230" role="img" aria-label="Left: a chatbot takes one question from the user, passes it to the model, and returns one reply. Right: an agent takes a goal and runs a loop of plan, use tool, and check until it returns a finished result.">
+          <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <text x="190" y="26" text-anchor="middle" style="font-size:17px;font-weight:800">AI chatbot</text>
+          <text x="640" y="26" text-anchor="middle" style="font-size:17px;font-weight:800">AI agent</text>
+          <rect x="10" y="95" width="70" height="46" rx="8" fill="#e8eefb" stroke="#2754d8" stroke-width="2"/><text x="45" y="123" text-anchor="middle">You</text>
+          <path d="M82 118H128" stroke="#142038" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="130" y="95" width="110" height="46" rx="8" fill="#cfdcf7" stroke="#2754d8" stroke-width="2"/><text x="185" y="123" text-anchor="middle">AI model</text>
+          <path d="M242 118H288" stroke="#142038" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="290" y="95" width="80" height="46" rx="8" fill="#e8eefb" stroke="#2754d8" stroke-width="2"/><text x="330" y="123" text-anchor="middle">Reply</text>
+          <text x="190" y="196" text-anchor="middle" class="sm">One question, one answer</text>
+          <rect x="420" y="95" width="70" height="46" rx="8" fill="#fbeccb" stroke="#b9770e" stroke-width="2"/><text x="455" y="123" text-anchor="middle">Goal</text>
+          <path d="M492 118H528" stroke="#142038" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="530" y="45" width="230" height="140" rx="12" fill="#f3f7ff" stroke="#2754d8" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="645" y="66" text-anchor="middle" class="sm">repeats until the goal is met</text>
+          <rect x="540" y="92" width="62" height="32" rx="6" fill="#cfdcf7" stroke="#2754d8"/><text x="571" y="113" text-anchor="middle">Plan</text>
+          <path d="M604 108H618" stroke="#142038" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="620" y="92" width="76" height="32" rx="6" fill="#cfdcf7" stroke="#2754d8"/><text x="658" y="113" text-anchor="middle">Use tool</text>
+          <path d="M698 108H708" stroke="#142038" stroke-width="2"/>
+          <rect x="700" y="92" width="52" height="32" rx="6" fill="#cfdcf7" stroke="#2754d8"/><text x="726" y="113" text-anchor="middle">Check</text>
+          <path d="M726 126V158H571V128" fill="none" stroke="#142038" stroke-width="2" marker-end="url(#ar5)"/>
+          <path d="M762 118H800" stroke="#142038" stroke-width="2" marker-end="url(#ar5)"/>
+          <rect x="802" y="95" width="50" height="46" rx="8" fill="#cdebd9" stroke="#1c7a4b" stroke-width="2"/><text x="827" y="123" text-anchor="middle">Done</text>
+          <text x="640" y="212" text-anchor="middle" class="sm">A goal, then many steps</text>
+        </svg>
+        <figcaption>A chatbot responds once per message. An agent loops through planning, acting, and checking.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">&nbsp;</th><th scope="col">AI chatbot</th><th scope="col">AI agent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Main job</th><td>Answer questions in conversation</td><td>Complete tasks and reach goals</td></tr>
+            <tr><th scope="row">Initiative</th><td>Waits for each message</td><td>Decides its own next steps</td></tr>
+            <tr><th scope="row">Tools</th><td>Usually few or none</td><td>Uses search, code, files, and other software</td></tr>
+            <tr><th scope="row">Memory</th><td>The current conversation</td><td>Task progress, notes, and sometimes long-term memory</td></tr>
+            <tr><th scope="row">Output</th><td>Text, images, or other content</td><td>Finished work and real actions</td></tr>
+            <tr><th scope="row">Human oversight</th><td>You read every reply</td><td>You set the goal and review at checkpoints</td></tr>
+            <tr><th scope="row">Main risk</th><td>A wrong or misleading answer</td><td>A wrong action with real consequences</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example">
+        <p><strong>Example:</strong> ask a chatbot "how do I fix this failing test?" and it explains what might be wrong. Ask a coding agent to "fix the failing test" and it runs the tests, edits the code, runs them again, and reports back. The line between the two is blurring, because popular chat assistants now include agent features.</p>
+      </div>
+
+      <h3>3. How does an AI agent receive information?</h3>
+      <p>Agents take in information from several sources, often called <b>perception</b>:</p>
+      <div class="terms">
+        <div><b>People</b><span>Typed or spoken requests, uploaded files, and images.</span></div>
+        <div><b>Tool results</b><span>Search results, database rows, program output, and error messages from actions it already took.</span></div>
+        <div><b>Events and sensors</b><span>A new email, a schedule trigger, or a machine sensor reading.</span></div>
+        <div><b>Documents and knowledge</b><span>Relevant passages retrieved from files or company knowledge bases.</span></div>
+        <div><b>Memory</b><span>Earlier conversations, saved preferences, and notes about progress so far.</span></div>
+        <div><b>The environment</b><span>The contents of a web page, a screen, or a code project it is working in.</span></div>
+      </div>
+      <p>A model can only consider a limited amount of text at once (its context window), so agents summarize, take notes, and retrieve only what is relevant. One more thing to remember: text found on a web page or in a document is <i>data</i>, not a command. Attackers can hide instructions in content to trick an agent, which is called prompt injection, so well-built agents treat outside content with suspicion.</p>
+
+      <h3>4. How does an AI agent make decisions?</h3>
+      <p>The AI model acts as the agent's "brain". At each step it looks at the goal, what has happened so far, and the tools it has, then chooses the next action. Several techniques help it decide well:</p>
+      <ul class="plain">
+        <li><b>Step-by-step reasoning:</b> working through a problem in stages instead of guessing.</li>
+        <li><b>Think, act, observe:</b> a common pattern where the agent reasons, takes one action, reads the result, and reasons again.</li>
+        <li><b>Planning:</b> breaking a big goal into ordered smaller tasks, and revising the plan when results surprise it.</li>
+        <li><b>Rules and guardrails:</b> fixed limits set by developers, such as "never delete files" or "ask before spending money".</li>
+        <li><b>Self-checking:</b> reviewing its own output against the goal before finishing.</li>
+        <li><b>Learned strategies:</b> some agents are trained with reinforcement learning, as in Part 2, to choose actions that earn the best long-term reward.</li>
+      </ul>
+      <p>Because models can make mistakes, important decisions are usually routed to a person for approval.</p>
+
+      <h3>5. How does an AI agent execute tasks?</h3>
+      <p>Agents act through <b>tools</b>. The model cannot click or type by itself, so it writes a structured request naming a tool and its inputs. The surrounding program runs the tool and sends the result back to the model, which decides what to do next. This is often called function calling or tool use, and shared standards such as the Model Context Protocol (MCP) help connect agents to many different tools.</p>
+      <pre class="code">{
+  "tool": "search_web",
+  "arguments": { "query": "AI plant disease detection recent studies" }
+}</pre>
+      <p>Typical tools include web search, a code interpreter, a file editor, a web browser, and connections to email, calendars, databases, and company systems. To keep this safe, agents are given only the permissions they need, run risky actions in sandboxes, ask for approval before irreversible steps, and keep logs of what they did.</p>
+      <figure class="fig scroll-x">
+        <svg viewBox="0 0 760 250" role="img" aria-label="The agent loop: inputs flow into the AI model, which decides and acts through tools, and tool results return as new information">
+          <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <text x="95" y="24" text-anchor="middle" style="font-weight:800">1. Receive information</text>
+          <text x="370" y="24" text-anchor="middle" style="font-weight:800">2. Decide</text>
+          <text x="660" y="24" text-anchor="middle" style="font-weight:800">3. Act</text>
+          <rect x="10" y="36" width="170" height="164" rx="10" fill="#fbeccb" stroke="#b9770e" stroke-width="2"/>
+          <g class="sm" style="fill:#142038"><text x="26" y="64">User request</text><text x="26" y="90">Files and documents</text><text x="26" y="116">Tool results</text><text x="26" y="142">Sensors and events</text><text x="26" y="168">Memory and notes</text></g>
+          <path d="M182 118H268" stroke="#142038" stroke-width="2" marker-end="url(#ar6)"/>
+          <rect x="270" y="50" width="200" height="136" rx="10" fill="#cfdcf7" stroke="#2754d8" stroke-width="2"/>
+          <text x="370" y="82" text-anchor="middle" style="font-weight:700">AI model</text>
+          <g class="sm" style="fill:#142038" text-anchor="middle"><text x="370" y="108">Understands the goal</text><text x="370" y="128">Reasons and plans</text><text x="370" y="148">Picks the next action</text><text x="370" y="168">Checks the result</text></g>
+          <path d="M472 118H568" stroke="#142038" stroke-width="2" marker-end="url(#ar6)"/>
+          <rect x="570" y="36" width="180" height="164" rx="10" fill="#cdebd9" stroke="#1c7a4b" stroke-width="2"/>
+          <g class="sm" style="fill:#142038"><text x="586" y="64">Search the web</text><text x="586" y="90">Run code</text><text x="586" y="116">Read and edit files</text><text x="586" y="142">Send email or book</text><text x="586" y="168">Call other software</text></g>
+          <path d="M660 202V232H95V202" fill="none" stroke="#142038" stroke-width="2" marker-end="url(#ar6)"/>
+          <text x="378" y="246" text-anchor="middle" class="sm">Results come back as new information, and the loop repeats</text>
+        </svg>
+        <figcaption>The cycle behind questions 3 to 5: receive information, decide, act, and feed the results back in.</figcaption>
+      </figure>
+
+      <h3>6. What are multi-agent systems?</h3>
+      <p class="definition">A multi-agent system is a group of AI agents, each with its own role, that cooperate to finish a bigger task than one agent would handle well alone.</p>
+      <p>A common design has a <b>manager</b> (orchestrator) agent that splits the goal, hands pieces to <b>specialist</b> agents, and combines their results. The specialists share information and tools.</p>
+      <figure class="fig scroll-x">
+        <svg viewBox="0 0 760 300" role="img" aria-label="A manager agent delegates to a research agent, a coding agent, a testing agent, and a review agent, which all share memory and tools">
+          <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <rect x="280" y="14" width="200" height="56" rx="10" fill="#2754d8"/>
+          <text x="380" y="38" text-anchor="middle" style="fill:#fff;font-weight:800">Manager agent</text><text x="380" y="57" text-anchor="middle" class="sm" style="fill:#dbe5fb">plans and delegates</text>
+          <g stroke="#142038" stroke-width="2" fill="none"><path d="M330 72L102 126" marker-start="url(#ar7)" marker-end="url(#ar7)"/><path d="M360 72L287 126" marker-start="url(#ar7)" marker-end="url(#ar7)"/><path d="M400 72L472 126" marker-start="url(#ar7)" marker-end="url(#ar7)"/><path d="M430 72L657 126" marker-start="url(#ar7)" marker-end="url(#ar7)"/></g>
+          <g fill="#cfdcf7" stroke="#2754d8" stroke-width="2"><rect x="20" y="130" width="165" height="58" rx="10"/><rect x="205" y="130" width="165" height="58" rx="10"/><rect x="390" y="130" width="165" height="58" rx="10"/><rect x="575" y="130" width="165" height="58" rx="10"/></g>
+          <g text-anchor="middle" style="font-weight:700"><text x="102" y="156">Research agent</text><text x="287" y="156">Coding agent</text><text x="472" y="156">Testing agent</text><text x="657" y="156">Review agent</text></g>
+          <g text-anchor="middle" class="sm"><text x="102" y="176">finds information</text><text x="287" y="176">writes the code</text><text x="472" y="176">runs the checks</text><text x="657" y="176">looks for mistakes</text></g>
+          <g stroke="#5a6b8c" stroke-width="1.5" stroke-dasharray="4 3"><path d="M102 190V236"/><path d="M287 190V236"/><path d="M472 190V236"/><path d="M657 190V236"/></g>
+          <rect x="20" y="238" width="720" height="44" rx="8" fill="#fbeccb" stroke="#b9770e" stroke-width="2"/>
+          <text x="380" y="265" text-anchor="middle" style="font-weight:700">Shared memory, tools, and data</text>
+        </svg>
+        <figcaption>One example layout for a software task. Real systems vary the number and roles of agents.</figcaption>
+      </figure>
+      <div class="proscons">
+        <div class="pros"><h4>Advantages</h4><ul><li>Specialists can focus on what they do best.</li><li>Agents can work in parallel to save time.</li><li>Reviewer agents can catch another agent's mistakes.</li></ul></div>
+        <div class="cons"><h4>Challenges</h4><ul><li>Coordinating agents adds complexity and cost.</li><li>One agent's error can spread to the others.</li><li>Harder to debug and to know who is accountable.</li></ul></div>
+      </div>
+      <div class="example">
+        <p><strong>Real-world flavor:</strong> Google Antigravity (Part 3) has a Manager view for running several coding agents at once, and logistics companies explore agents for inventory, shipping, and pricing that coordinate with each other.</p>
+      </div>
+
+      <h3>7. What is agentic AI?</h3>
+      <p class="definition">Agentic AI describes AI that acts with a degree of autonomy: it pursues goals over many steps, plans, uses tools, and adapts, instead of only responding to a single prompt.</p>
+      <p>An "AI agent" is a particular system. "Agentic AI" is the wider approach or quality, and it comes in degrees. The ladder below shows how autonomy grows and human control shrinks as systems become more agentic.</p>
+      <ol class="ladder" aria-label="Levels of autonomy">
+        <li><b>1. Chatbot</b><span class="t">Answers questions. You do the work.</span><div class="bar" aria-hidden="true"><i style="width:20%"></i></div></li>
+        <li><b>2. Assistant with tools</b><span class="t">Searches or analyzes to answer better. You decide what to do.</span><div class="bar" aria-hidden="true"><i style="width:40%"></i></div></li>
+        <li><b>3. Agent with approval</b><span class="t">Plans and acts, but asks before important steps.</span><div class="bar" aria-hidden="true"><i style="width:60%"></i></div></li>
+        <li><b>4. Autonomous agent</b><span class="t">Completes whole tasks within set limits and reports back.</span><div class="bar" aria-hidden="true"><i style="width:80%"></i></div></li>
+        <li><b>5. Multi-agent system</b><span class="t">Teams of agents coordinate on large goals while people set goals and review results.</span><div class="bar" aria-hidden="true"><i style="width:100%"></i></div></li>
+      </ol>
+      <p>More autonomy can save a great deal of time, but it also raises the stakes. A mistaken action can be harder to undo than a mistaken answer, so most real deployments keep a person in the loop for decisions that are costly, sensitive, or irreversible.</p>
+    </section>
+
+    <!-- ========== 5.2 WORKFLOW ========== -->
+    <section class="concept" id="agents-workflow" aria-labelledby="h-agw">
+      <h2 id="h-agw">5.2 Visual Workflow of an AI Agent</h2>
+      <p class="definition">Every agent follows the same seven-step workflow, from receiving a request to delivering a final answer, with a feedback loop when the result is not good enough.</p>
+
+      <figure class="fig scroll-x wide">
+        <svg id="wfSvg" viewBox="0 0 1040 230" role="img" aria-label="Seven-step agent workflow: receive the user request, understand the task, plan the steps, select tools, execute the task, evaluate the results, provide the final response. A feedback arrow returns from evaluate to plan.">
+          <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <g id="wfNodes"></g>
+          <path d="M806 130V182H362V132" fill="none" stroke="#b9770e" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ar8)"/>
+          <text x="584" y="206" text-anchor="middle" style="font-weight:700;fill:#b9770e">Result not good enough? Revise the plan and try again.</text>
+        </svg>
+        <figcaption>Select a step or use the controls below to watch an agent work through a real task.</figcaption>
+      </figure>
+
+      <div class="wfctl">
+        <label for="wfExample">Example task:</label>
+        <select id="wfExample"></select>
+        <button type="button" id="wfBack">Back</button>
+        <button type="button" id="wfNext">Start</button>
+        <button type="button" id="wfPlay" class="alt">Auto-play</button>
+        <button type="button" id="wfReset" class="alt">Reset</button>
+      </div>
+      <div class="wfsteps" id="wfSteps" role="group" aria-label="Jump to step"></div>
+      <div class="wfpanel" id="wfPanel" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== 5.3 EXAMPLES ========== -->
+    <section class="concept" id="agents-examples" aria-labelledby="h-age">
+      <h2 id="h-age">5.3 Practical Examples of AI Agents</h2>
+      <p class="definition">Four examples show how the same workflow adapts to different jobs. Try each one in the interactive workflow above.</p>
+
+      <article class="toolcard" id="ex-research" aria-labelledby="n-exr">
+        <header><h3 id="n-exr">Example 1: AI research assistant</h3><p class="by">Finds, reads, and summarizes sources <span class="badge">Research</span></p></header>
+        <div class="tgrid">
+          <div><h4>Goal</h4><p>Produce a short, sourced summary of what research says about a question.</p></div>
+          <div><h4>How it receives information</h4><p>From the user's question, search results, the text of papers and web pages, and notes it saves along the way.</p></div>
+          <div><h4>How it decides</h4><p>It chooses which sources look most relevant, notices when sources disagree or something is missing, and decides whether to search again.</p></div>
+          <div><h4>How it acts</h4><p>It uses web or academic search, a document reader, and note-taking, then writes the summary with citations.</p></div>
+        </div>
+        <h4>Real-world versions</h4>
+        <p>Research modes in chat assistants, such as Gemini's Deep Research, and NotebookLM, which answers from sources you provide (see Part 3).</p>
+        <h4>Human role and risks</h4>
+        <p>The person checks the citations. Agents can misread a source or cite something that does not say what they claim.</p>
+      </article>
+
+      <article class="toolcard" id="ex-coding" aria-labelledby="n-exc">
+        <header><h3 id="n-exc">Example 2: AI programming assistant</h3><p class="by">Reads, changes, and tests code <span class="badge">Programming</span></p></header>
+        <div class="tgrid">
+          <div><h4>Goal</h4><p>Fix a bug or build a feature in a software project and prove it works.</p></div>
+          <div><h4>How it receives information</h4><p>From the task description, the project's files, error messages, and the output of test runs.</p></div>
+          <div><h4>How it decides</h4><p>It decides which files to open, what change to make, and whether a failing test means the fix worked or caused a new problem.</p></div>
+          <div><h4>How it acts</h4><p>It uses a terminal to run commands and tests, and an editor to change files, then reports what it changed.</p></div>
+        </div>
+        <h4>Real-world versions</h4>
+        <p>GitHub Copilot's agent mode and coding agent, and Google Antigravity (both covered in Part 3).</p>
+        <h4>Human role and risks</h4>
+        <p>A developer reviews every change before it ships. Agents can introduce bugs or security flaws, so code review stays essential.</p>
+      </article>
+
+      <article class="toolcard" id="ex-education" aria-labelledby="n-exe">
+        <header><h3 id="n-exe">Example 3: AI education assistant</h3><p class="by">Personalized study support <span class="badge">Education</span></p></header>
+        <div class="tgrid">
+          <div><h4>Goal</h4><p>Help a student master a topic before a quiz.</p></div>
+          <div><h4>How it receives information</h4><p>From course notes, the student's answers to practice questions, and the quiz date.</p></div>
+          <div><h4>How it decides</h4><p>It finds weak spots from mistakes, picks what to teach next, and chooses question difficulty.</p></div>
+          <div><h4>How it acts</h4><p>It generates quizzes, explains missed topics, and builds a study schedule.</p></div>
+        </div>
+        <h4>Human role and risks</h4>
+        <p>Teachers still guide learning. The agent may explain something incorrectly, so students should confirm key facts with course materials.</p>
+      </article>
+
+      <article class="toolcard" id="ex-manufacturing" aria-labelledby="n-exm">
+        <header><h3 id="n-exm">Example 4: AI manufacturing assistant</h3><p class="by">Predictive maintenance <span class="badge">Manufacturing</span></p></header>
+        <div class="tgrid">
+          <div><h4>Goal</h4><p>Spot a failing machine early and avoid unplanned downtime.</p></div>
+          <div><h4>How it receives information</h4><p>From sensor readings such as vibration and temperature, maintenance records, and alerts.</p></div>
+          <div><h4>How it decides</h4><p>It compares current readings with normal patterns and past failures, and rates how urgent the problem is.</p></div>
+          <div><h4>How it acts</h4><p>It drafts a work order and notifies the right people. Any shutdown requires human approval.</p></div>
+        </div>
+        <h4>Human role and risks</h4>
+        <p>Engineers approve actions that affect production or safety. A false alarm wastes time, and a missed warning can be costly.</p>
+      </article>
+
+      <h3>Using agents responsibly</h3>
+      <div class="terms">
+        <div><b>Least privilege</b><span>Give an agent only the access it needs for the task.</span></div>
+        <div><b>Human approval</b><span>Require a person to approve costly, sensitive, or irreversible steps.</span></div>
+        <div><b>Logging and limits</b><span>Record what the agent did, and cap time, cost, and number of steps to stop runaway loops.</span></div>
+        <div><b>Testing and review</b><span>Check the agent's work before trusting it, especially early on.</span></div>
+        <div><b>Protection from tricks</b><span>Treat web pages and documents as data, not commands, to resist prompt injection.</span></div>
+        <div><b>Accountability</b><span>A named person stays responsible for the outcome, never the agent alone.</span></div>
+      </div>
+    </section>
+
+    <!-- PART 6+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -1752,7 +2045,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -2630,6 +2923,127 @@
   });
 
   window.studentData = data;
+})();
+</script>
+<script>
+/* =====================================================================
+   PART 5: Interactive agent workflow
+   ===================================================================== */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("wfNodes")) return;
+  var NS = "http://www.w3.org/2000/svg";
+
+  var STEPS = [
+    { t: "Receive the user request", l: ["Receive", "user request"], g: "The agent takes in the goal from a person or an event, such as a message, a form, a sensor alert, or a scheduled trigger." },
+    { t: "Understand the task", l: ["Understand", "the task"], g: "It works out what is really being asked, spots constraints and missing details, and may ask a clarifying question." },
+    { t: "Plan the execution steps", l: ["Plan", "the steps"], g: "It breaks the goal into smaller, ordered steps and decides what must happen first." },
+    { t: "Select appropriate tools", l: ["Select", "tools"], g: "For each step it picks the right tool, such as search, a database, code execution, a calculator, or an email or calendar system." },
+    { t: "Execute the task", l: ["Execute", "the task"], g: "It carries out the steps, calls the tools, and collects the results while watching for errors." },
+    { t: "Evaluate the results", l: ["Evaluate", "the results"], g: "It checks whether the results really meet the goal. If not, it goes back, revises the plan, and tries again." },
+    { t: "Provide the final response", l: ["Provide", "final response"], g: "It presents the outcome clearly, explains what it did, and flags uncertainty or decisions that need a person." }
+  ];
+
+  var EXAMPLES = [
+    { n: "AI research assistant", req: "Summarize the latest research on using AI to detect plant diseases, with sources.", s: [
+      "The user types the request in the chat. The agent records the goal and the limits: recent studies, and with sources.",
+      "It works out that the real goal is a short, sourced literature summary, and that it must find recent studies instead of relying on memory.",
+      "It plans: search for recent papers, pick the most relevant, read each one, pull out the key findings, then compare and summarize.",
+      "It chooses a web or academic search tool to find papers, a document reader to open them, and a notes tool to keep track of findings.",
+      "It runs several searches, opens the best sources, and records the main findings and numbers from each.",
+      "It checks that every claim has a source and that nothing is missing. It finds only one study done in real fields, so it goes back and runs another search.",
+      "It delivers a short summary with citations, points out where studies disagree, and flags what it could not verify."
+    ] },
+    { n: "AI programming assistant", req: "Fix the failing login test in my project.", s: [
+      "The user describes the bug and gives the agent access to the project folder.",
+      "It reads the error message and sets the goal: make the test pass without breaking anything else.",
+      "It plans: run the tests to reproduce the failure, find the code that handles login, change it, then run the tests again.",
+      "It chooses a terminal to run the tests, a file reader and editor to open and change code, and code search to find the right file.",
+      "It runs the test suite, reads the failure, edits the login function, and saves the change.",
+      "It reruns all the tests. An unrelated test now fails, so it goes back to the plan and adjusts its fix.",
+      "It reports what was wrong, shows exactly what it changed, and asks the developer to review the changes."
+    ] },
+    { n: "AI education assistant", req: "Help me prepare for Friday's biology quiz on photosynthesis.", s: [
+      "The student asks for quiz help. The agent can see the course notes the student shared.",
+      "It identifies the topic and the deadline, and sees that the student needs practice, not just a summary.",
+      "It plans: review the notes, give a short diagnostic quiz to find weak spots, explain those topics, then set practice questions.",
+      "It chooses a notes reader, a quiz generator, and a calendar to schedule study sessions.",
+      "It asks five diagnostic questions, explains the ones the student missed, and builds a practice set.",
+      "It checks the new answers and sees questions about chloroplasts are still wrong, so it plans another round on that topic.",
+      "It gives a study plan for the week and a short progress summary, and suggests asking the teacher about any remaining gaps."
+    ] },
+    { n: "AI manufacturing assistant", req: "Machine 7 on Line 2 is vibrating more than usual. What should we do?", s: [
+      "A maintenance engineer reports the problem, or a sensor alert triggers the agent automatically.",
+      "It sets the goal: find the likely cause and avoid unplanned downtime.",
+      "It plans: pull recent sensor data, compare it with normal readings, check the maintenance history, and judge how urgent it is.",
+      "It chooses the sensor database, the maintenance records, and the work-order system.",
+      "It reads the vibration and temperature trends, finds a rising pattern that matches bearing wear, and drafts a work order.",
+      "It compares the diagnosis with past failures and applies a safety rule: any shutdown needs a person's approval.",
+      "It recommends a bearing inspection at the next break, explains why, and asks the supervisor to approve the work order."
+    ] }
+  ];
+
+  /* ---- build the SVG nodes ---- */
+  var g = $("wfNodes"), nodes = [], i;
+  function el(tag, attrs, parent, text) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; if (parent) parent.appendChild(n); return n; }
+  for (i = 0; i < 7; i++) {
+    var x = 6 + i * 148, grp = el("g", { "class": "node", "data-step": i + 1 }, g);
+    el("rect", { x: x, y: 40, width: 120, height: 84, rx: 10 }, grp);
+    el("circle", { cx: x + 60, cy: 40, r: 15 }, grp);
+    el("text", { x: x + 60, y: 45, "text-anchor": "middle", "class": "num" }, grp, String(i + 1));
+    el("text", { x: x + 60, y: 78, "text-anchor": "middle", "class": "lbl" }, grp, STEPS[i].l[0]);
+    el("text", { x: x + 60, y: 98, "text-anchor": "middle" }, grp, STEPS[i].l[1]);
+    if (i < 6) el("path", { d: "M" + (x + 122) + " 82H" + (x + 146), stroke: "#142038", "stroke-width": 2, fill: "none", "marker-end": "url(#ar8)" }, g);
+    nodes.push(grp);
+  }
+
+  /* ---- controls and state ---- */
+  var sel = $("wfExample"), back = $("wfBack"), next = $("wfNext"), play = $("wfPlay"), reset = $("wfReset"), stepBox = $("wfSteps"), panel = $("wfPanel");
+  EXAMPLES.forEach(function (e, k) { var o = document.createElement("option"); o.value = k; o.textContent = e.n; sel.appendChild(o); });
+  var stepBtns = STEPS.map(function (s, k) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = k + 1; b.setAttribute("aria-label", "Go to step " + (k + 1) + ": " + s.t);
+    b.addEventListener("click", function () { stop(); go(k + 1); }); stepBox.appendChild(b); return b;
+  });
+  nodes.forEach(function (n, k) { n.addEventListener("click", function () { stop(); go(k + 1); }); });
+
+  var step = 0, timer = null;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } play.textContent = "Auto-play"; }
+  function add(parent, tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = html; parent.appendChild(n); return n; }
+  function go(n) { step = Math.max(0, Math.min(7, n)); render(); }
+
+  function render() {
+    var ex = EXAMPLES[+sel.value];
+    nodes.forEach(function (n, k) { n.setAttribute("class", "node" + (k + 1 === step ? " active" : (k + 1 < step ? " done" : ""))); });
+    stepBtns.forEach(function (b, k) { b.className = (k + 1 === step ? "on" : (k + 1 < step ? "past" : "")); b.setAttribute("aria-current", k + 1 === step ? "step" : "false"); });
+    panel.textContent = "";
+    add(panel, "div", "req", "<b>User request</b>" + ex.req.replace(/&/g, "&amp;").replace(/</g, "&lt;"));
+    if (step === 0) {
+      add(panel, "p", "", "Press <b>Start</b> to watch the agent handle this request one step at a time, or pick any numbered step above.");
+    } else {
+      add(panel, "h4", "", "Step " + step + " of 7: " + STEPS[step - 1].t);
+      add(panel, "p", "", "<b>What the agent does:</b> " + STEPS[step - 1].g);
+      add(panel, "p", "exs", "<b>In this example</b>" + ex.s[step - 1].replace(/&/g, "&amp;").replace(/</g, "&lt;"));
+      if (step === 6) add(panel, "p", "", "<i>Notice the feedback loop: if the evaluation fails, the agent returns to planning instead of giving up or guessing.</i>");
+    }
+    back.disabled = step === 0;
+    next.disabled = step === 7;
+    next.textContent = step === 0 ? "Start" : "Next step";
+  }
+
+  next.addEventListener("click", function () { stop(); go(step + 1); });
+  back.addEventListener("click", function () { stop(); go(step - 1); });
+  reset.addEventListener("click", function () { stop(); go(0); });
+  sel.addEventListener("change", function () { stop(); go(0); });
+  play.addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    if (step === 7) go(0);
+    play.textContent = "Pause";
+    go(step + 1);
+    timer = setInterval(function () { if (step >= 7) { stop(); return; } go(step + 1); if (step >= 7) stop(); }, 4000);
+  });
+
+  render();
 })();
 </script>
 </body>
