@@ -438,6 +438,17 @@
   .ladder .bar i { display: block; height: 100%; background: var(--cobalt); }
   .ladder span.t { font-size: 1rem; color: var(--muted); }
 
+  /* ---------- Part 6 ---------- */
+  .techfilter { display: flex; flex-wrap: wrap; gap: .45rem; margin: .6rem 0 1rem; }
+  .techfilter button { font: 600 .95rem var(--head); background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
+  .techfilter button:hover { border-color: var(--cobalt); }
+  .techfilter button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .indcard { transition: opacity .2s; }
+  .indcard.dim { opacity: .28; }
+  .indcard .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .6rem; }
+  .indcard .example { margin: 1rem 0 .2rem; background: #fff; }
+  .filternote { font-size: .95rem; color: var(--muted); min-height: 1.4em; }
+
   @media (prefers-reduced-motion: reduce) {
     .typing i { animation: none; opacity: .6; }
     html { scroll-behavior: auto; }
@@ -499,7 +510,13 @@
       <li><a href="#agents-examples">5.3 Practical examples</a></li>
     </ol>
 
-    <!-- PART 6+ NAV LINKS GO HERE -->
+    <h2>Part 6: AI in industry</h2>
+    <ol id="toc6">
+      <li><a href="#industries">6.1 Industry applications</a></li>
+      <li><a href="#industries-compare">6.2 Comparison and challenges</a></li>
+    </ol>
+
+    <!-- PART 7+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -2032,7 +2049,170 @@
       </div>
     </section>
 
-    <!-- PART 6+ SECTIONS GO HERE -->
+    <!-- ===================== PART 6 ===================== -->
+    <header class="partbanner">
+      <h2>Part 6. AI Applications in Real-World Industries</h2>
+      <p>AI is no longer only a research topic. It is already changing how schools teach, how doctors diagnose, how factories run, how people travel, how money is protected, how companies serve customers, and how packages arrive. This part covers seven industries, each with the original problem, how AI addresses it, the technologies involved, benefits, limitations, and a practical example.</p>
+    </header>
+
+    <section class="concept" id="industries" aria-labelledby="h-ind">
+      <h2 id="h-ind">6.1 Industry Applications</h2>
+      <p class="definition">In every industry the pattern is similar: a task that is slow, repetitive, or too data-heavy for people alone is handled by AI, while people keep the judgment and responsibility.</p>
+
+      <p><b>Filter by technology.</b> Select a technology to highlight the industries that rely on it.</p>
+      <div class="techfilter" id="techFilter" role="group" aria-label="Filter industries by AI technology">
+        <button type="button" data-tech="all" aria-pressed="true">All</button>
+        <button type="button" data-tech="ml" aria-pressed="false">Machine learning</button>
+        <button type="button" data-tech="dl" aria-pressed="false">Deep learning and computer vision</button>
+        <button type="button" data-tech="nlp" aria-pressed="false">Language models and NLP</button>
+        <button type="button" data-tech="robot" aria-pressed="false">Robotics and autonomy</button>
+        <button type="button" data-tech="opt" aria-pressed="false">Optimization and forecasting</button>
+      </div>
+      <p class="filternote" id="filterNote" aria-live="polite"></p>
+
+      <!-- Education -->
+      <article class="toolcard indcard" id="ind-education" data-tech="ml nlp" aria-labelledby="n-ied">
+        <header><h3 id="n-ied">Education</h3><p class="by">AI tutors, personalized learning, automated grading <span class="badge">Education</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>One teacher cannot give every student individual attention. Students learn at different speeds, get stuck when no one is available, and wait days for feedback while teachers spend hours grading.</p></div>
+          <div><h4>How AI addresses it</h4><p>AI tutors answer questions and guide students step by step at any hour. Adaptive learning platforms adjust the difficulty and order of material to each student's results. Automated grading scores quizzes instantly and uses language analysis to give feedback on short answers and writing.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Large language models</span><span class="chip">Natural language processing</span><span class="chip">Recommendation and adaptive algorithms</span><span class="chip">Speech recognition</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Help is available around the clock.</li><li>Learning adapts to each student's pace.</li><li>Faster feedback, and teachers get time back for mentoring.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>AI can explain something incorrectly with total confidence.</li><li>Students may rely on it instead of thinking for themselves.</li><li>Grading can be biased, and student data raises privacy concerns.</li><li>Tools that claim to detect AI-written work are unreliable.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> Khan Academy's Khanmigo is an AI tutor built on a large language model. It is designed to guide students with hints and questions instead of simply handing over answers.</p></div>
+      </article>
+
+      <!-- Healthcare -->
+      <article class="toolcard indcard" id="ind-healthcare" data-tech="ml dl nlp" aria-labelledby="n-ihc">
+        <header><h3 id="n-ihc">Healthcare</h3><p class="by">Medical image analysis, disease prediction, clinical decision support <span class="badge">Healthcare</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>Doctors must interpret huge numbers of scans and records under time pressure. Tired eyes can miss early signs, specialists are scarce in many regions, and many diseases are found only after they have advanced.</p></div>
+          <div><h4>How AI addresses it</h4><p>Image-analysis models examine X-rays, CT scans, mammograms, and eye photos and highlight suspicious areas for a clinician to review. Prediction models use patient records to flag people at higher risk, for example of sepsis. Decision-support systems suggest diagnoses, warn about drug interactions, and language models can draft clinical notes.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Convolutional neural networks</span><span class="chip">Computer vision</span><span class="chip">Predictive machine learning</span><span class="chip">Natural language processing</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Earlier detection and faster triage.</li><li>A second pair of eyes that does not tire.</li><li>Less paperwork, so clinicians spend more time with patients.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>False alarms and missed cases both happen.</li><li>Models trained on narrow groups of patients can work worse for others.</li><li>Patient privacy and strict regulatory approval are essential.</li><li>It is hard to explain why a model reached a conclusion, so clinicians must stay responsible.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> In 2018 the US FDA authorized IDx-DR (now called LumineticsCore), the first AI system cleared to give a screening result for diabetic retinopathy from eye photographs without a specialist reading the image.</p></div>
+      </article>
+
+      <!-- Manufacturing -->
+      <article class="toolcard indcard" id="ind-manufacturing" data-tech="ml dl robot opt" aria-labelledby="n-imf">
+        <header><h3 id="n-imf">Manufacturing</h3><p class="by">Intelligent robots, predictive maintenance, production optimization <span class="badge">Manufacturing</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>Unplanned machine breakdowns halt production lines at great cost. Defects are often found late, some jobs are repetitive or dangerous for people, and scheduling thousands of tasks efficiently is hard.</p></div>
+          <div><h4>How AI addresses it</h4><p>Predictive maintenance models study sensor data such as vibration and temperature to warn of a failing part before it breaks. Cameras with AI inspect products for defects at line speed. Intelligent robots use vision and learning to pick, place, and assemble parts, and optimization software plans production to cut waste and energy use.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Anomaly detection on sensor data</span><span class="chip">Computer vision</span><span class="chip">Robot learning</span><span class="chip">Optimization</span><span class="chip">Internet of Things (IoT)</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Less downtime and lower repair costs.</li><li>Higher and more consistent quality.</li><li>Safer work and less waste.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Needs plenty of clean sensor data and costly set-up.</li><li>False alarms waste maintenance time.</li><li>Jobs change, so workers need retraining.</li><li>Connected machines create cybersecurity risks.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> Car makers use camera-based AI to inspect paint and welds, and many plants use predictive-maintenance software that watches machine vibration and temperature so repairs can be scheduled during planned stops.</p></div>
+      </article>
+
+      <!-- Transportation -->
+      <article class="toolcard indcard" id="ind-transportation" data-tech="dl ml robot opt" aria-labelledby="n-itr">
+        <header><h3 id="n-itr">Transportation</h3><p class="by">Autonomous vehicles and intelligent traffic management <span class="badge">Transportation</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>Human error is a major cause of road crashes. Congestion wastes time and fuel, and people who cannot drive, because of age or disability, have limited mobility.</p></div>
+          <div><h4>How AI addresses it</h4><p>Self-driving cars combine cameras, radar, and lidar with deep learning to see the road, predict what other road users will do, and plan a safe path. Traffic management systems use sensors and cameras to adjust signal timing in real time, predict congestion, and suggest better routes.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Computer vision</span><span class="chip">Sensor fusion</span><span class="chip">Deep learning prediction</span><span class="chip">Planning and reinforcement learning</span><span class="chip">Edge computing</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Potentially fewer crashes caused by human error.</li><li>Smoother traffic and less idling.</li><li>New independence for people who cannot drive.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Rare, unusual situations and bad weather remain hard.</li><li>Questions about liability, regulation, and public trust.</li><li>High cost, and cybersecurity risks for connected systems.</li><li>Possible job losses for professional drivers.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> Waymo runs fully driverless robotaxi service for the public, reported in September 2026 to be available in 14 US cities. Adaptive traffic-signal systems, such as Pittsburgh's Surtrac, adjust lights to current traffic and have been reported to cut travel times and idling.</p></div>
+      </article>
+
+      <!-- Finance -->
+      <article class="toolcard indcard" id="ind-finance" data-tech="ml opt nlp" aria-labelledby="n-ifn">
+        <header><h3 id="n-ifn">Finance</h3><p class="by">Fraud detection and financial forecasting <span class="badge">Finance</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>Fraudsters steal huge sums, and no team of people can review millions of transactions as they happen. Predicting credit risk, cash flow, and markets is also complex and uncertain.</p></div>
+          <div><h4>How AI addresses it</h4><p>Fraud models learn each customer's normal spending and score every transaction in a fraction of a second, flagging or blocking unusual ones. Forecasting models predict cash flow, demand, and the chance that a borrower will default, and language tools read news and reports for signals.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Classification and anomaly detection</span><span class="chip">Time-series forecasting</span><span class="chip">Graph analysis</span><span class="chip">Natural language processing</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Fraud is caught in real time, reducing losses.</li><li>Better risk estimates and planning.</li><li>Faster service, such as quick loan decisions.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>False alarms can block honest customers.</li><li>Credit models can inherit bias from past data.</li><li>Fraudsters keep changing tactics.</li><li>Forecasts can fail in unprecedented events, and regulators require decisions to be explainable.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> Card networks such as Visa and Mastercard use machine learning to score each card payment in a fraction of a second, which is why a purchase in an unusual place can trigger a fraud alert on your phone.</p></div>
+      </article>
+
+      <!-- Business -->
+      <article class="toolcard indcard" id="ind-business" data-tech="nlp ml opt" aria-labelledby="n-ibs">
+        <header><h3 id="n-ibs">Business</h3><p class="by">Customer service, intelligent automation, decision support <span class="badge">Business</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>Customers expect quick answers at any hour, staff spend much of their day on repetitive paperwork, and managers face more data than they can read.</p></div>
+          <div><h4>How AI addresses it</h4><p>Chatbots and virtual agents handle common questions and pass hard cases to people. Intelligent automation reads invoices, emails, and forms and processes them automatically. Decision-support tools forecast demand, recommend products, and use language models to summarize data and draft reports.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Large language models</span><span class="chip">Document understanding (OCR)</span><span class="chip">Recommender systems</span><span class="chip">Predictive analytics</span><span class="chip">AI agents</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Faster, always-on customer service.</li><li>Lower costs on routine work.</li><li>Decisions backed by data instead of guesswork.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Poor hand-offs to humans frustrate customers.</li><li>Wrong answers can create legal responsibility: in 2024 a Canadian tribunal held Air Canada responsible after its chatbot gave a customer incorrect fare information.</li><li>Privacy risks when customer data is used.</li><li>Employees' roles change and need support.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> Online stores such as Amazon use recommendation models to suggest products, while many banks and airlines use chatbots as the first point of contact, escalating complex issues to staff.</p></div>
+      </article>
+
+      <!-- Logistics -->
+      <article class="toolcard indcard" id="ind-logistics" data-tech="opt ml dl robot" aria-labelledby="n-ilg">
+        <header><h3 id="n-ilg">Logistics</h3><p class="by">Autonomous delivery and truck-drone collaboration <span class="badge">Logistics</span></p></header>
+        <div class="tgrid">
+          <div><h4>The original problem</h4><p>The final leg of delivery to the customer's door is the most expensive part of shipping. Driver shortages, city traffic, and hard-to-reach rural areas make it slower and costlier.</p></div>
+          <div><h4>How AI addresses it</h4><p>Route-optimization software plans the most efficient order of stops. Autonomous delivery robots and drones carry small parcels the last short distance. In truck-drone collaboration, a truck carries drones that launch from the vehicle to deliver nearby packages while the driver continues on, and AI decides which packages go by drone and plans every route together.</p></div>
+        </div>
+        <h4>AI technologies involved</h4>
+        <div class="tags"><span class="chip">Route optimization</span><span class="chip">Demand forecasting</span><span class="chip">Computer vision for navigation</span><span class="chip">Multi-agent coordination</span><span class="chip">Reinforcement learning</span></div>
+        <div class="proscons">
+          <div class="pros"><h4>Benefits</h4><ul><li>Faster delivery and lower fuel and labor costs.</li><li>Reaches remote or hard-to-access places.</li><li>Fewer vehicles on city streets.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Weather, battery range, and small payloads limit drones.</li><li>Airspace rules and safety approvals slow expansion.</li><li>Noise, privacy, and public acceptance concerns.</li><li>Truck-drone teamwork is still mostly in pilots and trials.</li></ul></div>
+        </div>
+        <div class="example"><p><strong>Practical example:</strong> UPS's ORION system plans delivery routes for its drivers. Zipline's drones have delivered medical supplies such as blood in Rwanda and other countries, and UPS has tested drones launched from the roof of delivery trucks.</p></div>
+      </article>
+    </section>
+
+    <section class="concept" id="industries-compare" aria-labelledby="h-indc">
+      <h2 id="h-indc">6.2 Comparison and Common Challenges</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Industry</th><th scope="col">Key AI use</th><th scope="col">Main technology</th><th scope="col">Biggest benefit</th><th scope="col">Biggest concern</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Education</th><td>Tutoring and grading</td><td>Language models</td><td>Personalized help</td><td>Wrong or over-relied-on answers</td></tr>
+            <tr><th scope="row">Healthcare</th><td>Image analysis and risk prediction</td><td>Deep learning vision</td><td>Earlier detection</td><td>Errors and bias in patient care</td></tr>
+            <tr><th scope="row">Manufacturing</th><td>Maintenance and inspection</td><td>Sensor ML and vision</td><td>Less downtime</td><td>Cost and data quality</td></tr>
+            <tr><th scope="row">Transportation</th><td>Self-driving and traffic control</td><td>Vision and planning</td><td>Safety and efficiency</td><td>Rare situations and liability</td></tr>
+            <tr><th scope="row">Finance</th><td>Fraud detection and forecasting</td><td>Anomaly detection</td><td>Real-time protection</td><td>Bias and false alarms</td></tr>
+            <tr><th scope="row">Business</th><td>Service and decision support</td><td>Language models</td><td>Speed and savings</td><td>Incorrect answers and trust</td></tr>
+            <tr><th scope="row">Logistics</th><td>Routing and drone delivery</td><td>Optimization</td><td>Cheaper last-mile delivery</td><td>Regulation and weather</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Challenges that appear in every industry</h3>
+      <div class="terms">
+        <div><b>Bias and fairness</b><span>Models learn from past data and can repeat its unfairness.</span></div>
+        <div><b>Privacy and security</b><span>AI often needs sensitive data, which must be protected.</span></div>
+        <div><b>Explainability</b><span>People need to understand why an AI made a decision, especially for health, money, or safety.</span></div>
+        <div><b>Accountability</b><span>When AI is wrong, a person or organization must remain responsible.</span></div>
+        <div><b>Jobs and skills</b><span>Roles change, so workers need training for new tasks.</span></div>
+        <div><b>Regulation</b><span>Laws and approval processes are still catching up in fields like healthcare and transport.</span></div>
+      </div>
+      <p><b>Conclusion.</b> Across all seven industries, AI works best as a partner: it handles speed, scale, and pattern-spotting, and people provide judgment, ethics, and responsibility. The most successful applications keep humans involved wherever mistakes would be costly.</p>
+    </section>
+
+    <!-- PART 7+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -2045,7 +2225,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -3044,6 +3224,29 @@
   });
 
   render();
+})();
+</script>
+<script>
+/* PART 6: filter industries by technology */
+(function () {
+  "use strict";
+  var wrap = document.getElementById("techFilter");
+  if (!wrap) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".indcard"));
+  var btns = Array.prototype.slice.call(wrap.querySelectorAll("button"));
+  var note = document.getElementById("filterNote");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-tech"), shown = 0;
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      cards.forEach(function (c) {
+        var on = t === "all" || (" " + c.getAttribute("data-tech") + " ").indexOf(" " + t + " ") !== -1;
+        c.classList.toggle("dim", !on);
+        if (on) shown++;
+      });
+      note.textContent = t === "all" ? "" : shown + " of " + cards.length + " industries use " + b.textContent.toLowerCase() + ". The others are dimmed.";
+    });
+  });
 })();
 </script>
 </body>
