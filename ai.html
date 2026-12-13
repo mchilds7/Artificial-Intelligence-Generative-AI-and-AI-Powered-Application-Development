@@ -318,7 +318,72 @@
   #pickOut p { margin: 0 0 .4rem; font-size: 1.02rem; }
   #pickOut p:last-child { margin-bottom: 0; }
 
+  /* ---------- Part 4 ---------- */
+  .chat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 1.5rem 0; max-width: 760px; box-shadow: 0 2px 0 var(--line); }
+  .chat-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; padding: .7rem 1rem; background: var(--ink); color: #fff; }
+  .chat-head b { font-family: var(--head); font-size: 1.05rem; }
+  .status { font: 700 .8rem var(--head); border-radius: 999px; padding: .15rem .7rem; background: #3a4a6b; color: #fff; }
+  .status.ai { background: #1c7a4b; }
+  .status.basic { background: #b9770e; }
+  .chat-head button { font: 600 .85rem var(--head); background: transparent; color: #dbe5fb; border: 1px solid #5a6d97; border-radius: 6px; padding: .25rem .7rem; cursor: pointer; }
+  .chat-head button:hover { background: #22304f; }
+  .chat-banner { font-size: .92rem; background: var(--amber-bg); color: #5b3a05; padding: .5rem 1rem; border-bottom: 1px solid #e6cf9a; }
+  .chat-banner[hidden] { display: none; }
+  .chat-log { height: 26rem; max-height: 60vh; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .7rem; background: #f1f5fc; }
+  .msg { max-width: 85%; padding: .6rem .9rem; border-radius: 14px; font-size: 1.02rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .msg p { margin: 0 0 .5rem; max-width: none; }
+  .msg p:last-child, .msg ul:last-child, .msg ol:last-child { margin-bottom: 0; }
+  .msg ul, .msg ol { margin: 0 0 .5rem; padding-left: 1.3rem; }
+  .msg code { background: rgba(20,32,56,.1); border-radius: 4px; padding: 0 .3rem; font: .92em ui-monospace, Consolas, monospace; }
+  .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.user { align-self: flex-end; background: var(--cobalt); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.user code { background: rgba(255,255,255,.2); }
+  .msg.err { align-self: flex-start; background: #fbe5e3; border: 1px solid #e3b0ac; color: #6d1c18; }
+  .who { display: block; font: 700 .72rem var(--head); text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin-bottom: .15rem; }
+  .typing { display: inline-flex; gap: 4px; align-items: center; height: 1.2rem; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .2s; }
+  .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .chips-row { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem 0; background: var(--surface); }
+  .chips-row button { font: 500 .9rem var(--head); background: var(--sky); border: 0; border-radius: 999px; padding: .3rem .8rem; cursor: pointer; color: var(--ink); }
+  .chips-row button:hover { background: var(--cobalt); color: #fff; }
+  .chat-form { display: flex; gap: .5rem; padding: .8rem 1rem 1rem; background: var(--surface); align-items: flex-end; }
+  .chat-form textarea { flex: 1; font: inherit; font-size: 1.02rem; padding: .55rem .75rem; border: 2px solid var(--line); border-radius: 10px; resize: none; min-height: 2.8rem; max-height: 8rem; background: #fff; color: var(--ink); }
+  .chat-form textarea:focus-visible { outline: 3px solid var(--cobalt); border-color: var(--cobalt); }
+  .chat-form button { font: 700 1rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 10px; padding: .7rem 1.2rem; cursor: pointer; }
+  .chat-form button:hover:not(:disabled) { background: var(--cobalt-dark); }
+  .chat-form button:disabled { opacity: .55; cursor: not-allowed; }
+  .checklist { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .35rem; max-width: 70ch; }
+  .checklist li { padding-left: 1.7rem; position: relative; }
+  .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--good); font-weight: 800; }
+
+  .gallery { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 1.5rem 0; }
+  .shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0; display: flex; flex-direction: column; }
+  .shot .frame { aspect-ratio: 16 / 10; background: #dfe7f8; display: flex; align-items: center; justify-content: center; position: relative; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .missing { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; background: repeating-linear-gradient(45deg, #e6edfb, #e6edfb 12px, #dbe5f8 12px, #dbe5f8 24px); color: var(--muted); font: 600 .95rem var(--head); }
+  .shot .missing code { font: .85rem ui-monospace, Consolas, monospace; background: #fff; border-radius: 4px; padding: .1rem .4rem; margin-top: .3rem; color: var(--ink); }
+  .shot img[hidden], .shot .missing[hidden] { display: none; }
+  .shot .body { padding: .9rem 1.1rem 1.1rem; }
+  .shot h4 { font: 800 1.15rem var(--head); margin: 0 0 .4rem; }
+  .shot .pbox { background: var(--amber-bg); border-left: 5px solid var(--amber); border-radius: 6px; padding: .5rem .75rem; font-size: .98rem; margin: .4rem 0; }
+  .shot .pbox b { display: block; font: 700 .78rem var(--head); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .15rem; }
+  .shot p { font-size: 1rem; margin: .4rem 0; }
+  .copybtn { font: 700 .8rem var(--head); background: var(--ink); color: #fff; border: 0; border-radius: 5px; padding: .25rem .7rem; cursor: pointer; margin-top: .3rem; }
+  .copybtn:hover { background: var(--cobalt); }
+
+  .builder { background: var(--ink); color: #eef2fb; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+  .builder h3 { color: #fff; margin: 0 0 .4rem; font-size: 1.3rem; }
+  .builder p { color: #c9d4ea; }
+  .bgrid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 1rem 0; }
+  .builder label { font: 700 .9rem var(--head); display: block; margin-bottom: .25rem; }
+  .builder select { width: 100%; font: inherit; font-size: .98rem; padding: .45rem .6rem; border-radius: 6px; border: 2px solid #3a4a6b; background: #0e1830; color: #fff; }
+  .builder select:focus-visible { outline: 3px solid #8fb0ff; }
+  .builtprompt { background: #fff; color: var(--ink); border-radius: 8px; padding: .8rem 1rem; font-size: 1.02rem; min-height: 3.5rem; }
+
   @media (prefers-reduced-motion: reduce) {
+    .typing i { animation: none; opacity: .6; }
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
@@ -364,7 +429,13 @@
       <li><a href="#compare">Comparison table</a></li>
     </ol>
 
-    <!-- PART 4+ NAV LINKS GO HERE -->
+    <h2>Part 4: AI applications</h2>
+    <ol id="toc4">
+      <li><a href="#app-chatbot">Application 1: Chatbot</a></li>
+      <li><a href="#app-images">Application 2: AI images</a></li>
+    </ol>
+
+    <!-- PART 5+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -1334,7 +1405,207 @@
       </div>
     </section>
 
-    <!-- PART 4+ SECTIONS GO HERE -->
+    <!-- ===================== PART 4 ===================== -->
+    <header class="partbanner">
+      <h2>Part 4. Hands-on AI Application Development</h2>
+      <p>This part moves from studying AI to building with it. Application 1 is a working chatbot that explains AI, and Application 2 documents a set of AI-generated images and the prompts behind them.</p>
+    </header>
+
+    <!-- ========== APPLICATION 1: CHATBOT ========== -->
+    <section class="concept" id="app-chatbot" aria-labelledby="h-chatbot">
+      <h2 id="h-chatbot">Application 1: AI-Powered Chatbot</h2>
+      <p class="definition">AI Buddy is a chatbot that explains artificial intelligence and can also hold an ordinary conversation, remembering what was said earlier so you can ask follow-up questions.</p>
+
+      <div class="chat" id="chat" role="region" aria-label="AI Buddy chatbot">
+        <div class="chat-head">
+          <div><b>AI Buddy</b> <span class="status" id="chatStatus">Starting…</span></div>
+          <button type="button" id="chatReset">New chat</button>
+        </div>
+        <div class="chat-banner" id="chatBanner" hidden></div>
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div class="chips-row" id="chatChips" aria-label="Suggested questions"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <label for="chatInput" class="sr" style="position:absolute;left:-999px">Type your message</label>
+          <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Ask about AI, or just say hi…"></textarea>
+          <button type="submit" id="chatSend">Send</button>
+        </form>
+      </div>
+      <p class="caption">Press Enter to send and Shift+Enter for a new line. Try a follow-up such as "can you give an example?" or "explain that more simply".</p>
+
+      <h3>Features</h3>
+      <ul class="checklist">
+        <li>Chat window with a text box, Send button, and a clear display of your questions and the replies.</li>
+        <li>Explains AI concepts and answers questions on machine learning and deep learning.</li>
+        <li>Gives examples of generative AI applications, and can discuss tools, ethics, and risks.</li>
+        <li>Remembers the conversation, so follow-up questions work.</li>
+        <li>Replies are generated by a large language model, not picked from a list of scripted answers, so it can also handle everyday conversation.</li>
+        <li>No private API key is stored on this page.</li>
+      </ul>
+
+      <h3>How it works</h3>
+      <figure class="fig scroll-x">
+        <svg viewBox="0 0 760 170" role="img" aria-label="The browser sends the conversation to a proxy, which adds the secret API key and calls the AI model, then returns the reply to the browser">
+          <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#142038"/></marker></defs>
+          <rect x="10" y="45" width="190" height="80" rx="10" fill="#cfdcf7" stroke="#2754d8" stroke-width="2"/>
+          <text x="105" y="80" text-anchor="middle" style="font-size:15px;font-weight:700">Browser</text>
+          <text x="105" y="102" text-anchor="middle" class="sm">chat page (ai.html)</text>
+          <rect x="285" y="45" width="190" height="80" rx="10" fill="#fbeccb" stroke="#b9770e" stroke-width="2"/>
+          <text x="380" y="80" text-anchor="middle" style="font-size:15px;font-weight:700">Proxy</text>
+          <text x="380" y="102" text-anchor="middle" class="sm">holds the secret key</text>
+          <rect x="560" y="45" width="190" height="80" rx="10" fill="#cdebd9" stroke="#1c7a4b" stroke-width="2"/>
+          <text x="655" y="80" text-anchor="middle" style="font-size:15px;font-weight:700">AI model</text>
+          <text x="655" y="102" text-anchor="middle" class="sm">large language model API</text>
+          <path d="M202 75H283" stroke="#142038" stroke-width="2" marker-end="url(#ar4)"/>
+          <path d="M283 100H204" stroke="#142038" stroke-width="2" marker-end="url(#ar4)"/>
+          <path d="M477 75H558" stroke="#142038" stroke-width="2" marker-end="url(#ar4)"/>
+          <path d="M558 100H479" stroke="#142038" stroke-width="2" marker-end="url(#ar4)"/>
+          <text x="242" y="62" text-anchor="middle" class="sm">chat</text>
+          <text x="242" y="118" text-anchor="middle" class="sm">reply</text>
+          <text x="517" y="62" text-anchor="middle" class="sm">+ key</text>
+          <text x="517" y="118" text-anchor="middle" class="sm">reply</text>
+        </svg>
+        <figcaption>The page never sees the API key. It sends the recent conversation to the proxy, which adds the key and forwards the request.</figcaption>
+      </figure>
+      <ul class="plain">
+        <li><b>Conversation memory:</b> each request includes the recent messages, so the model can resolve phrases like "that" or "the second one".</li>
+        <li><b>System prompt:</b> instructions on the server tell the model to act as a friendly AI tutor, keep answers short and clear, admit uncertainty, and chat naturally.</li>
+        <li><b>Safety:</b> the key lives only as an encrypted setting on the proxy, which also limits message size and which websites may use it.</li>
+        <li><b>Basic mode:</b> if the proxy is not connected or is unreachable, the page falls back to a small built-in knowledge base. This is not a real AI model, so it is limited, and the chat badge says so.</li>
+      </ul>
+      <p class="notice">Setup for the proxy (about 10 minutes, free) is in the <code>chatbot-proxy</code> folder of this project.</p>
+    </section>
+
+    <!-- ========== APPLICATION 2: IMAGES ========== -->
+    <section class="concept" id="app-images" aria-labelledby="h-images">
+      <h2 id="h-images">Application 2: AI Image Generation</h2>
+      <p class="definition">This application uses an AI image generator to create five images on the theme of intelligent machines, and records the exact prompt behind each one.</p>
+
+      <h3>The tool</h3>
+      <p><b>Tool used:</b> <span class="fill">[name of the image generator you used, for example Gemini, ChatGPT, Midjourney, or Adobe Firefly]</span></p>
+      <p><b>Description:</b> <span class="fill">[2 to 3 sentences about the tool: who makes it, how you access it, and whether it was free]</span></p>
+      <p>Most current image generators work as described in Part 2. They use a diffusion model that starts with random noise and removes it step by step, steered by the meaning of your text prompt, until a picture appears. The same prompt can produce different pictures each time because the starting noise is random.</p>
+
+      <h3>The five images</h3>
+      <p>Each card shows the image, the exact prompt, and a note on what the result showed. Generate each image with the prompt shown, save it in the <code>images</code> folder with the file name shown, and then write your own observation.</p>
+
+      <div class="gallery">
+        <figure class="shot">
+          <div class="frame"><img class="gen" data-base="images/intelligent-robot" alt="AI-generated image of an intelligent robot" hidden><div class="missing"><span>Image not added yet</span><code>images/intelligent-robot.png</code></div></div>
+          <div class="body">
+            <h4>1. Intelligent robot</h4>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A friendly humanoid robot with expressive glowing eyes reading a book in a sunlit library, soft natural light, detailed, realistic digital illustration</span></div>
+            <button type="button" class="copybtn">Copy prompt</button>
+            <p><b>What I noticed:</b> <span class="fill">[describe the result: what matched the prompt, what did not]</span></p>
+          </div>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img class="gen" data-base="images/smart-factory" alt="AI-generated image of a smart factory" hidden><div class="missing"><span>Image not added yet</span><code>images/smart-factory.png</code></div></div>
+          <div class="body">
+            <h4>2. Smart factory</h4>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A clean, modern smart factory floor with robotic arms assembling electric cars, glowing blue data displays, workers monitoring tablets, wide-angle photo, bright industrial lighting</span></div>
+            <button type="button" class="copybtn">Copy prompt</button>
+            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+          </div>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img class="gen" data-base="images/autonomous-vehicle" alt="AI-generated image of an autonomous vehicle" hidden><div class="missing"><span>Image not added yet</span><code>images/autonomous-vehicle.png</code></div></div>
+          <div class="body">
+            <h4>3. Autonomous vehicle</h4>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A sleek self-driving car on a rainy city street at dusk, sensor lights tracing the road ahead, reflections on wet asphalt, cinematic photograph</span></div>
+            <button type="button" class="copybtn">Copy prompt</button>
+            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+          </div>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img class="gen" data-base="images/human-robot-collaboration" alt="AI-generated image of a human and a robot working together" hidden><div class="missing"><span>Image not added yet</span><code>images/human-robot-collaboration.png</code></div></div>
+          <div class="body">
+            <h4>4. Human-robot collaboration</h4>
+            <div class="pbox"><b>Prompt</b><span class="ptext">An engineer and a collaborative robot arm working side by side at a workbench, the engineer pointing at a circuit board while the robot holds it steady, warm lighting, realistic photo</span></div>
+            <button type="button" class="copybtn">Copy prompt</button>
+            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+          </div>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img class="gen" data-base="images/smart-city" alt="AI-generated image of a future smart city" hidden><div class="missing"><span>Image not added yet</span><code>images/smart-city.png</code></div></div>
+          <div class="body">
+            <h4>5. Future smart city</h4>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A future smart city at sunrise with green rooftops, solar panels, elevated trains, delivery drones, and connected streetlights, aerial view, optimistic, highly detailed illustration</span></div>
+            <button type="button" class="copybtn">Copy prompt</button>
+            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+          </div>
+        </figure>
+      </div>
+
+      <h3>How different prompts influence the results</h3>
+      <p>A prompt is the only steering wheel you have, so small changes in wording change the picture. The main ingredients are:</p>
+      <div class="terms">
+        <div><b>Subject</b><span>What is in the picture. Vague subjects give generic results; specific ones give specific results.</span></div>
+        <div><b>Setting and action</b><span>Where it is and what is happening. "Reading in a library" adds story and context.</span></div>
+        <div><b>Style and medium</b><span>Photograph, watercolor, 3D render, or illustration changes the whole look.</span></div>
+        <div><b>Lighting and mood</b><span>"Soft sunrise" or "neon night" sets color and atmosphere.</span></div>
+        <div><b>Camera and composition</b><span>Wide-angle, aerial, or close-up controls framing.</span></div>
+        <div><b>Detail level</b><span>More precise words reduce the model's guessing, but too many conflicting instructions can confuse it.</span></div>
+      </div>
+      <p>The builder below assembles a prompt from these ingredients. Change one setting at a time, generate a picture each time in your tool, and compare. That is the best way to see what each ingredient does.</p>
+
+      <div class="builder">
+        <h3>Try it: prompt builder</h3>
+        <p>Choose options to build a prompt, then copy it into your image generator.</p>
+        <div class="bgrid">
+          <div><label for="bSubject">Subject</label>
+            <select id="bSubject"><option>a humanoid robot</option><option>a smart factory</option><option>a self-driving car</option><option>an engineer and a robot working together</option><option>a futuristic city</option></select></div>
+          <div><label for="bSetting">Setting</label>
+            <select id="bSetting"><option value="">(none)</option><option>in a quiet library</option><option>on a busy street</option><option>on a factory floor</option><option>on a rooftop garden</option></select></div>
+          <div><label for="bStyle">Style</label>
+            <select id="bStyle"><option value="">(none)</option><option>realistic photograph</option><option>watercolor painting</option><option>3D render</option><option>flat vector illustration</option><option>pencil sketch</option></select></div>
+          <div><label for="bLight">Lighting and mood</label>
+            <select id="bLight"><option value="">(none)</option><option>soft sunrise light</option><option>dramatic neon night</option><option>bright and optimistic</option><option>moody and cinematic</option></select></div>
+          <div><label for="bCam">Camera</label>
+            <select id="bCam"><option value="">(none)</option><option>close-up</option><option>wide-angle</option><option>aerial view</option><option>low angle</option></select></div>
+        </div>
+        <div class="builtprompt" id="builtPrompt" aria-live="polite"></div>
+        <button type="button" class="copybtn" id="copyBuilt" style="margin-top:.6rem">Copy prompt</button>
+      </div>
+
+      <h3>My prompt experiment</h3>
+      <p>I generated the same subject twice, once with a short prompt and once with a detailed one, to compare.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Version</th><th scope="col">Prompt</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Short</th><td>A robot</td><td><span class="fill">[describe what you got: how generic was it?]</span></td></tr>
+            <tr><th scope="row">Detailed</th><td>A friendly humanoid robot with expressive glowing eyes reading a book in a sunlit library, soft natural light, detailed, realistic digital illustration</td><td><span class="fill">[describe how it differed: setting, mood, style]</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>What I learned:</b> <span class="fill">[2 to 3 sentences on how adding detail changed the output, and whether any word surprised you]</span></p>
+
+      <h3>Advantages and limitations of AI image generation</h3>
+      <div class="proscons" style="max-width:900px">
+        <div class="pros"><h4>Advantages</h4>
+          <ul>
+            <li><b>Speed:</b> a first draft in seconds instead of hours.</li>
+            <li><b>Low barrier:</b> no drawing or design skill is needed to explore an idea.</li>
+            <li><b>Iteration:</b> easy to try many variations of a concept.</li>
+            <li><b>Cost:</b> cheaper than commissioning custom artwork for early drafts and mock-ups.</li>
+            <li><b>Inspiration:</b> useful for mood boards, storyboards, and brainstorming.</li>
+          </ul></div>
+        <div class="cons"><h4>Limitations</h4>
+          <ul>
+            <li><b>Errors:</b> hands, small text, and fine details can look wrong, and results may ignore parts of the prompt.</li>
+            <li><b>Randomness:</b> the same prompt gives different pictures, so exact repeatability and consistent characters are hard.</li>
+            <li><b>Bias:</b> models can reproduce stereotypes found in their training data.</li>
+            <li><b>Copyright and ownership:</b> training data and the rights to the output are still debated and vary by tool and country.</li>
+            <li><b>Misinformation:</b> realistic fake images can mislead, so AI-generated images should be labeled.</li>
+            <li><b>Environmental cost:</b> large models use significant computing power.</li>
+          </ul></div>
+      </div>
+      <p class="caption">The five images in this section were generated with AI using the prompts shown. The diagrams elsewhere on this page were drawn by hand.</p>
+    </section>
+
+    <!-- PART 4 CONTINUES: APPLICATION 3 GOES HERE -->
+
+    <!-- PART 5+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -1347,7 +1618,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -1666,6 +1937,293 @@
       out.appendChild(p);
     });
   });
+})();
+</script>
+<script>
+/* =====================================================================
+   PART 4: Chatbot, image gallery, prompt builder
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     SETUP: paste your proxy (Cloudflare Worker) address between the quotes.
+     Example: "https://ai-chat.yourname.workers.dev"
+     NEVER paste a private API key here. The key lives only on the proxy.
+     Leave it empty to use the built-in basic mode.
+     ------------------------------------------------------------------ */
+  var CHAT_API_URL = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var log = $("chatLog"), form = $("chatForm"), input = $("chatInput"), sendBtn = $("chatSend");
+  var statusEl = $("chatStatus"), banner = $("chatBanner"), chipsRow = $("chatChips");
+
+  /* ---------- tiny helpers ---------- */
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function inline(s) {
+    return esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  // Safe mini-markdown: escapes everything first, then adds bold, code, lists, paragraphs.
+  function renderRich(container, text) {
+    var lines = text.replace(/\r/g, "").split("\n");
+    var para = [], list = null;
+    function flushPara() {
+      if (!para.length) return;
+      var p = document.createElement("p"); p.innerHTML = para.map(inline).join("<br>"); container.appendChild(p); para = [];
+    }
+    function flushList() {
+      if (!list) return;
+      var el = document.createElement(list.type);
+      list.items.forEach(function (t) { var li = document.createElement("li"); li.innerHTML = inline(t); el.appendChild(li); });
+      container.appendChild(el); list = null;
+    }
+    lines.forEach(function (line) {
+      var ul = /^\s*[-*\u2022]\s+(.*)/.exec(line), ol = /^\s*\d+[.)]\s+(.*)/.exec(line), h = /^#{1,6}\s+(.*)/.exec(line);
+      if (ul || ol) {
+        flushPara();
+        var type = ul ? "ul" : "ol";
+        if (!list || list.type !== type) { flushList(); list = { type: type, items: [] }; }
+        list.items.push((ul || ol)[1]);
+      } else if (!line.trim()) { flushPara(); flushList(); }
+      else { flushList(); para.push(h ? "**" + h[1] + "**" : line); }
+    });
+    flushPara(); flushList();
+  }
+
+  /* ---------- UI ---------- */
+  function addMessage(role, text) {
+    var d = document.createElement("div");
+    d.className = "msg " + (role === "user" ? "user" : role === "err" ? "err" : "bot");
+    var who = document.createElement("span");
+    who.className = "who"; who.textContent = role === "user" ? "You" : "AI Buddy";
+    d.appendChild(who);
+    renderRich(d, text);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function addTyping() {
+    var d = document.createElement("div");
+    d.className = "msg bot"; d.setAttribute("aria-label", "AI Buddy is typing");
+    d.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function setMode(mode, note) {
+    statusEl.className = "status " + mode;
+    statusEl.textContent = mode === "ai" ? "AI mode" : "Basic mode";
+    if (note) { banner.textContent = note; banner.hidden = false; } else { banner.hidden = true; }
+  }
+
+  /* ---------- state ---------- */
+  var history = [];      // {role: "user"|"assistant", content}
+  var busy = false;
+  var lastTopic = null;
+
+  var WELCOME = "Hi, I'm AI Buddy! I can explain AI, machine learning, deep learning, generative AI, and more, or we can just chat. What would you like to talk about?";
+  var NOTE_BASIC = "Basic mode: no AI service is connected, so replies come from a small built-in knowledge base rather than a real AI model. Connect the proxy (see the chatbot-proxy folder) for full conversations.";
+
+  function startChat() {
+    log.textContent = ""; history = []; lastTopic = null;
+    addMessage("bot", WELCOME);
+    if (CHAT_API_URL) setMode("ai"); else setMode("basic", NOTE_BASIC);
+  }
+
+  /* ---------- talking to the AI service ---------- */
+  function askAI() {
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+    return fetch(CHAT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-12) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok || !data.reply) throw new Error((data && data.error) || ("HTTP " + r.status));
+        return data.reply;
+      });
+    }).then(function (t) { clearTimeout(timer); return t; }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  function send(text) {
+    text = text.trim();
+    if (!text || busy) return;
+    busy = true; sendBtn.disabled = true;
+    addMessage("user", text);
+    history.push({ role: "user", content: text });
+    var typing = addTyping();
+
+    var work;
+    if (CHAT_API_URL) {
+      work = askAI().then(function (reply) { setMode("ai"); return reply; }, function (err) {
+        if (window.console) console.warn("AI service error:", err && err.message);
+        setMode("basic", "The AI service did not respond, so this reply came from basic mode. Check the proxy setup or try again.");
+        return localReply(text);
+      });
+    } else {
+      work = new Promise(function (res) { setTimeout(function () { res(localReply(text)); }, 450 + Math.random() * 450); });
+    }
+    work.then(function (reply) {
+      typing.remove();
+      history.push({ role: "assistant", content: reply });
+      addMessage("bot", reply);
+    }).then(function () {
+      busy = false; sendBtn.disabled = false; input.focus();
+    });
+  }
+
+  /* ---------- basic mode: small built-in knowledge base ---------- */
+  var KB = [
+    { id: "ai", k: /artificial intelligence|\bai\b/, d: "Artificial intelligence is the field of building computer systems that can do tasks that normally need human intelligence, like understanding language, recognizing images, and making decisions.", e: "Everyday examples are route suggestions in Google Maps, spam filters, and voice assistants.", m: "Today's AI is \"narrow\", meaning each system is built for particular jobs. A machine with human-level ability across almost everything, called AGI, is still a research goal." },
+    { id: "ml", k: /machine learning|\bml\b/, d: "Machine learning is a way of building AI where a computer learns patterns from data instead of following rules a programmer wrote by hand.", e: "A spam filter is a good example: it learns from thousands of emails already labeled spam or not spam.", m: "There are three main styles: supervised learning (learning from labeled examples), unsupervised learning (finding groups with no labels), and reinforcement learning (learning from trial, error, and rewards)." },
+    { id: "dl", k: /deep learning|\bdl\b/, d: "Deep learning is a kind of machine learning that uses neural networks with many layers, which lets it learn complicated patterns from large amounts of data.", e: "It powers face unlock, speech recognition, and many tools that read medical images.", m: "Early layers pick up simple features, like edges in a photo, and later layers combine them into whole objects. It needs lots of data and powerful hardware." },
+    { id: "nn", k: /neural networks?|neurons?\b/, d: "A neural network is a set of connected math units, loosely inspired by the brain, arranged in layers. Each unit weighs its inputs and passes a signal along.", e: "A small network can learn to recognize handwritten digits.", m: "Training adjusts the connection weights to shrink the network's errors, using a method called backpropagation." },
+    { id: "genai", k: /generative|gen ?ai\b|genai/, d: "Generative AI creates new content, such as text, images, audio, video, or code, based on patterns it learned from training data.", e: "ChatGPT and Gemini write text, tools like Midjourney make images, and GitHub Copilot suggests code.", m: "Its main risks are hallucinations (confident mistakes), bias, and open questions about copyright and privacy, so important facts should always be checked." },
+    { id: "llm", k: /large language models?|\bllms?\b|language models?/, d: "A large language model is a deep learning model trained on huge amounts of text to understand and generate language. At its core it predicts the next piece of text, over and over.", e: "ChatGPT, Gemini, and Claude are all built on large language models.", m: "Most use an architecture called the transformer. They generate likely text rather than looking facts up, which is why they can sometimes be wrong." },
+    { id: "agent", k: /\bagents?\b|agentic/, d: "An AI agent is a system that uses an AI model to work toward a goal on its own: it plans, uses tools, checks the results, and repeats until the task is done.", e: "A coding agent can read a project, edit files, run tests, and fix errors.", m: "A chatbot answers one message at a time, while an agent carries out many steps. Because agents take real actions, they need limits and human review." },
+    { id: "multimodal", k: /multi-?modal/, d: "Multimodal AI can work with more than one kind of data, such as text, images, audio, and video.", e: "You can photograph a plant with spotted leaves and ask what is wrong with it.", m: "It helps with accessibility, like describing images aloud, and with fields where data arrives in many forms." },
+    { id: "supervised", k: /\bsupervised/, d: "Supervised learning trains a model on examples that come with the correct answer, so it learns to predict the answer for new inputs.", e: "Examples are marking emails as spam or not spam, and predicting house prices from past sales.", m: "Its two main tasks are classification (choosing a category) and regression (predicting a number)." },
+    { id: "unsupervised", k: /unsupervised|clustering/, d: "Unsupervised learning looks for structure in data that has no labels, such as groups of similar items.", e: "A store grouping customers by shopping habits is a classic example, called clustering.", m: "It is also used to spot anomalies, like unusual readings on factory machines." },
+    { id: "rl", k: /reinforcement/, d: "In reinforcement learning an agent learns by trial and error, earning rewards for good actions and penalties for bad ones, until it finds a strategy that earns the most reward.", e: "AlphaGo learned to beat top Go players partly by playing against itself.", m: "It is also used to train robots and to fine-tune chatbots using human ratings." },
+    { id: "classreg", k: /classification|regression/, d: "Classification predicts a category, like spam or not spam. Regression predicts a number, like the price of a house.", e: "Deciding whether a tumor is benign or malignant is classification. Estimating tomorrow's temperature is regression.", m: "Both are types of supervised learning because the training data includes the right answers." },
+    { id: "cnn", k: /\bcnns?\b|convolution/, d: "A convolutional neural network is built for images. It slides small filters across a picture to detect patterns like edges, then combines them into shapes and objects.", e: "CNNs are used to flag possible problems on chest X-rays and to spot defects on production lines.", m: "Pooling layers shrink the data so the network focuses on what it found rather than exactly where." },
+    { id: "rnn", k: /\brnns?\b|recurrent/, d: "A recurrent neural network reads a sequence one step at a time and carries a running memory forward, which suits things like speech or sensor data.", e: "Early predictive keyboards used this idea.", m: "Transformers have largely replaced RNNs for language because they handle long text better and train faster." },
+    { id: "transformer", k: /transformers?\b|self-attention|attention/, d: "A transformer reads a whole passage at once and uses self-attention to decide which words matter most for understanding each other word.", e: "In \"The animal didn't cross the street because it was tired,\" attention helps connect \"it\" to \"animal\".", m: "Transformers are the foundation of today's large language models." },
+    { id: "cv", k: /computer vision/, d: "Computer vision is the field of getting computers to understand images and video, for tasks like recognizing objects, reading text, or finding defects.", e: "Factories use it to inspect products, and doctors use it to help read scans.", m: "Convolutional neural networks have long been its main tool, and transformers are increasingly used too." },
+    { id: "nlp", k: /\bnlp\b|natural language/, d: "Natural language processing is the field of getting computers to understand and produce human language, in text or speech.", e: "Translation, live captions, chatbots, and sentiment analysis of reviews all use it.", m: "Modern NLP is dominated by transformer-based language models." },
+    { id: "prompt", k: /prompt/, d: "A prompt is the instruction you give an AI model. Clear, specific prompts that include context and the format you want usually give much better results.", e: "Instead of \"write about dogs\", try \"write a friendly 100-word intro to dog adoption for a school newsletter\".", m: "If the first answer is off, refine the prompt and ask again. Iterating is normal." },
+    { id: "halluc", k: /hallucinat/, d: "A hallucination is when an AI states something false or made up in a confident way.", e: "A language model might invent a book title or a quote that does not exist.", m: "To reduce the risk, check important facts against reliable sources and prefer tools that show their sources." },
+    { id: "ethics", k: /ethic|bias|\brisks?\b|danger|privacy|safety|\bjobs?\b|copyright|deepfake/, d: "Key concerns about AI include bias from training data, privacy, copyright, misinformation such as deepfakes, effects on jobs, and trusting wrong answers too much.", e: "A hiring tool trained on biased past decisions could repeat that bias.", m: "Responsible use means checking outputs, protecting private data, labeling AI-generated content, and keeping humans in charge of important decisions." },
+    { id: "tools", k: /chatgpt|gemini|claude|copilot|midjourney|notebooklm|gamma|runway|antigravity|ai tools?\b/, d: "Popular AI tools include chatbots like ChatGPT, Gemini, and Claude, coding assistants like GitHub Copilot, image tools like Midjourney, video tools like Runway, and study and slide tools like NotebookLM and Gamma.", e: "Part 3 of this page compares eight of them side by side.", m: "Each tool is built for different jobs, so many people combine several." },
+    { id: "industries", k: /healthcare|medical|medicine|manufactur|education|business|industr|finance|school|hospital|factory/, d: "AI is used across many fields. In healthcare it can flag problems in scans, in manufacturing it inspects products and predicts machine failures, in education it tutors and personalizes practice, and in business it supports forecasting and customer service.", e: "A factory camera that spots a cracked part before it ships is a good real-world case.", m: "In every field the best results come when people review and guide what the AI suggests." },
+    { id: "tradvs", k: /traditional programming|difference.*(programming|rules)|rules.*(programming|code)/, d: "In traditional programming a person writes the rules and the computer follows them. In machine learning the person supplies examples and the computer works out the rules.", e: "A hand-written list of spam words versus a model trained on labeled emails. The demo in Part 1 compares both.", m: "Traditional code is predictable and great for fixed rules. Learning systems handle messy, fuzzy problems but can be wrong in surprising ways." }
+  ];
+
+  var GEN_APPS = "Here are some real-world uses of generative AI:\n- **Text:** ChatGPT, Gemini, and Claude draft emails, explain topics, and summarize documents.\n- **Images:** Midjourney, Adobe Firefly, and others turn descriptions into pictures.\n- **Video:** tools like Runway and Google Veo make short clips from text or images.\n- **Audio and music:** ElevenLabs creates realistic voices, and Suno makes songs from a prompt.\n- **Code:** GitHub Copilot suggests and writes programs.\n- **Slides and documents:** Gamma and Copilot in PowerPoint turn an idea into a draft deck.\nBeyond that, hospitals use it to draft clinical notes, support teams use it to answer customers, and designers use it to explore product ideas. Want to dig into any of these?";
+
+  function findTopics(t) {
+    var hits = [];
+    KB.forEach(function (topic) {
+      var m = t.match(topic.k);
+      if (m) hits.push({ topic: topic, len: m[0].length });
+    });
+    hits.sort(function (a, b) { return b.len - a.len; });
+    return hits.map(function (h) { return h.topic; });
+  }
+  function firstSentence(s) { var m = /^.*?[.!?](\s|$)/.exec(s); return m ? m[0].trim() : s; }
+
+  var HELLO = ["Hi there! What would you like to know about AI today?", "Hello! Nice to meet you. Ask me anything about AI, or just chat.", "Hey! I'm AI Buddy. Want to explore machine learning, generative AI, or something else?"];
+  var JOKES = ["Why did the neural network go to therapy? It had too many unresolved layers.", "Why was the machine learning model bad at parties? It kept overfitting to the guest list.", "I asked an AI to write a joke about itself. It said it was still in training."];
+
+  function localReply(raw) {
+    var t = raw.toLowerCase().replace(/[’]/g, "'").trim();
+    var wantExample = /example|for instance|show me|real[- ]world|such as|instance/.test(t);
+    var wantMore = /\bmore\b|detail|elaborate|go deeper|continue|explain (that|it)|\bwhy\b|how does (that|it)|and then|what else/.test(t);
+    var wantSimple = /simpl|eli5|easier|like i'?m (5|five|10|ten)|dummy|confus|plain english/.test(t);
+
+    // special: examples of generative AI
+    if (/(examples?|applications?|uses?|used)\b.*(generative|gen ?ai)|(generative|gen ?ai).*(examples?|applications?|use cases?|used for|uses)/.test(t)) {
+      lastTopic = KB.filter(function (x) { return x.id === "genai"; })[0];
+      return GEN_APPS;
+    }
+
+    var found = findTopics(t);
+
+    // compare two topics
+    if (found.length >= 2 && /differen|compare|\bvs\b|versus|between|same as/.test(t)) {
+      var two = found.slice(0, 2).sort(function (x, y) { return t.search(x.k) - t.search(y.k); });
+      var a = two[0], b = two[1];
+      var LABEL = { ai: "AI", ml: "Machine learning", dl: "Deep learning", nn: "Neural networks", genai: "Generative AI", llm: "Large language models", agent: "AI agents", multimodal: "Multimodal AI", supervised: "Supervised learning", unsupervised: "Unsupervised learning", rl: "Reinforcement learning", classreg: "Classification and regression", cnn: "CNNs", rnn: "RNNs", transformer: "Transformers", cv: "Computer vision", nlp: "NLP", prompt: "Prompts", halluc: "Hallucinations", ethics: "AI risks and ethics", tools: "AI tools", industries: "AI in industry", tradvs: "Traditional programming" };
+      lastTopic = a;
+      return "Here's how they compare.\n\n**" + (LABEL[a.id] || a.id) + ":** " + a.d + "\n\n**" + (LABEL[b.id] || b.id) + ":** " + b.d + "\n\nWant an example of either one?";
+    }
+
+    var topic = found[0] || null;
+
+    if (!topic) {
+      // small talk and conversation management
+      if (/^(hi|hello|hey|yo|hiya|sup|howdy)\b|good (morning|afternoon|evening)|what'?s up/.test(t)) return pick(HELLO);
+      if (/how are you|how'?s it going|how do you do|you doing/.test(t)) return "I'm doing well, thanks for asking! I'm always happy to talk about AI. How are you?";
+      if (/who are you|what are you|your name|are you (a )?(real|human|bot|robot|ai)/.test(t)) return "I'm AI Buddy, a chatbot on this page. Right now I'm in basic mode, so I answer from a small built-in knowledge base rather than a full AI model. With the AI service connected I can chat much more freely.";
+      if (/what can you (do|help)|\bhelp\b|what do you know/.test(t)) return "I can explain AI concepts like machine learning, deep learning, and large language models, give examples of generative AI, compare tools, and talk about risks and ethics. You can ask follow-ups too, like \"give an example\" or \"explain that simply\".";
+      if (/thank|thx|appreciate/.test(t)) return pick(["You're welcome! Anything else you'd like to explore?", "Happy to help! Ask away if you think of more questions.", "Anytime! Want to look at another AI topic?"]);
+      if (/\b(bye|goodbye|see you|see ya|gotta go|talk later)\b/.test(t)) return "Bye for now! Come back whenever you're curious about AI.";
+      if (/joke|funny|make me laugh/.test(t)) return pick(JOKES);
+      if (/\b(i'?m|i am|feeling) (good|great|fine|ok|okay|well|tired|bored|sad|happy)\b|\bgood\b|\bgreat\b|\bnice\b|\bcool\b|\bawesome\b/.test(t) && t.length < 40) return pick(["Glad to hear it! Is there an AI topic you're curious about?", "Nice! Want to pick a topic, like machine learning or generative AI?", "Cool. Shall we explore something in AI together?"]);
+      if (lastTopic && /^(yes|yeah|yep|sure|ok|okay|please|go on|go ahead)\b/.test(t)) return lastTopic.m;
+      if (/^(no|nope|nah|not really)\b/.test(t)) return "No problem! Ask me about anything else whenever you like.";
+      if (lastTopic && (wantExample || wantMore || wantSimple)) topic = lastTopic;
+    }
+
+    if (!topic) {
+      return "I'm not sure about that one in basic mode. I know the most about AI basics, machine learning, deep learning, generative AI, language models, AI agents, and AI tools. Try asking about one of those, or connect the AI service so I can chat about anything.";
+    }
+
+    var prev = lastTopic;
+    lastTopic = topic;
+    if (wantSimple) return "Let me put it more simply. " + firstSentence(topic.d) + " " + topic.e;
+    if (wantExample && !/^(what is|what's|what are|explain|define)/.test(t)) return topic.e + " Want a little more detail?";
+    if (wantMore) return topic.m;
+    if (prev && prev.id === topic.id) return topic.m;
+    return pick(["Good question. ", "Sure! ", "Happy to explain. ", ""]) + topic.d + " " + topic.e + " " + pick(["Would you like more detail?", "Want me to go deeper or give another example?", "Shall I explain how it connects to other AI ideas?"]);
+  }
+
+  /* ---------- wiring ---------- */
+  var SUGGESTIONS = ["What is machine learning?", "Explain deep learning simply", "Give examples of generative AI", "What is an AI agent?", "How are you today?"];
+  SUGGESTIONS.forEach(function (s) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = s;
+    b.addEventListener("click", function () { send(s); });
+    chipsRow.appendChild(b);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); var v = input.value; input.value = ""; input.style.height = "auto"; send(v); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
+  input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 128) + "px"; });
+  $("chatReset").addEventListener("click", startChat);
+  startChat();
+
+  /* ---------- image gallery: try common file extensions ---------- */
+  var EXT = [".png", ".jpg", ".jpeg", ".webp"];
+  Array.prototype.forEach.call(document.querySelectorAll("img.gen"), function (img) {
+    var base = img.getAttribute("data-base"), i = 0, missing = img.parentNode.querySelector(".missing");
+    function next() {
+      if (i >= EXT.length) { img.hidden = true; if (missing) missing.hidden = false; return; }
+      img.src = base + EXT[i++];
+    }
+    img.addEventListener("load", function () { img.hidden = false; if (missing) missing.hidden = true; });
+    img.addEventListener("error", next);
+    next();
+  });
+
+  /* ---------- copy buttons ---------- */
+  function copyText(text, btn) {
+    var done = function () { var old = btn.textContent; btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = old; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); return; }
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".shot .copybtn"), function (b) {
+    b.addEventListener("click", function () { copyText(b.parentNode.querySelector(".ptext").textContent, b); });
+  });
+
+  /* ---------- prompt builder ---------- */
+  var ids = ["bSubject", "bSetting", "bStyle", "bLight", "bCam"];
+  function build() {
+    var subject = $("bSubject").options[$("bSubject").selectedIndex].text;
+    var setting = $("bSetting").selectedIndex > 0 ? $("bSetting").options[$("bSetting").selectedIndex].text : "";
+    var extras = ["bStyle", "bLight", "bCam"].map(function (id) { var s = $(id); return s.selectedIndex > 0 ? s.options[s.selectedIndex].text : ""; }).filter(Boolean);
+    var p = [subject + (setting ? " " + setting : "")].concat(extras).join(", ");
+    $("builtPrompt").textContent = p.charAt(0).toUpperCase() + p.slice(1) + ".";
+  }
+  ids.forEach(function (id) { $(id).addEventListener("change", build); });
+  build();
+  $("copyBuilt").addEventListener("click", function () { copyText($("builtPrompt").textContent, $("copyBuilt")); });
 })();
 </script>
 </body>
