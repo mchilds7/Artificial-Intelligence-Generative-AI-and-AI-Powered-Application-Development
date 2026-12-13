@@ -382,6 +382,29 @@
   .builder select:focus-visible { outline: 3px solid #8fb0ff; }
   .builtprompt { background: #fff; color: var(--ink); border-radius: 8px; padding: .8rem 1rem; font-size: 1.02rem; min-height: 3.5rem; }
 
+  .btnrow { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; }
+  .btnrow button { font: 700 .95rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; cursor: pointer; }
+  .btnrow button:hover { background: var(--cobalt-dark); }
+  .btnrow button.alt { background: var(--ink); }
+  .btnrow button:disabled { opacity: .55; cursor: wait; }
+  .scroll-y { max-height: 22rem; overflow: auto; }
+  .stats td { text-align: right; font-variant-numeric: tabular-nums; }
+  .stats thead th:not(:first-child) { text-align: right; }
+  .stats tbody th { width: auto; }
+  .sliders { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1rem 0; }
+  .sliders label { font: 700 .92rem var(--head); display: flex; justify-content: space-between; margin-bottom: .2rem; }
+  .sliders input[type="range"] { width: 100%; accent-color: #8fb0ff; }
+  .sliders .chk { display: flex; align-items: center; gap: .5rem; font: 700 .95rem var(--head); }
+  .bigpred { font: 800 3rem var(--head); color: #fff; line-height: 1; margin: .4rem 0; }
+  .eqline { font: .88rem/1.5 ui-monospace, Consolas, monospace; color: #c9d4ea; overflow-wrap: anywhere; }
+  #aiPrompt { width: 100%; min-height: 10rem; font: .9rem/1.5 ui-monospace, Consolas, monospace; padding: .7rem; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; }
+  .aiout { background: #fff; border-left: 5px solid var(--cobalt); border-radius: 8px; padding: .8rem 1rem; margin: .8rem 0; max-width: 72ch; min-height: 3rem; }
+  .aiout p { font-size: 1.02rem; }
+  .aiout ul, .aiout ol { padding-left: 1.3rem; margin: 0 0 .6rem; }
+  .findings { max-width: 72ch; padding-left: 1.2rem; }
+  .findings li { margin-bottom: .55rem; }
+  .fig select { font: inherit; font-size: 1rem; padding: .35rem .6rem; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+
   @media (prefers-reduced-motion: reduce) {
     .typing i { animation: none; opacity: .6; }
     html { scroll-behavior: auto; }
@@ -433,6 +456,7 @@
     <ol id="toc4">
       <li><a href="#app-chatbot">Application 1: Chatbot</a></li>
       <li><a href="#app-images">Application 2: AI images</a></li>
+      <li><a href="#app-data">Application 3: Data analysis</a></li>
     </ol>
 
     <!-- PART 5+ NAV LINKS GO HERE -->
@@ -1408,7 +1432,7 @@
     <!-- ===================== PART 4 ===================== -->
     <header class="partbanner">
       <h2>Part 4. Hands-on AI Application Development</h2>
-      <p>This part moves from studying AI to building with it. Application 1 is a working chatbot that explains AI, and Application 2 documents a set of AI-generated images and the prompts behind them.</p>
+      <p>This part moves from studying AI to building with it. Application 1 is a working chatbot that explains AI, Application 2 documents a set of AI-generated images and the prompts behind them, and Application 3 analyzes a dataset with the help of AI.</p>
     </header>
 
     <!-- ========== APPLICATION 1: CHATBOT ========== -->
@@ -1603,7 +1627,117 @@
       <p class="caption">The five images in this section were generated with AI using the prompts shown. The diagrams elsewhere on this page were drawn by hand.</p>
     </section>
 
-    <!-- PART 4 CONTINUES: APPLICATION 3 GOES HERE -->
+    <!-- ========== APPLICATION 3: DATA ANALYSIS ========== -->
+    <section class="concept" id="app-data" aria-labelledby="h-data">
+      <h2 id="h-data">Application 3: AI-Powered Data Analysis</h2>
+      <p class="definition">This project analyzes student performance data to answer one question: which study habits and circumstances are related to higher final exam scores, and can a score be predicted from them?</p>
+
+      <h3>1. The dataset</h3>
+      <p>The dataset describes <b>80 students</b> and the factors that might affect their final exam score. It is a <b>synthetic sample</b>: a program generated it with a fixed random seed, so everyone who opens this page sees exactly the same data. It imitates realistic patterns but does <b>not</b> contain real student records, which also avoids any privacy concerns. All analysis below is calculated live from this data in your browser.</p>
+      <div class="btnrow"><button type="button" id="dsDownload">Download the dataset (CSV)</button></div>
+
+      <h3>2. The data attributes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Attribute</th><th scope="col">Type</th><th scope="col">Meaning</th><th scope="col">Range</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">id</th><td>Identifier</td><td>Anonymous student code</td><td>S01 to S80</td></tr>
+            <tr><th scope="row">study hours</th><td>Numeric</td><td>Average hours of self-study per week</td><td>0 to 20</td></tr>
+            <tr><th scope="row">attendance</th><td>Numeric (%)</td><td>Share of classes attended</td><td>50 to 100</td></tr>
+            <tr><th scope="row">sleep hours</th><td>Numeric</td><td>Average hours of sleep per night</td><td>4 to 9.5</td></tr>
+            <tr><th scope="row">previous score</th><td>Numeric</td><td>Score on the previous exam</td><td>35 to 100</td></tr>
+            <tr><th scope="row">tutoring</th><td>Category (yes/no)</td><td>Whether the student received extra tutoring</td><td>0 or 1</td></tr>
+            <tr><th scope="row">final score</th><td>Numeric</td><td>Final exam score, the outcome we want to understand and predict</td><td>0 to 100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A first look at the data (scroll inside the table to see more):</p>
+      <div class="table-wrap scroll-y"><table class="stats" id="dsPreview"></table></div>
+
+      <h3>3. Basic data analysis</h3>
+      <p><b>Summary statistics.</b> These describe the center and spread of each numeric attribute.</p>
+      <div class="table-wrap"><table class="stats" id="dsStats"></table></div>
+      <p><b>Correlation with final score.</b> The correlation coefficient <i>r</i> runs from -1 to +1. Values near +1 mean the two rise together, near -1 mean one rises as the other falls, and near 0 mean no straight-line relationship.</p>
+      <figure class="fig"><div id="dsCorr"></div><figcaption>Correlation of each attribute with final score.</figcaption></figure>
+
+      <h3>4. Visualizations</h3>
+      <div class="minis">
+        <figure class="fig"><div id="dsHist"></div><figcaption>Distribution of final scores: how many students fall in each 10-point range.</figcaption></figure>
+        <figure class="fig"><div id="dsGroup"></div><figcaption>Average final score for students with and without extra tutoring.</figcaption></figure>
+      </div>
+      <figure class="fig">
+        <label for="dsX"><b>Compare final score with:</b></label>
+        <select id="dsX">
+          <option value="study">Study hours per week</option>
+          <option value="attendance">Attendance (%)</option>
+          <option value="prev">Previous score</option>
+          <option value="sleep">Sleep hours</option>
+        </select>
+        <div id="dsScatter"></div>
+        <figcaption id="dsScatterNote">Each dot is one student. The orange line is the best straight-line fit.</figcaption>
+      </figure>
+
+      <h3>5. A simple prediction model</h3>
+      <p>Using all five attributes, a <b>multiple linear regression</b> finds the combination that best predicts final score. It is a basic example of the supervised learning from Part 2: the model learns from students whose final scores are known.</p>
+      <figure class="fig"><div id="dsActual"></div><figcaption id="dsModelNote">Predicted versus actual final scores. Points close to the dashed line are predicted well.</figcaption></figure>
+      <div class="builder">
+        <h3>Try it: what-if predictor</h3>
+        <p>Move the sliders to describe a student and see the model's predicted final score.</p>
+        <div class="sliders">
+          <div><label for="cStudy"><span>Study hours per week</span><span id="vStudy"></span></label><input type="range" id="cStudy" min="0" max="20" step="1" value="9"></div>
+          <div><label for="cAtt"><span>Attendance (%)</span><span id="vAtt"></span></label><input type="range" id="cAtt" min="50" max="100" step="1" value="85"></div>
+          <div><label for="cSleep"><span>Sleep hours</span><span id="vSleep"></span></label><input type="range" id="cSleep" min="4" max="9.5" step="0.5" value="7"></div>
+          <div><label for="cPrev"><span>Previous score</span><span id="vPrev"></span></label><input type="range" id="cPrev" min="35" max="100" step="1" value="70"></div>
+          <div class="chk"><input type="checkbox" id="cTut"><label for="cTut" style="display:inline">Extra tutoring</label></div>
+        </div>
+        <div>Predicted final score</div>
+        <div class="bigpred" id="cOut" aria-live="polite"></div>
+        <div class="eqline" id="cEq"></div>
+      </div>
+
+      <h3>6. AI-assisted interpretation</h3>
+      <p>Numbers and charts do not explain themselves. Here an AI tool is asked to read the results and explain them in plain language. The prompt below is built automatically from the analysis above, so it always matches the data.</p>
+      <label for="aiPrompt"><b>Prompt sent to the AI</b></label>
+      <textarea id="aiPrompt" readonly></textarea>
+      <div class="btnrow">
+        <button type="button" id="aiCopy">Copy prompt</button>
+        <button type="button" id="aiAsk" class="alt">Ask AI here</button>
+      </div>
+      <div class="aiout" id="aiOut" aria-live="polite"><p><i>The AI's interpretation will appear here. If it does not connect, copy the prompt into ChatGPT, Gemini, Claude, or another AI tool instead.</i></p></div>
+
+      <h4>My AI interpretation session</h4>
+      <p><b>AI tool I used:</b> <span class="fill">[name of the tool]</span></p>
+      <p><b>What the AI said (summary):</b> <span class="fill">[summarize or paste the key points of the AI's explanation]</span></p>
+      <p><b>What I checked and what I agreed or disagreed with:</b> <span class="fill">[compare the AI's claims to the charts and numbers above; note anything it got wrong, overstated, or missed]</span></p>
+
+      <h3>7. Findings and conclusions</h3>
+      <p><b>Findings</b> (calculated from the data above):</p>
+      <ul class="findings" id="dsFindings"></ul>
+      <p><b>Conclusions.</b> In this sample, weekly study hours and the previous exam score are the attributes most strongly related to the final score, attendance has a modest link, and sleep and tutoring show weak links on their own. Together the five attributes explain most of the differences in final scores but not all of it, so an individual student's result can still differ noticeably from the prediction.</p>
+      <p><b>Limitations.</b></p>
+      <ul class="plain">
+        <li>The data is synthetic and small (80 students), so these patterns illustrate the method rather than prove anything about real students.</li>
+        <li>Correlation is not causation. A link between two attributes does not show that one causes the other.</li>
+        <li>A straight-line model is simple. Real relationships can be more complicated.</li>
+        <li>Predictions about individual students should support a conversation, never decide an outcome alone.</li>
+      </ul>
+
+      <h3>How AI helps people understand data and support decisions</h3>
+      <div class="terms">
+        <div><b>Explains in plain language</b><span>AI can turn tables and statistics into a readable summary, as in the interpretation step above.</span></div>
+        <div><b>Finds patterns and outliers</b><span>Machine learning can scan many attributes at once and flag relationships or unusual cases a person might miss.</span></div>
+        <div><b>Predicts and tests "what if"</b><span>Models estimate outcomes and let people try scenarios, like the predictor above, before committing to a plan.</span></div>
+        <div><b>Saves time</b><span>AI can clean data, draft charts, and write first-draft reports, leaving more time for judgment.</span></div>
+        <div><b>Answers questions in everyday words</b><span>Chat-style tools let people without statistics training ask questions about their data.</span></div>
+        <div><b>Raises early warnings</b><span>Models can watch data continuously and alert people when something drifts off course.</span></div>
+      </div>
+      <p><b>Examples in practice:</b> a school identifying students who may need support early; a hospital predicting which patients are at higher risk; a factory forecasting machine failures from sensor data; a retailer forecasting sales to decide how much stock to order.</p>
+      <p><b>Using it responsibly:</b> the AI's explanation is a starting point. People should check it against the data, watch for bias and poor-quality data, protect privacy, and keep humans responsible for the final decision.</p>
+    </section>
+
+    <!-- PART 4 ENDS -->
+
+    <!-- Application 3 JavaScript is in the script block near the end of this file -->
 
     <!-- PART 5+ SECTIONS GO HERE -->
 
@@ -2035,13 +2169,13 @@
   }
 
   /* ---------- talking to the AI service ---------- */
-  function askAI() {
+  function askAI(custom) {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
     return fetch(CHAT_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-12) }),
+      body: JSON.stringify({ messages: (custom || history).slice(-12) }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
@@ -2050,6 +2184,10 @@
       });
     }).then(function (t) { clearTimeout(timer); return t; }, function (e) { clearTimeout(timer); throw e; });
   }
+
+  // Shared with Application 3 (data analysis): uses the same proxy, so no key is ever on the page.
+  window.askAIProxy = function (msgs) { return CHAT_API_URL ? askAI(msgs) : Promise.reject(new Error("not-connected")); };
+  window.renderRichText = renderRich;
 
   function send(text) {
     text = text.trim();
@@ -2224,6 +2362,274 @@
   ids.forEach(function (id) { $(id).addEventListener("change", build); });
   build();
   $("copyBuilt").addEventListener("click", function () { copyText($("builtPrompt").textContent, $("copyBuilt")); });
+})();
+</script>
+<script>
+/* =====================================================================
+   APPLICATION 3: Student performance data analysis (all in the browser)
+   ===================================================================== */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("dsStats")) return;
+
+  /* ---------- 1. generate the synthetic dataset (fixed seed = same data every time) ---------- */
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var rand = mulberry(20260);
+  function gauss() { var u = 1 - rand(), v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+
+  var data = [], i;
+  for (i = 1; i <= 80; i++) {
+    var study = r1(clamp(9 + 4 * gauss(), 0, 20));
+    var att = Math.round(clamp(85 + 10 * gauss(), 50, 100));
+    var sleep = r1(clamp(7 + 1 * gauss(), 4, 9.5));
+    var prev = Math.round(clamp(70 + 12 * gauss(), 35, 100));
+    var tut = rand() < 0.35 ? 1 : 0;
+    var fin = 10 + 1.6 * study + 0.22 * att + 0.38 * prev + 0.4 * sleep + 3.5 * tut + 5 * gauss();
+    data.push({ id: "S" + (i < 10 ? "0" : "") + i, study: study, attendance: att, sleep: sleep, prev: prev, tutoring: tut, final: Math.round(clamp(fin, 0, 100)) });
+  }
+  var KEYS = ["study", "attendance", "sleep", "prev", "tutoring"];
+  var NAME = { study: "study hours", attendance: "attendance", sleep: "sleep hours", prev: "previous score", tutoring: "tutoring", final: "final score" };
+  function col(k) { return data.map(function (d) { return d[k]; }); }
+
+  /* ---------- 2. statistics ---------- */
+  function sum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
+  function mean(a) { return sum(a) / a.length; }
+  function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function sd(a) { var m = mean(a); return Math.sqrt(sum(a.map(function (v) { return (v - m) * (v - m); })) / (a.length - 1)); }
+  function mn(a) { return Math.min.apply(null, a); }
+  function mx(a) { return Math.max.apply(null, a); }
+  function pearson(x, y) {
+    var mx_ = mean(x), my = mean(y), sxy = 0, sxx = 0, syy = 0;
+    for (var j = 0; j < x.length; j++) { sxy += (x[j] - mx_) * (y[j] - my); sxx += (x[j] - mx_) * (x[j] - mx_); syy += (y[j] - my) * (y[j] - my); }
+    return sxy / Math.sqrt(sxx * syy);
+  }
+  function linreg(x, y) {
+    var m = pearson(x, y) * sd(y) / sd(x), b = mean(y) - m * mean(x);
+    return { m: m, b: b, r2: Math.pow(pearson(x, y), 2) };
+  }
+  // multiple linear regression through the normal equations (X'X)beta = X'y
+  function solve(A, b) {
+    var n = b.length, M = A.map(function (row, r) { return row.concat([b[r]]); }), r, c, k;
+    for (c = 0; c < n; c++) {
+      var p = c;
+      for (r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      var tmp = M[c]; M[c] = M[p]; M[p] = tmp;
+      for (r = c + 1; r < n; r++) { var f = M[r][c] / M[c][c]; for (k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+    }
+    var x = new Array(n);
+    for (r = n - 1; r >= 0; r--) { var s = M[r][n]; for (k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+    return x;
+  }
+  var finals = col("final");
+  var X = data.map(function (d) { return [1].concat(KEYS.map(function (k) { return d[k]; })); });
+  var p = X[0].length, XtX = [], Xty = [], a, b2, r_;
+  for (a = 0; a < p; a++) { XtX.push([]); for (b2 = 0; b2 < p; b2++) { var s2 = 0; for (r_ = 0; r_ < X.length; r_++) s2 += X[r_][a] * X[r_][b2]; XtX[a].push(s2); } var s3 = 0; for (r_ = 0; r_ < X.length; r_++) s3 += X[r_][a] * finals[r_]; Xty.push(s3); }
+  var beta = solve(XtX, Xty);
+  function predict(row) { var v = beta[0]; for (var q = 0; q < KEYS.length; q++) v += beta[q + 1] * row[q]; return v; }
+  var preds = data.map(function (d) { return predict(KEYS.map(function (k) { return d[k]; })); });
+  var ssRes = sum(finals.map(function (y, j) { return (y - preds[j]) * (y - preds[j]); }));
+  var ssTot = sum(finals.map(function (y) { return (y - mean(finals)) * (y - mean(finals)); }));
+  var R2 = 1 - ssRes / ssTot, RMSE = Math.sqrt(ssRes / finals.length);
+
+  function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+
+  /* ---------- 3. tables ---------- */
+  function renderPreview() {
+    var t = $("dsPreview"), h = "<thead><tr><th>id</th><th>study hrs</th><th>attendance %</th><th>sleep hrs</th><th>previous score</th><th>tutoring</th><th>final score</th></tr></thead><tbody>";
+    data.forEach(function (d) { h += "<tr><th scope='row'>" + d.id + "</th><td>" + d.study + "</td><td>" + d.attendance + "</td><td>" + d.sleep + "</td><td>" + d.prev + "</td><td>" + (d.tutoring ? "yes" : "no") + "</td><td>" + d.final + "</td></tr>"; });
+    t.innerHTML = h + "</tbody>";
+  }
+  function renderStats() {
+    var h = "<thead><tr><th>Attribute</th><th>Count</th><th>Mean</th><th>Median</th><th>Std dev</th><th>Min</th><th>Max</th></tr></thead><tbody>";
+    ["final", "study", "attendance", "sleep", "prev"].forEach(function (k) {
+      var c = col(k);
+      h += "<tr><th scope='row'>" + NAME[k] + "</th><td>" + c.length + "</td><td>" + f1(mean(c)) + "</td><td>" + f1(median(c)) + "</td><td>" + f1(sd(c)) + "</td><td>" + f1(mn(c)) + "</td><td>" + f1(mx(c)) + "</td></tr>";
+    });
+    var yes = sum(col("tutoring"));
+    h += "<tr><th scope='row'>tutoring (yes)</th><td>" + data.length + "</td><td colspan='5'>" + yes + " students (" + f1(100 * yes / data.length) + "%) received tutoring</td></tr>";
+    $("dsStats").innerHTML = h + "</tbody>";
+  }
+
+  /* ---------- 4. SVG charts ---------- */
+  var uid = 0, INK = "#142038", MUTED = "#5a6b8c", GRID = "#e1e8f5", COBALT = "#2754d8", AMBER = "#b9770e", GOOD = "#1c7a4b", BAD = "#b3322e";
+  function nf(v) { return Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10); }
+  function wrap(W, H, label, inner) { return "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='" + label + "'>" + inner + "</svg>"; }
+
+  function histogram(vals) {
+    var W = 520, H = 280, L = 46, R = 12, T = 18, B = 48;
+    var lo = Math.floor(mn(vals) / 10) * 10, hi = Math.max(Math.ceil(mx(vals) / 10) * 10, lo + 10), bins = (hi - lo) / 10, counts = [], j;
+    for (j = 0; j < bins; j++) counts.push(0);
+    vals.forEach(function (v) { counts[Math.min(bins - 1, Math.floor((v - lo) / 10))]++; });
+    var cm = mx(counts), bw = (W - L - R) / bins, s = "";
+    s += "<line x1='" + L + "' y1='" + (H - B) + "' x2='" + (W - R) + "' y2='" + (H - B) + "' stroke='" + INK + "'/><line x1='" + L + "' y1='" + T + "' x2='" + L + "' y2='" + (H - B) + "' stroke='" + INK + "'/>";
+    for (j = 0; j < bins; j++) {
+      var h = counts[j] / cm * (H - B - T), x = L + j * bw;
+      s += "<rect x='" + (x + 2) + "' y='" + (H - B - h) + "' width='" + (bw - 4) + "' height='" + h + "' fill='" + COBALT + "'/>";
+      if (counts[j]) s += "<text x='" + (x + bw / 2) + "' y='" + (H - B - h - 4) + "' text-anchor='middle'>" + counts[j] + "</text>";
+      s += "<text x='" + x + "' y='" + (H - B + 16) + "' text-anchor='middle' class='sm'>" + (lo + j * 10) + "</text>";
+    }
+    s += "<text x='" + (L + bins * bw) + "' y='" + (H - B + 16) + "' text-anchor='middle' class='sm'>" + hi + "</text>";
+    s += "<text x='" + ((L + W - R) / 2) + "' y='" + (H - 8) + "' text-anchor='middle'>Final score</text>";
+    s += "<text transform='translate(14," + ((T + H - B) / 2) + ") rotate(-90)' text-anchor='middle'>Number of students</text>";
+    return wrap(W, H, "Histogram of final scores", s);
+  }
+
+  function scatter(o) {
+    var W = 520, H = 300, L = 54, R = 14, T = 14, B = 48, id = "clip" + (++uid), j;
+    var x0 = mn(o.xs), x1 = mx(o.xs), y0 = mn(o.ys), y1 = mx(o.ys);
+    if (o.diag) { x0 = y0 = Math.min(x0, y0); x1 = y1 = Math.max(x1, y1); }
+    var dx = (x1 - x0) * 0.05 || 1, dy = (y1 - y0) * 0.05 || 1; x0 -= dx; x1 += dx; y0 -= dy; y1 += dy;
+    function sx(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
+    function sy(v) { return H - B - (v - y0) / (y1 - y0) * (H - B - T); }
+    var s = "<defs><clipPath id='" + id + "'><rect x='" + L + "' y='" + T + "' width='" + (W - L - R) + "' height='" + (H - B - T) + "'/></clipPath></defs>";
+    for (j = 0; j <= 4; j++) {
+      var xv = x0 + (x1 - x0) * j / 4, yv = y0 + (y1 - y0) * j / 4;
+      s += "<line x1='" + sx(xv) + "' y1='" + T + "' x2='" + sx(xv) + "' y2='" + (H - B) + "' stroke='" + GRID + "'/><line x1='" + L + "' y1='" + sy(yv) + "' x2='" + (W - R) + "' y2='" + sy(yv) + "' stroke='" + GRID + "'/>";
+      s += "<text x='" + sx(xv) + "' y='" + (H - B + 16) + "' text-anchor='middle' class='sm'>" + nf(xv) + "</text><text x='" + (L - 6) + "' y='" + (sy(yv) + 4) + "' text-anchor='end' class='sm'>" + nf(yv) + "</text>";
+    }
+    s += "<rect x='" + L + "' y='" + T + "' width='" + (W - L - R) + "' height='" + (H - B - T) + "' fill='none' stroke='" + INK + "'/>";
+    if (o.diag) s += "<line x1='" + sx(x0) + "' y1='" + sy(x0) + "' x2='" + sx(x1) + "' y2='" + sy(x1) + "' stroke='" + MUTED + "' stroke-width='2' stroke-dasharray='6 4' clip-path='url(#" + id + ")'/>";
+    if (o.line) s += "<line x1='" + sx(x0) + "' y1='" + sy(o.line.m * x0 + o.line.b) + "' x2='" + sx(x1) + "' y2='" + sy(o.line.m * x1 + o.line.b) + "' stroke='" + AMBER + "' stroke-width='3' clip-path='url(#" + id + ")'/>";
+    for (j = 0; j < o.xs.length; j++) s += "<circle cx='" + sx(o.xs[j]) + "' cy='" + sy(o.ys[j]) + "' r='4' fill='" + COBALT + "' fill-opacity='.65'/>";
+    s += "<text x='" + ((L + W - R) / 2) + "' y='" + (H - 8) + "' text-anchor='middle'>" + o.xl + "</text>";
+    s += "<text transform='translate(14," + ((T + H - B) / 2) + ") rotate(-90)' text-anchor='middle'>" + o.yl + "</text>";
+    return wrap(W, H, o.label, s);
+  }
+
+  function corrBars(rows) {
+    var W = 520, rowH = 38, H = 34 + rows.length * rowH, L = 150, R = 40, zero = L + (W - L - R) / 2, half = (W - L - R) / 2, s = "";
+    s += "<line x1='" + zero + "' y1='10' x2='" + zero + "' y2='" + (H - 24) + "' stroke='" + INK + "'/>";
+    [-1, -0.5, 0.5, 1].forEach(function (v) { var x = zero + v * half; s += "<line x1='" + x + "' y1='10' x2='" + x + "' y2='" + (H - 24) + "' stroke='" + GRID + "'/><text x='" + x + "' y='" + (H - 8) + "' text-anchor='middle' class='sm'>" + v + "</text>"; });
+    s += "<text x='" + zero + "' y='" + (H - 8) + "' text-anchor='middle' class='sm'>0</text>";
+    rows.forEach(function (r, j) {
+      var y = 16 + j * rowH, w = Math.abs(r.r) * half, x = r.r >= 0 ? zero : zero - w;
+      s += "<text x='" + (L - 10) + "' y='" + (y + 18) + "' text-anchor='end'>" + r.label + "</text>";
+      s += "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='24' fill='" + (r.r >= 0 ? COBALT : BAD) + "'/>";
+      s += "<text x='" + (r.r >= 0 ? zero + w + 5 : zero - w - 5) + "' y='" + (y + 17) + "' text-anchor='" + (r.r >= 0 ? "start" : "end") + "'>" + f2(r.r) + "</text>";
+    });
+    return wrap(W, H, "Bar chart of correlation of each attribute with final score", s);
+  }
+
+  function groupBars(items) {
+    var W = 360, H = 270, L = 46, R = 12, T = 18, B = 44, s = "", j, bw = 90, gap = (W - L - R - items.length * bw) / (items.length + 1);
+    s += "<line x1='" + L + "' y1='" + (H - B) + "' x2='" + (W - R) + "' y2='" + (H - B) + "' stroke='" + INK + "'/><line x1='" + L + "' y1='" + T + "' x2='" + L + "' y2='" + (H - B) + "' stroke='" + INK + "'/>";
+    for (j = 0; j <= 4; j++) { var v = j * 25, y = H - B - v / 100 * (H - B - T); s += "<line x1='" + L + "' y1='" + y + "' x2='" + (W - R) + "' y2='" + y + "' stroke='" + GRID + "'/><text x='" + (L - 6) + "' y='" + (y + 4) + "' text-anchor='end' class='sm'>" + v + "</text>"; }
+    items.forEach(function (it, k) {
+      var x = L + gap + k * (bw + gap), h = it.v / 100 * (H - B - T);
+      s += "<rect x='" + x + "' y='" + (H - B - h) + "' width='" + bw + "' height='" + h + "' fill='" + it.c + "'/>";
+      s += "<text x='" + (x + bw / 2) + "' y='" + (H - B - h - 5) + "' text-anchor='middle' style='font-weight:700'>" + f1(it.v) + "</text>";
+      s += "<text x='" + (x + bw / 2) + "' y='" + (H - B + 16) + "' text-anchor='middle'>" + it.l + "</text><text x='" + (x + bw / 2) + "' y='" + (H - B + 31) + "' text-anchor='middle' class='sm'>" + it.n + " students</text>";
+    });
+    s += "<text transform='translate(12," + ((T + H - B) / 2) + ") rotate(-90)' text-anchor='middle'>Average final score</text>";
+    return wrap(W, H, "Bar chart comparing average final score with and without tutoring", s);
+  }
+
+  /* ---------- 5. render everything ---------- */
+  var corrs = KEYS.map(function (k) { return { k: k, r: pearson(col(k), finals), label: NAME[k] }; });
+  var yesG = data.filter(function (d) { return d.tutoring; }), noG = data.filter(function (d) { return !d.tutoring; });
+  var mYes = mean(yesG.map(function (d) { return d.final; })), mNo = mean(noG.map(function (d) { return d.final; }));
+
+  function drawScatter() {
+    var k = $("dsX").value, xs = col(k), reg = linreg(xs, finals);
+    $("dsScatter").innerHTML = scatter({ xs: xs, ys: finals, xl: NAME[k].charAt(0).toUpperCase() + NAME[k].slice(1), yl: "Final score", line: reg, label: "Scatter plot of final score against " + NAME[k] });
+    $("dsScatterNote").textContent = "Each dot is one student. The orange line is the best straight-line fit: r = " + f2(pearson(xs, finals)) + ", so " + f1(reg.r2 * 100) + "% of the variation in final score lines up with " + NAME[k] + " on its own.";
+  }
+
+  renderPreview(); renderStats();
+  $("dsCorr").innerHTML = corrBars(corrs);
+  $("dsHist").innerHTML = histogram(finals);
+  $("dsGroup").innerHTML = groupBars([{ l: "No tutoring", v: mNo, n: noG.length, c: MUTED }, { l: "Tutoring", v: mYes, n: yesG.length, c: COBALT }]);
+  drawScatter(); $("dsX").addEventListener("change", drawScatter);
+  $("dsActual").innerHTML = scatter({ xs: preds, ys: finals, xl: "Predicted final score", yl: "Actual final score", diag: true, label: "Scatter plot of actual against predicted final scores" });
+  $("dsModelNote").textContent = "Predicted versus actual final scores. Points close to the dashed line are predicted well. R\u00B2 = " + f2(R2) + ", and the typical error is about " + f1(RMSE) + " points.";
+
+  /* ---------- 6. what-if predictor ---------- */
+  function calc() {
+    var vals = [+$("cStudy").value, +$("cAtt").value, +$("cSleep").value, +$("cPrev").value, $("cTut").checked ? 1 : 0];
+    $("vStudy").textContent = vals[0]; $("vAtt").textContent = vals[1] + "%"; $("vSleep").textContent = vals[2]; $("vPrev").textContent = vals[3];
+    $("cOut").textContent = f1(clamp(predict(vals), 0, 100));
+    $("cEq").textContent = "score = " + f1(beta[0]) + " + " + beta.slice(1).map(function (c, q) { return f2(c) + " x " + NAME[KEYS[q]]; }).join(" + ") + "  (typical error about " + f1(RMSE) + " points)";
+  }
+  ["cStudy", "cAtt", "cSleep", "cPrev", "cTut"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  calc();
+
+  /* ---------- 7. findings ---------- */
+  (function findings() {
+    var sorted = corrs.slice().sort(function (x, y) { return Math.abs(y.r) - Math.abs(x.r); });
+    var sReg = linreg(col("study"), finals);
+    var low = data.filter(function (d) { return d.study < 5; }), high = data.filter(function (d) { return d.study >= 12; });
+    function avgF(g) { return mean(g.map(function (d) { return d.final; })); }
+    var items = [
+      "Final scores averaged <b>" + f1(mean(finals)) + "</b> (median " + f1(median(finals)) + ", standard deviation " + f1(sd(finals)) + "), ranging from " + mn(finals) + " to " + mx(finals) + ".",
+      "The attribute most strongly related to final score was <b>" + sorted[0].label + "</b> (r = " + f2(sorted[0].r) + "), followed by <b>" + sorted[1].label + "</b> (r = " + f2(sorted[1].r) + "). The weakest link was <b>" + sorted[sorted.length - 1].label + "</b> (r = " + f2(sorted[sorted.length - 1].r) + ").",
+      "Each extra hour of weekly study was associated with about <b>" + f1(sReg.m) + " more points</b> on average when looked at alone."
+    ];
+    if (low.length >= 3 && high.length >= 3) items.push("Students who studied under 5 hours a week averaged <b>" + f1(avgF(low)) + "</b> (" + low.length + " students), compared with <b>" + f1(avgF(high)) + "</b> for those who studied 12 or more hours (" + high.length + " students).");
+    items.push("Students with extra tutoring averaged <b>" + f1(mYes) + "</b> versus <b>" + f1(mNo) + "</b> without, a difference of " + f1(Math.abs(mYes - mNo)) + " points. Students were not randomly assigned to tutoring, so this alone does not show that tutoring caused the difference.");
+    items.push("Using all five attributes together, the regression model explains <b>" + f1(R2 * 100) + "%</b> of the variation in final scores (R\u00B2 = " + f2(R2) + "), with a typical prediction error of about " + f1(RMSE) + " points.");
+    $("dsFindings").innerHTML = items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  })();
+
+  /* ---------- 8. AI interpretation ---------- */
+  function buildPrompt() {
+    var lines = ["I analyzed a dataset of " + data.length + " students (synthetic sample) with the attributes study hours per week, attendance %, sleep hours, previous exam score, extra tutoring (yes/no), and final exam score (0-100). Please interpret the results below."];
+    lines.push("");
+    lines.push("Summary (mean, standard deviation, min-max):");
+    ["final", "study", "attendance", "sleep", "prev"].forEach(function (k) { var c = col(k); lines.push("- " + NAME[k] + ": " + f1(mean(c)) + ", " + f1(sd(c)) + ", " + f1(mn(c)) + "-" + f1(mx(c))); });
+    lines.push("");
+    lines.push("Correlation (r) with final score: " + corrs.map(function (c) { return NAME[c.k] + " " + f2(c.r); }).join(", ") + ".");
+    lines.push("Average final score: " + f1(mYes) + " with tutoring (" + yesG.length + " students) vs " + f1(mNo) + " without (" + noG.length + " students).");
+    lines.push("Linear regression using all five attributes: R-squared " + f2(R2) + ", typical error " + f1(RMSE) + " points. Coefficients (points per unit): " + beta.slice(1).map(function (c, q) { return NAME[KEYS[q]] + " " + f2(c); }).join(", ") + ".");
+    lines.push("");
+    lines.push("In plain language for a teacher: (1) what are the main patterns, (2) what should we be careful about when interpreting them, and (3) give three practical recommendations. Keep it under 200 words.");
+    return lines.join("\n");
+  }
+  var prompt = buildPrompt();
+  $("aiPrompt").value = prompt;
+
+  $("aiCopy").addEventListener("click", function () {
+    var btn = $("aiCopy"), done = function () { var o = btn.textContent; btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = o; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(prompt).then(done, done); }
+    else { $("aiPrompt").select(); try { document.execCommand("copy"); } catch (e) {} done(); }
+  });
+
+  $("aiAsk").addEventListener("click", function () {
+    var out = $("aiOut"), btn = $("aiAsk");
+    function note(t) { out.textContent = ""; var q = document.createElement("p"); q.textContent = t; out.appendChild(q); }
+    if (!window.askAIProxy) { note("The AI connection is not available on this page."); return; }
+    btn.disabled = true; note("Asking the AI to interpret the results…");
+    window.askAIProxy([{ role: "user", content: prompt }]).then(function (reply) {
+      out.textContent = "";
+      if (window.renderRichText) window.renderRichText(out, reply); else note(reply);
+      var tag = document.createElement("p"); tag.style.cssText = "font-size:.85rem;color:#4a5873;margin-top:.5rem";
+      tag.textContent = "AI-generated interpretation. Check it against the charts and numbers above before relying on it."; out.appendChild(tag);
+    }, function (err) {
+      note(err && err.message === "not-connected"
+        ? "The AI service is not connected on this page yet (see the chatbot setup in Application 1). You can still copy the prompt above into ChatGPT, Gemini, Claude, or another AI tool."
+        : "The AI service did not respond. Try again, or copy the prompt into another AI tool.");
+    }).then(function () { btn.disabled = false; });
+  });
+
+  /* ---------- 9. CSV download ---------- */
+  $("dsDownload").addEventListener("click", function () {
+    var csv = "id,study_hours,attendance_pct,sleep_hours,previous_score,tutoring,final_score\n" + data.map(function (d) { return [d.id, d.study, d.attendance, d.sleep, d.prev, d.tutoring ? "yes" : "no", d.final].join(","); }).join("\n") + "\n";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "student-performance.csv"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+
+  window.studentData = data;
 })();
 </script>
 </body>
