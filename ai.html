@@ -9,20 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 
+<script>document.documentElement.className += " js";</script>
 <style>
   :root {
-    --paper: #edf1f7;
-    --surface: #f8faff;
-    --ink: #142038;
-    --muted: #4a5873;
-    --line: #c5d0e4;
+    --paper: #f3f6fb;
+    --surface: #ffffff;
+    --ink: #0f1c36;
+    --muted: #46546f;
+    --line: #d3dcec;
     --cobalt: #2754d8;
     --cobalt-dark: #1b3da3;
-    --sky: #cfdcf7;
-    --amber: #b9770e;
-    --amber-bg: #fbeccb;
-    --good: #1c7a4b;
-    --bad: #b3322e;
+    --sky: #dce7fb;
+    --amber: #8f5a06;
+    --amber-bg: #fdf0d5;
+    --good: #17693f;
+    --bad: #a82b27;
     --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --body: "Source Serif 4", Georgia, "Times New Roman", serif;
   }
@@ -528,6 +529,81 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
+
+  /* =========================================================
+     CLEANUP LAYER: one part at a time, calmer layout
+     ========================================================= */
+  html { scroll-behavior: auto; scroll-padding-top: 1.5rem; }
+  body { font-size: 1.0625rem; line-height: 1.7; }
+  .shell { max-width: 1200px; }
+  @media (min-width: 960px) { .shell { grid-template-columns: 270px minmax(0, 1fr); gap: 3.5rem; } }
+  main { padding: 2rem 0 5rem; max-width: 880px; }
+
+  /* parts: show one at a time when JavaScript is on */
+  .js .part { display: none; }
+  .js .part.on { display: block; }
+  .part > .partbanner:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .partbanner { margin-bottom: .75rem; }
+  .partbanner h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: .6rem; max-width: 22ch; }
+  .partbanner > p { font-size: 1.1rem; }
+  .concept { padding-top: 2.5rem; }
+  .concept + .concept { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+  .concept h2 { font-size: clamp(1.5rem, 3vw, 1.95rem); margin-bottom: .9rem; }
+  .concept h3 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+  .layers { margin-top: 1.5rem; }
+
+  /* cards and panels */
+  .toolcard, .fig, .vcard, .quiz, .shot, .tabpanel { box-shadow: 0 1px 2px rgba(15, 28, 54, .06); }
+  .terms div, .flow, .example { background: #fff; }
+  .notice { background: var(--amber-bg); color: #3d2802; }
+
+  /* sidebar */
+  .side { padding: 1rem 0; }
+  .side .brand { font: 800 1.25rem var(--head); margin: 0; }
+  .side .brand a { color: var(--ink); text-decoration: none; }
+  .side .parts { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .side .parts > li > a { display: flex; gap: .65rem; align-items: center; padding: .5rem .6rem; margin: 0 -.6rem; border-radius: 8px; border-left: 0; font: 600 1rem var(--head); color: var(--ink); text-decoration: none; }
+  .side .parts > li > a:hover { background: var(--sky); }
+  .side .parts > li > a .n { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--sky); display: inline-flex; align-items: center; justify-content: center; font: 700 .8rem var(--head); }
+  .side .parts > li.open > a { background: #fff; font-weight: 800; box-shadow: inset 3px 0 0 var(--cobalt); }
+  .side .parts > li.open > a .n { background: var(--cobalt); color: #fff; }
+  .side .sub { display: none; list-style: none; margin: .2rem 0 .6rem 1.15rem; padding: 0 0 0 .8rem; border-left: 2px solid var(--line); }
+  .side .parts > li.open > .sub { display: block; }
+  .side .sub a { display: block; margin: 0; padding: .28rem .55rem; border-left: 0; border-radius: 6px; font: 500 .93rem var(--head); color: var(--muted); text-decoration: none; }
+  .side .sub a:hover { background: var(--sky); color: var(--ink); }
+  .side .sub a.active { background: var(--sky); color: var(--cobalt-dark); font-weight: 700; }
+  @media (min-width: 960px) { .side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 2rem 0; } }
+  @media (max-width: 959px) {
+    html { scroll-padding-top: 6.5rem; }
+    .side { position: sticky; top: 0; z-index: 30; background: var(--paper); padding: .7rem 0 .5rem; border-bottom: 1px solid var(--line); }
+    .side .parts { display: flex; gap: .4rem; overflow-x: auto; margin: .5rem 0 0; padding-bottom: .3rem; }
+    .side .parts > li { flex: none; }
+    .side .parts > li > a { margin: 0; white-space: nowrap; background: #fff; border: 1px solid var(--line); padding: .35rem .8rem; }
+    .side .sub { display: none !important; }
+    main { padding-top: 1rem; }
+  }
+
+  /* overview page */
+  .homehero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 800; margin-bottom: .8rem; max-width: 16ch; }
+  .homehero .lede { font-size: 1.25rem; color: var(--muted); max-width: 52ch; }
+  .homehero .howto { color: var(--muted); font-size: 1rem; }
+  .startbtn { display: inline-block; font: 700 1.05rem var(--head); background: var(--cobalt); color: #fff; text-decoration: none; padding: .7rem 1.4rem; border-radius: 10px; }
+  .startbtn:hover { background: var(--cobalt-dark); }
+  .homegrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 2rem; }
+  .hcard { display: flex; flex-direction: column; gap: .35rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px rgba(15, 28, 54, .06); }
+  .hcard:hover { border-color: var(--cobalt); box-shadow: 0 3px 10px rgba(39, 84, 216, .15); }
+  .hcard .hn { font: 700 .78rem var(--head); text-transform: uppercase; letter-spacing: .06em; color: var(--cobalt-dark); }
+  .hcard b { font: 800 1.2rem var(--head); }
+  .hcard .hd { font-size: .98rem; color: var(--muted); line-height: 1.5; }
+
+  /* previous / next */
+  .pager { display: flex; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .pager a { flex: 1; max-width: 50%; padding: .85rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); font: 700 1.05rem var(--head); }
+  .pager a:hover { border-color: var(--cobalt); }
+  .pager a small { display: block; font: 600 .75rem var(--head); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .1rem; }
+  .pager .next { text-align: right; margin-left: auto; }
+  @media (max-width: 560px) { .pager { flex-direction: column; } .pager a { max-width: none; } }
+
 </style>
 </head>
 
@@ -537,88 +613,66 @@
 <div class="shell">
 
   <!-- ================= SIDEBAR ================= -->
-  <nav class="side" aria-label="Page sections">
-    <div class="brand">AI Learning Website</div>
-    <div class="brand-sub">Assignment 15</div>
-
-    <h2>Part 1: Introduction to AI</h2>
-    <ol id="toc">
-      <li><a href="#what-is-ai">What is AI?</a></li>
-      <li><a href="#machine-learning">Machine learning</a></li>
-      <li><a href="#deep-learning">Deep learning</a></li>
-      <li><a href="#generative-ai">Generative AI</a></li>
-      <li><a href="#llm">Large language models</a></li>
-      <li><a href="#ai-agent">AI agents</a></li>
-      <li><a href="#multimodal">Multimodal AI</a></li>
-      <li><a href="#traditional-vs-ai">Traditional programming vs AI</a></li>
+  <nav class="side" aria-label="Site sections">
+    <div class="brand"><a href="#home">AI Learning Website</a></div>
+    <ol class="parts" id="partNav">
+      <li data-part="0" data-title="Overview"><a href="#home"><span class="n">&#8962;</span>Overview</a></li>
+      <li data-part="1" data-title="Introduction to AI"><a href="#part-1"><span class="n">1</span>Introduction to AI</a>
+        <ul class="sub"><li><a href="#what-is-ai">What is AI?</a></li><li><a href="#machine-learning">Machine learning</a></li><li><a href="#deep-learning">Deep learning</a></li><li><a href="#generative-ai">Generative AI</a></li><li><a href="#llm">Large language models</a></li><li><a href="#ai-agent">AI agents</a></li><li><a href="#multimodal">Multimodal AI</a></li><li><a href="#traditional-vs-ai">Traditional programming vs AI</a></li></ul>
+      </li>
+      <li data-part="2" data-title="AI Technologies"><a href="#part-2"><span class="n">2</span>AI Technologies</a>
+        <ul class="sub"><li><a href="#ml-tech">2.1 Machine learning</a></li><li><a href="#dl-tech">2.2 Deep learning</a></li><li><a href="#genai-tech">2.3 Generative AI</a></li></ul>
+      </li>
+      <li data-part="3" data-title="AI Tools"><a href="#part-3"><span class="n">3</span>AI Tools</a>
+        <ul class="sub"><li><a href="#tools-chat">3.1 Chatbots and LLMs</a></li><li><a href="#tools-code">3.2 Programming assistants</a></li><li><a href="#tools-image">3.3 Image generation</a></li><li><a href="#tools-video">3.4 Video generation</a></li><li><a href="#tools-productivity">3.5 Presentations and productivity</a></li><li><a href="#compare">Comparison table</a></li></ul>
+      </li>
+      <li data-part="4" data-title="Hands-on Applications"><a href="#part-4"><span class="n">4</span>Hands-on Applications</a>
+        <ul class="sub"><li><a href="#app-chatbot">Application 1: Chatbot</a></li><li><a href="#app-images">Application 2: AI images</a></li><li><a href="#app-data">Application 3: Data analysis</a></li></ul>
+      </li>
+      <li data-part="5" data-title="AI Agents"><a href="#part-5"><span class="n">5</span>AI Agents</a>
+        <ul class="sub"><li><a href="#agents-concepts">5.1 Understanding AI agents</a></li><li><a href="#agents-workflow">5.2 Agent workflow</a></li><li><a href="#agents-examples">5.3 Practical examples</a></li></ul>
+      </li>
+      <li data-part="6" data-title="AI in Industry"><a href="#part-6"><span class="n">6</span>AI in Industry</a>
+        <ul class="sub"><li><a href="#industries">6.1 Industry applications</a></li><li><a href="#industries-compare">6.2 Comparison and challenges</a></li></ul>
+      </li>
+      <li data-part="7" data-title="Ethics and Responsible AI"><a href="#part-7"><span class="n">7</span>Ethics and Responsible AI</a>
+        <ul class="sub"><li><a href="#ethics-issues">7.1 Key issues</a></li><li><a href="#ethics-verify">7.2 Why verify AI output</a></li><li><a href="#ethics-responsible">7.3 Responsible use</a></li></ul>
+      </li>
+      <li data-part="8" data-title="Quiz"><a href="#part-8"><span class="n">8</span>Quiz</a>
+        <ul class="sub"><li><a href="#ai-quiz">AI learning quiz</a></li></ul>
+      </li>
+      <li data-part="9" data-title="Video Center"><a href="#part-9"><span class="n">9</span>Video Center</a>
+        <ul class="sub"><li><a href="#vid-intro">Introduction to AI</a></li><li><a href="#vid-ml">ML and deep learning</a></li><li><a href="#vid-llm">Generative AI and LLMs</a></li><li><a href="#vid-agents">AI agents</a></li><li><a href="#vid-industry">AI in industry</a></li></ul>
+      </li>
     </ol>
-
-    <h2>Part 2: AI technologies</h2>
-    <ol id="toc2">
-      <li><a href="#ml-tech">2.1 Machine learning</a></li>
-      <li><a href="#dl-tech">2.2 Deep learning</a></li>
-      <li><a href="#genai-tech">2.3 Generative AI</a></li>
-    </ol>
-
-    <h2>Part 3: AI tools</h2>
-    <ol id="toc3">
-      <li><a href="#tools-chat">3.1 Chatbots and LLMs</a></li>
-      <li><a href="#tools-code">3.2 Programming assistants</a></li>
-      <li><a href="#tools-image">3.3 Image generation</a></li>
-      <li><a href="#tools-video">3.4 Video generation</a></li>
-      <li><a href="#tools-productivity">3.5 Presentations and productivity</a></li>
-      <li><a href="#compare">Comparison table</a></li>
-    </ol>
-
-    <h2>Part 4: AI applications</h2>
-    <ol id="toc4">
-      <li><a href="#app-chatbot">Application 1: Chatbot</a></li>
-      <li><a href="#app-images">Application 2: AI images</a></li>
-      <li><a href="#app-data">Application 3: Data analysis</a></li>
-    </ol>
-
-    <h2>Part 5: AI agents</h2>
-    <ol id="toc5">
-      <li><a href="#agents-concepts">5.1 Understanding AI agents</a></li>
-      <li><a href="#agents-workflow">5.2 Agent workflow</a></li>
-      <li><a href="#agents-examples">5.3 Practical examples</a></li>
-    </ol>
-
-    <h2>Part 6: AI in industry</h2>
-    <ol id="toc6">
-      <li><a href="#industries">6.1 Industry applications</a></li>
-      <li><a href="#industries-compare">6.2 Comparison and challenges</a></li>
-    </ol>
-
-    <h2>Part 7: Ethics and responsible AI</h2>
-    <ol id="toc7">
-      <li><a href="#ethics-issues">7.1 Key issues</a></li>
-      <li><a href="#ethics-verify">7.2 Why verify AI output</a></li>
-      <li><a href="#ethics-responsible">7.3 Responsible use</a></li>
-    </ol>
-
-    <h2>Part 8: Quiz</h2>
-    <ol id="toc8">
-      <li><a href="#ai-quiz">AI learning quiz</a></li>
-    </ol>
-
-    <h2>Part 9: Video center</h2>
-    <ol id="toc9">
-      <li><a href="#vid-intro">Introduction to AI</a></li>
-      <li><a href="#vid-ml">ML and deep learning</a></li>
-      <li><a href="#vid-llm">Generative AI and LLMs</a></li>
-      <li><a href="#vid-agents">AI agents</a></li>
-      <li><a href="#vid-industry">AI in industry</a></li>
-    </ol>
-
-    <!-- PART 10+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
   <main id="main">
 
-    <header class="hero">
-      <h1>How modern AI works</h1>
+<div class="part" id="home" data-part="0">
+<header class="homehero">
+  <h1>AI Learning Website</h1>
+  <p class="lede">A guided tour of artificial intelligence: how it works, the tools people use, hands-on projects you can try, and how to use AI responsibly.</p>
+  <p class="howto">Use the menu to pick a part. Each part opens on its own page, so you only see one topic at a time.</p>
+  <p><a class="startbtn" href="#part-1">Start with Part 1</a></p>
+</header>
+<div class="homegrid">
+  <a class="hcard" href="#part-1"><span class="hn">Part 1</span><b>Introduction to AI</b><span class="hd">What AI, machine learning, deep learning, generative AI, language models, agents, and multimodal AI are, plus a live demo comparing rules with learning.</span></a>
+  <a class="hcard" href="#part-2"><span class="hn">Part 2</span><b>AI Technologies</b><span class="hd">How the three kinds of machine learning work, the main neural network types, and how generative AI makes text, images, video, audio, and code.</span></a>
+  <a class="hcard" href="#part-3"><span class="hn">Part 3</span><b>AI Tools</b><span class="hd">Eight real AI tools compared side by side: chatbots, coding assistants, image and video generators, and study and slide tools.</span></a>
+  <a class="hcard" href="#part-4"><span class="hn">Part 4</span><b>Hands-on Applications</b><span class="hd">A working AI chatbot, a set of AI-generated images, and an AI-assisted data analysis project.</span></a>
+  <a class="hcard" href="#part-5"><span class="hn">Part 5</span><b>AI Agents</b><span class="hd">How agents receive information, make decisions, and carry out tasks, with an interactive seven-step workflow.</span></a>
+  <a class="hcard" href="#part-6"><span class="hn">Part 6</span><b>AI in Industry</b><span class="hd">How AI is changing education, healthcare, manufacturing, transportation, finance, business, and logistics.</span></a>
+  <a class="hcard" href="#part-7"><span class="hn">Part 7</span><b>Ethics and Responsible AI</b><span class="hd">Privacy, bias, copyright, misinformation, human oversight, and why AI output must be verified.</span></a>
+  <a class="hcard" href="#part-8"><span class="hn">Part 8</span><b>Quiz</b><span class="hd">25 questions with instant feedback, explanations, and a score.</span></a>
+  <a class="hcard" href="#part-9"><span class="hn">Part 9</span><b>Video Center</b><span class="hd">Five educational videos, each with notes on what I learned.</span></a>
+</div>
+</div>
+
+<div class="part" id="part-1" data-part="1">
+<header class="partbanner">
+      <h2>Part 1. Introduction to Artificial Intelligence</h2>
       <p class="lede">Eight core ideas, explained in plain language, with a demo at the end where you can compare a hand-written program with one that learns from examples.</p>
 
       <div class="layers">
@@ -844,8 +898,10 @@
 
       <p class="note">What this shows: the rule list never changes unless a programmer edits it, so a legitimate message that happens to use a flagged word gets caught. The model has no rules at all. It counts which words appeared in spam and in normal messages, and gets better as it sees more labeled examples. With only a dozen examples it is also easy to fool, which is why real systems train on millions.</p>
     </section>
+</div>
 
-    <!-- ===================== PART 2 ===================== -->
+<div class="part" id="part-2" data-part="2">
+<!-- ===================== PART 2 ===================== -->
     <header class="partbanner">
       <h2>Part 2. AI Technologies and Applications</h2>
       <p>Part 1 named the big ideas. This part looks inside them: how machines learn, which kinds of neural networks do which jobs, and how generative AI produces text, images, video, sound, code, and documents.</p>
@@ -1214,8 +1270,10 @@
         </div>
       </div>
     </section>
+</div>
 
-    <!-- ===================== PART 3 ===================== -->
+<div class="part" id="part-3" data-part="3">
+<!-- ===================== PART 3 ===================== -->
     <header class="partbanner">
       <h2>Part 3. AI Tools Exploration and Comparison</h2>
       <p>This part looks at eight real AI tools, two or fewer per category, covering all five categories from the assignment. Each tool is described by its purpose, features, how it works, uses, strengths, and limits, followed by a side-by-side comparison.</p>
@@ -1580,8 +1638,10 @@
         <div id="pickOut" aria-live="polite"><p>Pick a task to see a suggestion.</p></div>
       </div>
     </section>
+</div>
 
-    <!-- ===================== PART 4 ===================== -->
+<div class="part" id="part-4" data-part="4">
+<!-- ===================== PART 4 ===================== -->
     <header class="partbanner">
       <h2>Part 4. Hands-on AI Application Development</h2>
       <p>This part moves from studying AI to building with it. Application 1 is a working chatbot that explains AI, Application 2 documents a set of AI-generated images and the prompts behind them, and Application 3 analyzes a dataset with the help of AI.</p>
@@ -1886,12 +1946,10 @@
       <p><b>Examples in practice:</b> a school identifying students who may need support early; a hospital predicting which patients are at higher risk; a factory forecasting machine failures from sensor data; a retailer forecasting sales to decide how much stock to order.</p>
       <p><b>Using it responsibly:</b> the AI's explanation is a starting point. People should check it against the data, watch for bias and poor-quality data, protect privacy, and keep humans responsible for the final decision.</p>
     </section>
+</div>
 
-    <!-- PART 4 ENDS -->
-
-    <!-- Application 3 JavaScript is in the script block near the end of this file -->
-
-    <!-- ===================== PART 5 ===================== -->
+<div class="part" id="part-5" data-part="5">
+<!-- ===================== PART 5 ===================== -->
     <header class="partbanner">
       <h2>Part 5. AI Agents and Autonomous Decision-Making</h2>
       <p>A chatbot answers. An agent gets things done. This part explains what AI agents are, how they take in information, make decisions, and act, how teams of agents cooperate, and what the broader idea of agentic AI means. It ends with an interactive workflow and practical examples.</p>
@@ -2143,8 +2201,10 @@
         <div><b>Accountability</b><span>A named person stays responsible for the outcome, never the agent alone.</span></div>
       </div>
     </section>
+</div>
 
-    <!-- ===================== PART 6 ===================== -->
+<div class="part" id="part-6" data-part="6">
+<!-- ===================== PART 6 ===================== -->
     <header class="partbanner">
       <h2>Part 6. AI Applications in Real-World Industries</h2>
       <p>AI is no longer only a research topic. It is already changing how schools teach, how doctors diagnose, how factories run, how people travel, how money is protected, how companies serve customers, and how packages arrive. This part covers seven industries, each with the original problem, how AI addresses it, the technologies involved, benefits, limitations, and a practical example.</p>
@@ -2306,8 +2366,10 @@
       </div>
       <p><b>Conclusion.</b> Across all seven industries, AI works best as a partner: it handles speed, scale, and pattern-spotting, and people provide judgment, ethics, and responsibility. The most successful applications keep humans involved wherever mistakes would be costly.</p>
     </section>
+</div>
 
-    <!-- ===================== PART 7 ===================== -->
+<div class="part" id="part-7" data-part="7">
+<!-- ===================== PART 7 ===================== -->
     <header class="partbanner">
       <h2>Part 7. AI Ethics, Risks, and Responsible AI</h2>
       <p>AI is powerful, but it is also fallible, hungry for data, and shaped by the people and information behind it. This part covers the main ethical issues, explains why AI-generated information must be verified, and sets out what responsible use looks like in school and at work.</p>
@@ -2503,8 +2565,10 @@
       </div>
       <p><b>Conclusion.</b> AI is a powerful assistant, not an authority. Using it responsibly means protecting data, watching for bias, respecting creators, checking every important claim, keeping people in charge, and being honest about when AI was used. These habits matter more, not less, as AI becomes more capable.</p>
     </section>
+</div>
 
-    <!-- ===================== PART 8 ===================== -->
+<div class="part" id="part-8" data-part="8">
+<!-- ===================== PART 8 ===================== -->
     <header class="partbanner">
       <h2>Part 8. AI Learning Quiz</h2>
       <p>Test what you have learned. The quiz has 25 multiple-choice questions across all 13 topics covered on this page. You get instant feedback with an explanation after every answer, and a score with a topic-by-topic breakdown at the end.</p>
@@ -2515,8 +2579,10 @@
       <div class="quiz" id="quizBody" aria-live="off"></div>
       <p class="caption">Questions and answer choices appear in a new random order every time you start or restart the quiz.</p>
     </section>
+</div>
 
-    <!-- ===================== PART 9 ===================== -->
+<div class="part" id="part-9" data-part="9">
+<!-- ===================== PART 9 ===================== -->
     <header class="partbanner">
       <h2>Part 9. AI Educational Video Center</h2>
       <p>Reading is only one way to learn. This video center collects five respected explainers, one for each major theme of this page, organized by topic. Every video is shown with its creator, a short description, and a "What I Learned" section with my key takeaways.</p>
@@ -2673,34 +2739,14 @@
         </table>
       </div>
     </section>
+</div>
 
-    <!-- PART 10+ SECTIONS GO HERE -->
-
-    <footer>
-      Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
-    </footer>
   </main>
 </div>
 
 <script>
 (function () {
   "use strict";
-
-  /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a, #toc7 a, #toc8 a, #toc9 a"));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          links.forEach(function (a) {
-            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
-          });
-        }
-      });
-    }, { rootMargin: "-20% 0px -70% 0px" });
-    sections.forEach(function (s) { if (s) io.observe(s); });
-  }
 
   /* ---------- demo: rules vs learning ---------- */
   var RULES = ["free", "win", "prize", "cash", "click"];
@@ -3919,6 +3965,80 @@
   }
 
   intro();
+})();
+</script>
+<script>
+/* Site navigation: show one part at a time, support #links, previous/next */
+(function () {
+  "use strict";
+  var parts = Array.prototype.slice.call(document.querySelectorAll(".part"));
+  var items = Array.prototype.slice.call(document.querySelectorAll("#partNav > li"));
+  var home = document.getElementById("home");
+  var current = null, io = null;
+
+  // previous / next buttons
+  parts.forEach(function (p, i) {
+    if (i === 0) return;
+    var nav = document.createElement("nav"); nav.className = "pager"; nav.setAttribute("aria-label", "Previous and next part");
+    function link(target, label, cls) {
+      var a = document.createElement("a"); a.href = "#" + target.id; if (cls) a.className = cls;
+      var sm = document.createElement("small"); sm.textContent = label; a.appendChild(sm);
+      a.appendChild(document.createTextNode(items[parts.indexOf(target)].getAttribute("data-title") === "Overview" ? "Overview" : "Part " + target.getAttribute("data-part") + ": " + items[parts.indexOf(target)].getAttribute("data-title")));
+      return a;
+    }
+    nav.appendChild(link(parts[i - 1], "Previous", "prev"));
+    if (i < parts.length - 1) nav.appendChild(link(parts[i + 1], "Next", "next"));
+    p.appendChild(nav);
+  });
+
+  function watch(part) {
+    if (io) { io.disconnect(); io = null; }
+    var open = items.filter(function (li) { return li.classList.contains("open"); })[0];
+    if (!open || !("IntersectionObserver" in window)) return;
+    var links = Array.prototype.slice.call(open.querySelectorAll(".sub a"));
+    links.forEach(function (a) { a.classList.remove("active"); });
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-15% 0px -70% 0px" });
+    links.forEach(function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) io.observe(t); });
+  }
+
+  function activate(part) {
+    var n = part.getAttribute("data-part");
+    parts.forEach(function (p) { p.classList.toggle("on", p === part); });
+    var title = "";
+    items.forEach(function (li) {
+      var on = li.getAttribute("data-part") === n;
+      li.classList.toggle("open", on);
+      li.firstElementChild.setAttribute("aria-current", on ? "page" : "false");
+      if (on && n !== "0") title = li.getAttribute("data-title") + " | ";
+    });
+    document.title = title + "AI Learning Website";
+    watch(part);
+  }
+
+  function route(initial) {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { id = location.hash.replace(/^#/, ""); }
+    var el = id ? document.getElementById(id) : null;
+    var part = el ? el.closest(".part") : null;
+    if (el && !part) return;                      // e.g. the skip link (#main)
+    if (!part) { part = home; el = null; }
+    var changed = part !== current;
+    current = part;
+    activate(part);
+    if (el && el !== part) { el.scrollIntoView(); }
+    else if (changed || !initial) { window.scrollTo(0, 0); }
+    if (changed && !initial) {
+      var h = part.querySelector("h1, h2");
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+  }
+
+  window.addEventListener("hashchange", function () { route(false); });
+  route(true);
 })();
 </script>
 </body>
