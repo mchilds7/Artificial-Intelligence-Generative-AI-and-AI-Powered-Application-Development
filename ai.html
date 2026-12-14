@@ -449,6 +449,27 @@
   .indcard .example { margin: 1rem 0 .2rem; background: #fff; }
   .filternote { font-size: .95rem; color: var(--muted); min-height: 1.4em; }
 
+  /* ---------- Part 7 ---------- */
+  .issue .why { margin-top: .2rem; }
+  .sortlist { display: grid; gap: .6rem; margin: 1rem 0; max-width: 78ch; }
+  .sortitem { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; }
+  .sortitem p { margin: 0 0 .5rem; font-size: 1.03rem; }
+  .sortbtns { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sortbtns button { font: 700 .9rem var(--head); border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: .3rem .8rem; cursor: pointer; }
+  .sortbtns button:hover:not(:disabled) { border-color: var(--cobalt); }
+  .sortbtns button.picked { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .sortbtns button:disabled { cursor: default; }
+  .sortfb { margin: .5rem 0 0; font-size: .98rem; }
+  .sortfb.good { color: var(--good); }
+  .sortfb.bad { color: var(--bad); }
+  .vlist { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .5rem; max-width: 78ch; }
+  .vlist label { display: flex; gap: .7rem; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .65rem .9rem; cursor: pointer; font-size: 1.02rem; }
+  .vlist input { margin-top: .35rem; width: 1.1rem; height: 1.1rem; accent-color: var(--cobalt); flex: none; }
+  .vlist input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--good); }
+  .vbar { height: 12px; border-radius: 6px; background: #dde4f3; overflow: hidden; max-width: 78ch; }
+  .vbar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .25s; }
+  .vmsg { font: 700 1.02rem var(--head); margin: .5rem 0 0; }
+
   @media (prefers-reduced-motion: reduce) {
     .typing i { animation: none; opacity: .6; }
     html { scroll-behavior: auto; }
@@ -516,7 +537,14 @@
       <li><a href="#industries-compare">6.2 Comparison and challenges</a></li>
     </ol>
 
-    <!-- PART 7+ NAV LINKS GO HERE -->
+    <h2>Part 7: Ethics and responsible AI</h2>
+    <ol id="toc7">
+      <li><a href="#ethics-issues">7.1 Key issues</a></li>
+      <li><a href="#ethics-verify">7.2 Why verify AI output</a></li>
+      <li><a href="#ethics-responsible">7.3 Responsible use</a></li>
+    </ol>
+
+    <!-- PART 8+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -2212,7 +2240,204 @@
       <p><b>Conclusion.</b> Across all seven industries, AI works best as a partner: it handles speed, scale, and pattern-spotting, and people provide judgment, ethics, and responsibility. The most successful applications keep humans involved wherever mistakes would be costly.</p>
     </section>
 
-    <!-- PART 7+ SECTIONS GO HERE -->
+    <!-- ===================== PART 7 ===================== -->
+    <header class="partbanner">
+      <h2>Part 7. AI Ethics, Risks, and Responsible AI</h2>
+      <p>AI is powerful, but it is also fallible, hungry for data, and shaped by the people and information behind it. This part covers the main ethical issues, explains why AI-generated information must be verified, and sets out what responsible use looks like in school and at work.</p>
+    </header>
+
+    <section class="concept" id="ethics-issues" aria-labelledby="h-eth">
+      <h2 id="h-eth">7.1 Key Ethical Issues</h2>
+      <p class="definition">Responsible AI means using AI in ways that are safe, fair, honest, and accountable, so that its benefits do not come at the cost of people's rights or trust.</p>
+
+      <article class="toolcard issue" id="eth-privacy" aria-labelledby="n-ep">
+        <header><h3 id="n-ep">1. Data privacy and security</h3></header>
+        <div class="tgrid">
+          <div><h4>What it is</h4><p>AI systems collect, process, and learn from large amounts of data, much of it personal. What you type into an AI tool may be stored, reviewed by staff, or used to improve the model, depending on the provider and your settings. Security risks include data leaks, hackers tricking AI systems, and AI-made scams such as cloned voices.</p></div>
+          <div><h4>Why it matters</h4><p>Privacy laws and rules, such as GDPR in Europe, FERPA for US student records, and HIPAA for US health data, restrict how personal information may be used. A single careless paste can expose confidential information that cannot be taken back.</p></div>
+        </div>
+        <div class="example"><p><strong>Real-world example:</strong> In 2023 it was widely reported that Samsung employees pasted confidential source code into ChatGPT, after which the company restricted use of such tools.</p></div>
+        <h4>What to do</h4>
+        <ul class="plain">
+          <li>Never enter passwords, financial details, health records, or other people's private information into a public AI tool.</li>
+          <li>Use tools your school or employer has approved, and check privacy and data-training settings.</li>
+          <li>Share only what is needed, and remove names and identifying details first.</li>
+        </ul>
+      </article>
+
+      <article class="toolcard issue" id="eth-bias" aria-labelledby="n-eb">
+        <header><h3 id="n-eb">2. AI bias and fairness</h3></header>
+        <div class="tgrid">
+          <div><h4>What it is</h4><p>AI learns patterns from data. If that data reflects past discrimination, or leaves some groups out, the AI can repeat or even amplify the unfairness. Bias can also enter through how data is labeled, which goal is chosen, and how the system is used.</p></div>
+          <div><h4>Why it matters</h4><p>AI is now used for hiring, lending, policing, healthcare, and school admissions. Biased decisions in these areas can deny people jobs, loans, care, or fair treatment, and they can happen at huge scale and look objective.</p></div>
+        </div>
+        <div class="example"><p><strong>Real-world examples:</strong> Amazon reportedly dropped an experimental résumé-screening tool after finding it penalized résumés that mentioned women. The 2018 "Gender Shades" study found that commercial face-analysis systems made far more errors on darker-skinned women than on lighter-skinned men.</p></div>
+        <h4>What to do</h4>
+        <ul class="plain">
+          <li>Train on diverse, representative data, and test results separately for different groups.</li>
+          <li>Audit systems regularly and keep monitoring after launch.</li>
+          <li>Keep a human reviewer for decisions that affect people's lives, and give people a way to appeal.</li>
+        </ul>
+      </article>
+
+      <article class="toolcard issue" id="eth-copyright" aria-labelledby="n-ec">
+        <header><h3 id="n-ec">3. Copyright and intellectual property</h3></header>
+        <div class="tgrid">
+          <div><h4>What it is</h4><p>Three questions are unsettled. First, can AI be trained on copyrighted books, images, music, and code without permission? Second, who owns what AI produces? Third, can an output copy or closely imitate existing work? In the US, the Copyright Office has said that copyright requires human authorship, so material generated purely by AI generally cannot be copyrighted.</p></div>
+          <div><h4>Why it matters</h4><p>Writers, artists, and news organizations argue their work is being used without consent or payment. Users could unknowingly publish something that resembles protected work, and presenting AI output as your own original creation can be dishonest.</p></div>
+        </div>
+        <div class="example"><p><strong>Real-world examples:</strong> Getty Images sued Stability AI in 2023 over images used to train an image generator, and The New York Times sued OpenAI and Microsoft in 2023 over the use of its articles. Court outcomes differ by case and country and are still developing, so check the latest status.</p></div>
+        <h4>What to do</h4>
+        <ul class="plain">
+          <li>Read each tool's terms about ownership and commercial use.</li>
+          <li>Give credit when you use AI, and never pass off AI output as entirely your own work.</li>
+          <li>Prefer tools trained on licensed or permitted material for commercial projects, and do not ask AI to copy a living artist's style or a protected character.</li>
+        </ul>
+      </article>
+
+      <article class="toolcard issue" id="eth-misinfo" aria-labelledby="n-em">
+        <header><h3 id="n-em">4. Misinformation and hallucinations</h3></header>
+        <div class="tgrid">
+          <div><h4>What it is</h4><p>A <b>hallucination</b> is when an AI states something false or invented in a confident, polished way, including made-up facts, quotes, and sources. Separately, AI can be used on purpose to produce <b>misinformation</b>: fake news at scale, realistic fake photos and videos (deepfakes), and cloned voices.</p></div>
+          <div><h4>Why it matters</h4><p>AI text sounds fluent whether it is right or wrong, so errors are hard to spot. Fabricated content can spread faster than corrections and can harm reputations, elections, and safety.</p></div>
+        </div>
+        <div class="example"><p><strong>Real-world examples:</strong> In 2023 two New York lawyers were sanctioned after submitting a court filing that cited cases invented by ChatGPT. In January 2024, an AI-generated robocall imitating President Biden's voice told New Hampshire voters to skip a primary election.</p></div>
+        <h4>What to do</h4>
+        <ul class="plain">
+          <li>Treat AI answers as drafts to check, not facts (see section 7.2).</li>
+          <li>Be skeptical of striking images, videos, and audio, and look for the original source.</li>
+          <li>Label AI-generated content so others are not misled.</li>
+        </ul>
+      </article>
+
+      <article class="toolcard issue" id="eth-oversight" aria-labelledby="n-eo">
+        <header><h3 id="n-eo">5. Human oversight</h3></header>
+        <div class="tgrid">
+          <div><h4>What it is</h4><p>Human oversight means people stay in charge of AI and responsible for what it does. It can take several forms: a person <b>approves each action</b> (in the loop), a person <b>monitors and can step in</b> (on the loop), or people <b>set the rules and goals</b> and review outcomes (in command).</p></div>
+          <div><h4>Why it matters</h4><p>AI makes mistakes and cannot be held accountable. The risk is greatest in high-stakes fields such as health, law, finance, hiring, and safety, and with AI agents that take real actions (Part 5). A known danger is <b>automation bias</b>: trusting a machine's output too much and not questioning it.</p></div>
+        </div>
+        <div class="example"><p><strong>Real-world example:</strong> In 2024 a Canadian tribunal held Air Canada responsible when its website chatbot gave a customer wrong information about bereavement fares. The company could not blame the chatbot.</p></div>
+        <h4>What to do</h4>
+        <ul class="plain">
+          <li>Decide in advance who is responsible for each AI-assisted decision.</li>
+          <li>Require human approval for costly, sensitive, or irreversible steps, and make sure people can override the AI.</li>
+          <li>Train users to question AI output, and keep logs so decisions can be reviewed.</li>
+        </ul>
+      </article>
+
+      <article class="toolcard issue" id="eth-transparency" aria-labelledby="n-et">
+        <header><h3 id="n-et">6. Transparency and explainability</h3></header>
+        <div class="tgrid">
+          <div><h4>What it is</h4><p><b>Transparency</b> means being open that AI is being used, what data it relies on, and what it cannot do. <b>Explainability</b> means being able to say why an AI reached a particular result. Many deep learning models are "black boxes" whose internal reasoning is hard to interpret.</p></div>
+          <div><h4>Why it matters</h4><p>People affected by an AI decision, such as a rejected loan, deserve to understand and challenge it. Explanations also help developers find errors and bias, and they build trust. Regulators increasingly expect it: the EU AI Act, adopted in 2024, takes a risk-based approach with stricter rules for high-risk uses and transparency duties such as telling people when they are dealing with an AI system. Its rules are being phased in, so check current timelines.</p></div>
+        </div>
+        <div class="example"><p><strong>Practical tools:</strong> model documentation such as "model cards" that describe what a model is for and where it fails, and explanation methods that show which inputs most influenced a prediction.</p></div>
+        <h4>What to do</h4>
+        <ul class="plain">
+          <li>Tell people when content or decisions come from AI.</li>
+          <li>Prefer simpler or more interpretable models for high-stakes decisions when they perform well enough.</li>
+          <li>Document data sources, limits, and known weaknesses.</li>
+        </ul>
+      </article>
+
+      <div class="builder">
+        <h3>Try it: should I share this with an AI tool?</h3>
+        <p>For each item, choose whether it is safe to put into a public AI chatbot. Some depend on the rules where you study or work.</p>
+        <div class="sortlist" id="sorter"></div>
+        <div class="vmsg" id="sortScore" style="color:#fff" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========== 7.2 VERIFICATION ========== -->
+    <section class="concept" id="ethics-verify" aria-labelledby="h-ver">
+      <h2 id="h-ver">7.2 Why AI-Generated Information Must Be Verified</h2>
+      <p class="definition">AI-generated information should always be verified before it is used in academic or professional work, because AI produces text that sounds right, not text that is guaranteed to be right.</p>
+
+      <h3>The reasons</h3>
+      <div class="terms">
+        <div><b>It predicts, it does not know</b><span>A language model generates the most likely next words from patterns. It does not look facts up or understand truth, so fluent text can still be false.</span></div>
+        <div><b>It can invent sources</b><span>AI can produce realistic-looking quotes, statistics, links, and academic citations that do not exist.</span></div>
+        <div><b>Its knowledge can be old</b><span>Models learn up to a cutoff date and may miss recent events, laws, prices, or research.</span></div>
+        <div><b>It inherits bias</b><span>Its answers reflect gaps and slants in its training data.</span></div>
+        <div><b>It lacks context</b><span>It does not know your assignment, your jurisdiction, or your organization's rules unless you say so, and it can misunderstand even then.</span></div>
+        <div><b>It cannot be held accountable</b><span>When something goes wrong, the person who used the output is responsible, not the AI.</span></div>
+      </div>
+
+      <h3>What can go wrong</h3>
+      <div class="proscons">
+        <div class="cons"><h4>In academic work</h4><ul><li>Fake or inaccurate citations that make a paper look unreliable.</li><li>Wrong facts that lower the quality of your argument and your grade.</li><li>Academic integrity violations if AI use is hidden or breaks course rules.</li><li>Missing the learning you were meant to gain.</li></ul></div>
+        <div class="cons"><h4>In professional work</h4><ul><li>Legal trouble: lawyers have been sanctioned for citing cases an AI invented.</li><li>Harm to clients or patients from wrong advice.</li><li>Financial losses from faulty numbers or code.</li><li>Damage to reputation and trust.</li></ul></div>
+      </div>
+
+      <h3>How to verify AI output</h3>
+      <p>Work through this checklist before using anything an AI gives you. Tick each box as you go.</p>
+      <ul class="vlist" id="vlist">
+        <li><label><input type="checkbox"><span><b>List the claims.</b> Pick out every fact, number, name, date, and quote.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Check a trusted source.</b> Confirm each claim in a primary or authoritative source such as an official site, textbook, peer-reviewed paper, law, or dataset.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Confirm every citation exists.</b> Search the title, author, or DOI, open it, and check it really says what the AI claims.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Check the date.</b> Make sure the information is current and not outdated.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Cross-check.</b> Find at least two independent sources that agree.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Test the work.</b> Run the code, recalculate the numbers, and check formulas yourself.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Look for bias and gaps.</b> Ask whose viewpoint is missing or overstated.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Get review and be open.</b> Have an expert check high-stakes work, and disclose AI use as your instructor or employer requires.</span></label></li>
+      </ul>
+      <div class="vbar" aria-hidden="true"><i id="vFill"></i></div>
+      <p class="vmsg" id="vMsg" aria-live="polite">0 of 8 checks done</p>
+      <div class="example">
+        <p><strong>Key idea:</strong> use AI to get started, not to finish. It is a strong brainstorming and drafting partner, but you are responsible for everything you submit or publish.</p>
+      </div>
+    </section>
+
+    <!-- ========== 7.3 RESPONSIBLE USE ========== -->
+    <section class="concept" id="ethics-responsible" aria-labelledby="h-res">
+      <h2 id="h-res">7.3 Responsible Use of AI in Education and Business</h2>
+      <p class="definition">Responsible use means getting the benefits of AI while keeping honesty, privacy, fairness, and human accountability intact.</p>
+
+      <div class="minis" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="fig">
+          <h4 style="font-size:1.25rem">In education</h4>
+          <p><b>Students</b></p>
+          <ul class="plain">
+            <li>Follow your instructor's AI policy, and ask if it is unclear.</li>
+            <li>Use AI to learn, such as explaining a concept or quizzing you, not to replace your own thinking.</li>
+            <li>Disclose and cite AI help. APA and MLA both publish formats for citing generative AI, and your instructor may require a specific one.</li>
+            <li>Verify everything, and protect your own and others' personal data.</li>
+          </ul>
+          <p><b>Teachers and schools</b></p>
+          <ul class="plain">
+            <li>Set clear, specific rules for when AI is allowed.</li>
+            <li>Design assignments that show real understanding, such as drafts, discussion, and in-class work.</li>
+            <li>Be cautious with AI-writing detectors, which are unreliable and can falsely accuse students.</li>
+            <li>Choose tools that protect student privacy, and teach AI literacy and equal access.</li>
+          </ul>
+        </div>
+        <div class="fig">
+          <h4 style="font-size:1.25rem">In business</h4>
+          <ul class="plain">
+            <li><b>Write a policy:</b> say which tools are approved, what data may be entered, and who is accountable.</li>
+            <li><b>Protect data:</b> classify information, and keep customer and confidential data out of unapproved tools.</li>
+            <li><b>Keep humans in charge:</b> review AI output before it reaches customers or drives important decisions.</li>
+            <li><b>Test for bias:</b> check hiring, lending, and pricing tools for unfair results.</li>
+            <li><b>Be open:</b> tell customers when they are talking to AI, where required or expected.</li>
+            <li><b>Check vendors and law:</b> review privacy terms, copyright risks, and regulations such as the EU AI Act.</li>
+            <li><b>Train staff:</b> teach employees what AI can and cannot do, and how to report problems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Principles of responsible AI</h3>
+      <div class="terms">
+        <div><b>Fairness</b><span>Treat people equitably and test for bias.</span></div>
+        <div><b>Reliability and safety</b><span>Test thoroughly and plan for failure.</span></div>
+        <div><b>Privacy and security</b><span>Protect data and use only what is needed.</span></div>
+        <div><b>Inclusiveness</b><span>Design for people of different abilities, languages, and backgrounds.</span></div>
+        <div><b>Transparency</b><span>Be open about when and how AI is used.</span></div>
+        <div><b>Accountability</b><span>A person or organization answers for the outcomes.</span></div>
+      </div>
+      <p><b>Conclusion.</b> AI is a powerful assistant, not an authority. Using it responsibly means protecting data, watching for bias, respecting creators, checking every important claim, keeping people in charge, and being honest about when AI was used. These habits matter more, not less, as AI becomes more capable.</p>
+    </section>
+
+    <!-- PART 8+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -2225,7 +2450,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a, #toc7 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -3247,6 +3472,63 @@
       note.textContent = t === "all" ? "" : shown + " of " + cards.length + " industries use " + b.textContent.toLowerCase() + ". The others are dimmed.";
     });
   });
+})();
+</script>
+<script>
+/* PART 7: privacy sorter and verification checklist */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---- verification checklist ---- */
+  var vlist = $("vlist");
+  if (vlist) {
+    var boxes = Array.prototype.slice.call(vlist.querySelectorAll("input[type=checkbox]"));
+    var upd = function () {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      $("vFill").style.width = (n / boxes.length * 100) + "%";
+      $("vMsg").textContent = n === boxes.length
+        ? "All 8 checks done. Now you can use this information with confidence."
+        : n + " of " + boxes.length + " checks done";
+    };
+    boxes.forEach(function (b) { b.addEventListener("change", upd); });
+    upd();
+  }
+
+  /* ---- privacy sorter ---- */
+  var host = $("sorter");
+  if (host) {
+    var ITEMS = [
+      { t: "A public news article you want summarized", a: "safe", why: "It is already public, so there is little privacy risk. Still check the summary against the article." },
+      { t: "Your email password, or a login code sent to your phone", a: "risky", why: "Never share credentials. Anyone with access to the conversation could misuse them." },
+      { t: "A spreadsheet of your company's customer names and email addresses", a: "risky", why: "This is personal data. Sharing it can break privacy laws and company policy. Use an approved tool or anonymize it first." },
+      { t: "A general question such as \"explain how photosynthesis works\"", a: "safe", why: "It contains no private information." },
+      { t: "A classmate's unpublished essay, pasted without asking them", a: "risky", why: "It is their private work, and sharing it without permission is unfair to them and may break school rules." },
+      { t: "Your own essay draft, to ask for feedback", a: "depends", why: "It depends on your course's AI policy. Some instructors allow feedback and others do not. Check first." },
+      { t: "Confidential company financial plans, typed into a free public chatbot", a: "risky", why: "Depending on the settings, the text may be stored or used for training. Confidential material belongs only in tools your employer has approved." },
+      { t: "A patient's medical record that includes their name", a: "risky", why: "Health data is highly protected, for example by HIPAA in the US. It should never go into a public AI tool." }
+    ];
+    var answered = 0, correct = 0, out = $("sortScore");
+    ITEMS.forEach(function (it) {
+      var box = document.createElement("div"); box.className = "sortitem";
+      var p = document.createElement("p"); p.textContent = it.t; box.appendChild(p);
+      var row = document.createElement("div"); row.className = "sortbtns"; row.setAttribute("role", "group"); row.setAttribute("aria-label", it.t);
+      var fb = document.createElement("p"); fb.className = "sortfb"; fb.setAttribute("aria-live", "polite");
+      [["safe", "Safe"], ["risky", "Risky"], ["depends", "It depends"]].forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = o[1];
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(row.children, function (x) { x.disabled = true; });
+          b.className = "picked";
+          var ok = o[0] === it.a; answered++; if (ok) correct++;
+          fb.className = "sortfb " + (ok ? "good" : "bad");
+          fb.textContent = (ok ? "Correct. " : "Not quite. The best answer is \"" + (it.a === "safe" ? "Safe" : it.a === "risky" ? "Risky" : "It depends") + "\". ") + it.why;
+          out.textContent = answered === ITEMS.length ? "Final score: " + correct + " of " + ITEMS.length + ". When in doubt, leave sensitive data out." : correct + " of " + answered + " correct so far";
+        });
+        row.appendChild(b);
+      });
+      box.appendChild(row); box.appendChild(fb); host.appendChild(box);
+    });
+  }
 })();
 </script>
 </body>
