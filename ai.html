@@ -470,7 +470,43 @@
   .vbar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .25s; }
   .vmsg { font: 700 1.02rem var(--head); margin: .5rem 0 0; }
 
+  /* ---------- Part 8: quiz ---------- */
+  .quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.5rem 1.5rem; max-width: 780px; margin: 1.5rem 0; box-shadow: 0 2px 0 var(--line); }
+  .qhead { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; justify-content: space-between; font: 700 .95rem var(--head); color: var(--muted); }
+  .qhead .grow { flex: 1; }
+  .qbar { height: 8px; border-radius: 4px; background: #dde4f3; overflow: hidden; margin: .6rem 0 0; }
+  .qbar i { display: block; height: 100%; background: var(--cobalt); transition: width .25s; }
+  .qtopic { font: 700 .78rem var(--head); text-transform: uppercase; letter-spacing: .05em; color: var(--cobalt-dark); margin: 1.1rem 0 .25rem; }
+  .qtext { font: 800 1.35rem/1.3 var(--head); margin: 0 0 1rem; outline: none; }
+  .qopts { display: grid; gap: .55rem; }
+  .qopt { display: flex; gap: .8rem; align-items: flex-start; text-align: left; font: inherit; font-size: 1.05rem; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: .7rem 1rem; cursor: pointer; color: var(--ink); width: 100%; }
+  .qopt:hover:not(:disabled) { border-color: var(--cobalt); }
+  .qopt:disabled { cursor: default; }
+  .qopt .k { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sky); font: 700 .9rem var(--head); display: flex; align-items: center; justify-content: center; }
+  .qopt .tx { flex: 1; }
+  .qopt .tg { flex: none; font: 700 .78rem var(--head); align-self: center; }
+  .qopt.correct { border-color: var(--good); background: #e6f5ec; }
+  .qopt.correct .k { background: var(--good); color: #fff; }
+  .qopt.wrong { border-color: var(--bad); background: #fbe5e3; }
+  .qopt.wrong .k { background: var(--bad); color: #fff; }
+  .qfb { margin-top: 1rem; border-radius: 8px; padding: .8rem 1rem; font-size: 1.02rem; }
+  .qfb p { margin: 0; max-width: none; }
+  .qfb.good { background: #e6f5ec; border-left: 5px solid var(--good); }
+  .qfb.bad { background: #fbe5e3; border-left: 5px solid var(--bad); }
+  .qfb b { font-family: var(--head); }
+  .qactions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+  .qbtn { font: 700 1rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 8px; padding: .6rem 1.3rem; cursor: pointer; }
+  .qbtn.alt { background: var(--ink); }
+  .qbtn.small { padding: .3rem .8rem; font-size: .88rem; }
+  .qbtn:hover { filter: brightness(1.12); }
+  .qscore { font: 800 3.4rem/1 var(--head); color: var(--cobalt-dark); margin: .6rem 0 .2rem; }
+  .qmsg { font: 700 1.2rem var(--head); margin: 0 0 1rem; }
+  .qmiss { margin: .6rem 0; padding: .7rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .qmiss p { margin: 0 0 .3rem; font-size: 1rem; max-width: none; }
+  .qmiss p:last-child { margin-bottom: 0; }
+
   @media (prefers-reduced-motion: reduce) {
+    .qbar i, .vbar i { transition: none; }
     .typing i { animation: none; opacity: .6; }
     html { scroll-behavior: auto; }
     * { transition: none !important; }
@@ -544,7 +580,12 @@
       <li><a href="#ethics-responsible">7.3 Responsible use</a></li>
     </ol>
 
-    <!-- PART 8+ NAV LINKS GO HERE -->
+    <h2>Part 8: Quiz</h2>
+    <ol id="toc8">
+      <li><a href="#ai-quiz">AI learning quiz</a></li>
+    </ol>
+
+    <!-- PART 9+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -2437,7 +2478,19 @@
       <p><b>Conclusion.</b> AI is a powerful assistant, not an authority. Using it responsibly means protecting data, watching for bias, respecting creators, checking every important claim, keeping people in charge, and being honest about when AI was used. These habits matter more, not less, as AI becomes more capable.</p>
     </section>
 
-    <!-- PART 8+ SECTIONS GO HERE -->
+    <!-- ===================== PART 8 ===================== -->
+    <header class="partbanner">
+      <h2>Part 8. AI Learning Quiz</h2>
+      <p>Test what you have learned. The quiz has 25 multiple-choice questions across all 13 topics covered on this page. You get instant feedback with an explanation after every answer, and a score with a topic-by-topic breakdown at the end.</p>
+    </header>
+
+    <section class="concept" id="ai-quiz" aria-labelledby="h-quiz">
+      <h2 id="h-quiz">Test Your AI Knowledge</h2>
+      <div class="quiz" id="quizBody" aria-live="off"></div>
+      <p class="caption">Questions and answer choices appear in a new random order every time you start or restart the quiz.</p>
+    </section>
+
+    <!-- PART 9+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -2450,7 +2503,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a, #toc7 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a, #toc7 a, #toc8 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -3529,6 +3582,159 @@
       box.appendChild(row); box.appendChild(fb); host.appendChild(box);
     });
   }
+})();
+</script>
+<script>
+/* =====================================================================
+   PART 8: AI Learning Quiz
+   Each question lists the correct answer in "c" and three wrong answers in "w".
+   Answer order is shuffled every time, so the correct answer moves around.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var host = document.getElementById("quizBody");
+  if (!host) return;
+
+  var TOPICS = ["AI fundamentals", "Machine learning", "Deep learning", "Supervised and unsupervised learning", "Reinforcement learning", "Neural networks", "Generative AI", "Large language models", "AI chatbots", "AI agents", "Multimodal AI", "AI applications", "AI ethics"];
+
+  var BANK = [
+    { t: 0, q: "Which statement best describes the AI systems we use today?", c: "They are narrow AI, built to do specific tasks.", w: ["They have general intelligence equal to a human's.", "They are conscious and understand the world like people do.", "They can learn any task without data or training."], e: "Today's AI is narrow: each system is built for particular jobs. Human-level general AI (AGI) is still a research goal and does not exist yet." },
+    { t: 0, q: "Compared with traditional programming, what does a developer mainly provide when building a machine learning system?", c: "Examples (data) from which the computer works out the rules.", w: ["A complete list of step-by-step rules covering every case.", "Only the final answers, with no data to learn from at all.", "A fixed script that is never changed or updated."], e: "In traditional programming, data plus rules produce answers. In machine learning, data plus answers produce the rules, which are stored in the model." },
+    { t: 1, q: "What is machine learning?", c: "Computers learning patterns from data, not from hand-written rules.", w: ["A way of building robots out of mechanical parts and gears.", "A method of storing and organizing very large amounts of data in tables.", "Writing a separate rule in advance for every possible situation."], e: "Machine learning lets a system find patterns in data and use them to make predictions on new data, without a programmer spelling out every rule." },
+    { t: 2, q: "What does the word \"deep\" in deep learning refer to?", c: "The many layers in the neural network.", w: ["How much storage the data takes up.", "How well the AI understands human emotions.", "How long the model takes to train."], e: "Deep learning uses neural networks with many layers. Each layer transforms the data a little more, so the network can learn complex patterns." },
+    { t: 2, q: "Which type of neural network is designed mainly for analyzing images?", c: "Convolutional neural network (CNN)", w: ["Recurrent neural network (RNN) with memory", "Decision tree for classification", "K-means clustering algorithm model"], e: "A CNN slides small filters across an image to detect edges and shapes, then combines them into whole objects. RNNs are built for sequences instead." },
+    { t: 3, q: "A model is trained on emails that are already labeled \"spam\" or \"not spam\". What type of learning is this?", c: "Supervised learning", w: ["Unsupervised learning", "Reinforcement learning", "Generative learning"], e: "Supervised learning trains on labeled examples, where each input comes with the correct answer." },
+    { t: 3, q: "A store groups its customers by similar shopping habits without using any labels. This is an example of:", c: "Clustering, a type of unsupervised learning", w: ["Classification, a type of supervised learning", "Regression, predicting a number", "Reinforcement learning with rewards"], e: "Clustering finds natural groups in unlabeled data. Because there are no correct answers to learn from, it is unsupervised." },
+    { t: 3, q: "Predicting the selling price of a house from its size and location is an example of:", c: "Regression", w: ["Clustering", "Classification", "Reinforcement learning"], e: "Regression predicts a number, such as a price. Classification predicts a category, such as spam or not spam." },
+    { t: 4, q: "How does an agent improve in reinforcement learning?", c: "By trial and error, guided by rewards and penalties.", w: ["By studying labeled examples that include the right answers.", "By grouping similar data points into clusters on its own.", "By copying a human expert's answers word for word."], e: "A reinforcement learning agent tries actions in an environment and learns a strategy that maximizes its total reward over time." },
+    { t: 5, q: "What does training a neural network adjust?", c: "The weights of the connections between its neurons.", w: ["The programming language the network is written in.", "The amount of memory installed on the computer.", "The names that were given to the input features."], e: "Training changes the connection weights so the network's predictions get closer to the correct answers, using a method called backpropagation." },
+    { t: 6, q: "Which best describes generative AI?", c: "AI that creates new text, images, audio, or code.", w: ["AI that only sorts existing data into fixed categories.", "AI that only stores and retrieves files that were saved.", "AI that only controls physical machines in factories."], e: "Generative AI learns patterns from training data and uses them to produce new content from a prompt." },
+    { t: 6, q: "How do most AI image generators (diffusion models) create a picture?", c: "They start with noise and remove it step by step, guided by the prompt.", w: ["They search the internet and copy the closest matching photograph.", "They paint pixel by pixel from left to right with no guidance at all.", "They assemble pictures from a fixed folder of stored clip art images."], e: "Diffusion models learn to reverse the process of adding noise. To generate an image, they begin with noise and gradually clean it up, steered by the meaning of your text." },
+    { t: 7, q: "At its core, what does a large language model do?", c: "It predicts the next piece of text (token), over and over.", w: ["It looks up every answer in a database of verified facts.", "It solves each question as an exact mathematical equation.", "It copies the most similar sentence that it has memorized."], e: "An LLM repeatedly predicts the most likely next token. Chaining those predictions produces whole sentences, essays, or programs." },
+    { t: 7, q: "Why can a language model give a confident answer that is wrong?", c: "It writes likely-sounding text without checking the facts.", w: ["It deliberately lies to the user to test whether they notice.", "It only has access to information from the past few minutes.", "It can only make mistakes when the user has typed a typo."], e: "Because LLMs generate plausible text instead of looking facts up, they can produce false statements that sound convincing. These are called hallucinations." },
+    { t: 8, q: "How can a chatbot like AI Buddy on this page refer back to your earlier messages?", c: "The recent messages are sent along with each new request.", w: ["It retrains its entire model again after every single message.", "It stores nothing at all, so it cannot refer back to anything.", "It guesses using your browser history and your other open tabs."], e: "The page keeps the conversation and sends the recent messages with every request, so the model can use them as context for follow-up questions." },
+    { t: 8, q: "Why should a private API key never be placed directly in public website code?", c: "Anyone could copy it and run up charges on your account.", w: ["Keys make web pages load much more slowly for every visitor.", "Browsers cannot display any text that happens to contain a key.", "Keys only work for one visitor at a time on any given site."], e: "Everything in a public page can be read by visitors. A secret key belongs on a server or proxy, which is why the chatbot on this page talks to a proxy instead." },
+    { t: 9, q: "What most clearly separates an AI agent from a simple chatbot?", c: "It works toward a goal over many steps, using tools.", w: ["It can only answer yes or no questions from the user.", "It never uses a language model of any kind at all.", "It replies faster than a chatbot to every question."], e: "A chatbot answers one message at a time. An agent plans, uses tools, observes results, and keeps going until the goal is met." },
+    { t: 9, q: "In the AI agent workflow, what should happen if the evaluation shows the result is not good enough?", c: "Revise the plan and try again.", w: ["Send the result anyway.", "Delete the user's request.", "Stop silently without telling anyone."], e: "The feedback loop is what makes an agent adaptive: when the check fails, it returns to planning, adjusts, and tries again." },
+    { t: 10, q: "Which is an example of multimodal AI?", c: "Uploading a plant photo and asking a text question about it.", w: ["A calculator that adds together two numbers on a screen.", "A program that only sorts a list of names alphabetically.", "A text-only chatbot answering one typed question."], e: "Multimodal AI works with more than one kind of data. Here the model handles both an image and text in the same request." },
+    { t: 11, q: "How does AI help doctors who review X-rays?", c: "It flags suspicious areas for a doctor to review.", w: ["It replaces doctors so that no clinician reviews the scans.", "It simply prints the images faster than older machines.", "It chooses treatments with no human involvement at all."], e: "Medical image analysis tools flag possible problems, but clinicians stay responsible for the diagnosis and treatment decisions." },
+    { t: 11, q: "How does AI help detect credit card fraud?", c: "It compares each purchase with normal spending in real time.", w: ["A person manually reviews every single purchase as it happens.", "It automatically blocks every purchase made in a foreign country.", "It waits until customers report the fraud before acting."], e: "Fraud models learn what normal activity looks like and flag unusual transactions in real time, which is why an odd purchase can trigger an instant alert." },
+    { t: 11, q: "What does predictive maintenance do in a factory?", c: "It predicts from sensor data when a machine may fail.", w: ["It pushes machines to run beyond their design limits.", "It replaces every machine in the factory each year.", "It fixes machines by rewriting their code at random."], e: "By spotting unusual vibration or temperature patterns, predictive maintenance lets teams repair equipment before it breaks and avoid unplanned downtime." },
+    { t: 12, q: "An AI hiring tool is trained on biased past hiring decisions. What is it most likely to do?", c: "Repeat or even amplify that bias.", w: ["Automatically remove all bias.", "Ignore the data it was trained on.", "Treat every applicant identically no matter the data."], e: "AI learns patterns from its training data, including unfair ones. Without testing and oversight it can reproduce discrimination at scale." },
+    { t: 12, q: "Before using AI-generated facts in an academic paper, what should you do?", c: "Verify them with trusted sources and confirm citations exist.", w: ["Assume they are correct because the writing sounds confident.", "Delete the citations so that nobody can check them.", "Ask the AI once to confirm its own answer, then stop."], e: "AI can invent facts and sources that look real. You are responsible for what you submit, so check claims against reliable sources." },
+    { t: 12, q: "Which of these is safest to type into a public AI chatbot?", c: "A general question, like how photosynthesis works", w: ["Your email account password and login details", "A customer list with names and email addresses", "A patient's medical record that includes their name"], e: "General questions contain no private information. Passwords, personal data, and health records should never be entered into a public AI tool." }
+  ];
+
+  var order, idx, score, results;
+
+  function shuffle(a) { var b = a.slice(), i, j, t; for (i = b.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function clear() { host.textContent = ""; }
+  function btn(label, cls, fn) { var b = el("button", "qbtn" + (cls ? " " + cls : ""), label); b.type = "button"; b.addEventListener("click", fn); return b; }
+
+  function intro() {
+    clear();
+    host.appendChild(el("h3", "qtext", "Ready to test yourself?"));
+    var p = el("p", "", BANK.length + " multiple-choice questions on " + TOPICS.length + " topics, from AI basics to ethics. Choose one of four answers for each question and you will see right away whether you were correct, along with an explanation.");
+    host.appendChild(p);
+    var a = el("div", "qactions"); a.appendChild(btn("Start quiz", "", start)); host.appendChild(a);
+  }
+
+  function start() {
+    order = shuffle(BANK).map(function (q) {
+      return { q: q, opts: shuffle([{ t: q.c, ok: true }].concat(q.w.map(function (x) { return { t: x, ok: false }; }))) };
+    });
+    idx = 0; score = 0; results = [];
+    show();
+  }
+
+  function show() {
+    clear();
+    var item = order[idx], n = order.length;
+    var head = el("div", "qhead");
+    head.appendChild(el("span", "", "Question " + (idx + 1) + " of " + n));
+    head.appendChild(el("span", "grow", "Score: " + score));
+    head.appendChild(btn("Restart", "alt small", start));
+    host.appendChild(head);
+    var bar = el("div", "qbar"); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", n); bar.setAttribute("aria-valuenow", idx);
+    var fill = document.createElement("i"); fill.style.width = (idx / n * 100) + "%"; bar.appendChild(fill); host.appendChild(bar);
+
+    host.appendChild(el("div", "qtopic", TOPICS[item.q.t]));
+    var h = el("h3", "qtext", item.q.q); h.tabIndex = -1; host.appendChild(h);
+
+    var list = el("div", "qopts"); list.setAttribute("role", "group"); list.setAttribute("aria-label", "Answer choices");
+    var fb = el("div", ""); fb.setAttribute("aria-live", "polite");
+    var actions = el("div", "qactions");
+    var buttons = [];
+    item.opts.forEach(function (o, k) {
+      var b = el("button", "qopt"); b.type = "button";
+      b.appendChild(el("span", "k", "ABCD".charAt(k)));
+      b.appendChild(el("span", "tx", o.t));
+      b.addEventListener("click", function () { choose(item, o, b, buttons, fb, actions); });
+      buttons.push(b); list.appendChild(b);
+    });
+    host.appendChild(list); host.appendChild(fb); host.appendChild(actions);
+    h.focus();
+  }
+
+  function choose(item, opt, chosenBtn, buttons, fb, actions) {
+    buttons.forEach(function (b, k) {
+      b.disabled = true;
+      var o = item.opts[k];
+      if (o.ok) { b.classList.add("correct"); b.appendChild(el("span", "tg", "Correct answer")); }
+      else if (b === chosenBtn) { b.classList.add("wrong"); b.appendChild(el("span", "tg", "Your answer")); }
+    });
+    if (opt.ok) score++;
+    var correct = item.opts.filter(function (o) { return o.ok; })[0].t;
+    results.push({ t: item.q.t, q: item.q.q, ok: opt.ok, chosen: opt.t, correct: correct, e: item.q.e });
+    fb.className = "qfb " + (opt.ok ? "good" : "bad");
+    var p = el("p", ""); p.appendChild(el("b", "", opt.ok ? "Correct! " : "Not quite. ")); p.appendChild(document.createTextNode(item.q.e));
+    fb.appendChild(p);
+    var last = idx === order.length - 1;
+    var nb = btn(last ? "See my results" : "Next question", "", function () { if (last) finish(); else { idx++; show(); } });
+    actions.appendChild(nb); nb.focus();
+    var sc = host.querySelector(".qhead .grow"); if (sc) sc.textContent = "Score: " + score;
+  }
+
+  function finish() {
+    clear();
+    var n = order.length, pct = Math.round(score / n * 100);
+    var msg = pct >= 90 ? "Outstanding! You really know your AI." : pct >= 75 ? "Great job! You have a solid understanding of AI." : pct >= 60 ? "Good start. A little more review will help." : "Keep going. Review the earlier parts of this page and try again.";
+    var h = el("h3", "qtext", "Quiz complete"); h.tabIndex = -1; host.appendChild(h);
+    host.appendChild(el("div", "qscore", score + " / " + n));
+    host.appendChild(el("p", "qmsg", pct + "% correct. " + msg));
+
+    host.appendChild(el("h4", "", "Score by topic"));
+    var tw = el("div", "table-wrap"), tbl = el("table", "stats"), thead = el("thead"), hr = el("tr");
+    ["Topic", "Correct", "Total"].forEach(function (x) { hr.appendChild(el("th", "", x)); }); thead.appendChild(hr); tbl.appendChild(thead);
+    var tb = el("tbody");
+    TOPICS.forEach(function (name, ti) {
+      var rs = results.filter(function (r) { return r.t === ti; });
+      if (!rs.length) return;
+      var tr = el("tr"); tr.appendChild(el("th", "", name)); tr.lastChild.setAttribute("scope", "row");
+      tr.appendChild(el("td", "", String(rs.filter(function (r) { return r.ok; }).length))); tr.appendChild(el("td", "", String(rs.length))); tb.appendChild(tr);
+    });
+    tbl.appendChild(tb); tw.appendChild(tbl); host.appendChild(tw);
+
+    var missed = results.filter(function (r) { return !r.ok; });
+    if (missed.length) {
+      host.appendChild(el("h4", "", "Questions to review (" + missed.length + ")"));
+      missed.forEach(function (r) {
+        var d = el("div", "qmiss");
+        d.appendChild(el("p", "", r.q)); d.lastChild.style.fontWeight = "700";
+        d.appendChild(el("p", "", "Your answer: " + r.chosen));
+        d.appendChild(el("p", "", "Correct answer: " + r.correct));
+        d.appendChild(el("p", "", r.e));
+        host.appendChild(d);
+      });
+    } else {
+      host.appendChild(el("p", "", "You answered every question correctly. Nothing to review!"));
+    }
+    var a = el("div", "qactions"); a.appendChild(btn("Restart quiz", "", start)); host.appendChild(a);
+    h.focus();
+  }
+
+  intro();
 })();
 </script>
 </body>
