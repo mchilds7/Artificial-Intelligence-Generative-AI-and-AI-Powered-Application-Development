@@ -505,6 +505,23 @@
   .qmiss p { margin: 0 0 .3rem; font-size: 1rem; max-width: none; }
   .qmiss p:last-child { margin-bottom: 0; }
 
+  /* ---------- Part 9: video center ---------- */
+  .vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.5rem 1.5rem; margin: 1.5rem 0; max-width: 860px; }
+  .vcard h3 { font-size: 1.5rem; font-weight: 800; margin: 0 0 .5rem; }
+  .vmeta { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: 0 0 .8rem; padding: 0; list-style: none; }
+  .vmeta li { font: 600 .88rem var(--head); background: var(--sky); border-radius: 999px; padding: .15rem .75rem; }
+  .vframe { position: relative; aspect-ratio: 16 / 9; background: #0e1830; border-radius: 10px; overflow: hidden; margin: .9rem 0 .5rem; }
+  .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vlink { font-size: .95rem; margin: 0 0 1rem; }
+  .learned { background: #fff; border-left: 6px solid var(--cobalt); border-radius: 8px; padding: .8rem 1.2rem 1rem; margin-top: 1rem; }
+  .learned h4 { font: 800 1.2rem var(--head); margin: 0 0 .4rem; color: var(--cobalt-dark); }
+  .learned ul { margin: 0 0 .6rem; padding-left: 1.2rem; }
+  .learned li { margin-bottom: .45rem; font-size: 1.05rem; }
+  .learned p { margin: 0; font-size: 1.02rem; max-width: none; }
+  .vtopics { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+  .vtopics a { display: inline-block; text-decoration: none; font: 600 .95rem var(--head); background: var(--sky); color: var(--ink); border-radius: 999px; padding: .3rem .9rem; }
+  .vtopics a:hover { background: var(--cobalt); color: #fff; }
+
   @media (prefers-reduced-motion: reduce) {
     .qbar i, .vbar i { transition: none; }
     .typing i { animation: none; opacity: .6; }
@@ -585,7 +602,16 @@
       <li><a href="#ai-quiz">AI learning quiz</a></li>
     </ol>
 
-    <!-- PART 9+ NAV LINKS GO HERE -->
+    <h2>Part 9: Video center</h2>
+    <ol id="toc9">
+      <li><a href="#vid-intro">Introduction to AI</a></li>
+      <li><a href="#vid-ml">ML and deep learning</a></li>
+      <li><a href="#vid-llm">Generative AI and LLMs</a></li>
+      <li><a href="#vid-agents">AI agents</a></li>
+      <li><a href="#vid-industry">AI in industry</a></li>
+    </ol>
+
+    <!-- PART 10+ NAV LINKS GO HERE -->
   </nav>
 
   <!-- ================= MAIN ================= -->
@@ -2490,7 +2516,165 @@
       <p class="caption">Questions and answer choices appear in a new random order every time you start or restart the quiz.</p>
     </section>
 
-    <!-- PART 9+ SECTIONS GO HERE -->
+    <!-- ===================== PART 9 ===================== -->
+    <header class="partbanner">
+      <h2>Part 9. AI Educational Video Center</h2>
+      <p>Reading is only one way to learn. This video center collects five respected explainers, one for each major theme of this page, organized by topic. Every video is shown with its creator, a short description, and a "What I Learned" section with my key takeaways.</p>
+      <ul class="vtopics" aria-label="Video topics">
+        <li><a href="#vid-intro">Introduction to AI</a></li>
+        <li><a href="#vid-ml">Machine learning and deep learning</a></li>
+        <li><a href="#vid-llm">Generative AI and LLMs</a></li>
+        <li><a href="#vid-agents">AI agents</a></li>
+        <li><a href="#vid-industry">AI in industry</a></li>
+      </ul>
+      <p class="notice">All videos belong to their creators and are embedded from YouTube using its standard player. If a video does not play, use the "Watch on YouTube" link under it.</p>
+    </header>
+
+    <!-- ===== Topic 1 ===== -->
+    <section class="concept" id="vid-intro" aria-labelledby="h-v1">
+      <h2 id="h-v1">Topic 1: Introduction to Artificial Intelligence</h2>
+      <article class="vcard">
+        <h3>What Is Artificial Intelligence? Crash Course AI #1</h3>
+        <ul class="vmeta">
+          <li>Creator: Crash Course, with PBS Digital Studios</li>
+          <li>Host: Jabril Ashe</li>
+          <li>Published: August 2019</li>
+          <li>Length: about 11 minutes</li>
+        </ul>
+        <p><b>Description:</b> The first episode of the Crash Course AI series explains what AI can and cannot do, shows how a computer can be taught to recognize a photo, and traces how the field got to where it is today.</p>
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/a0_lo_GDcFw" title="What Is Artificial Intelligence? Crash Course AI #1 (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=a0_lo_GDcFw" target="_blank" rel="noopener">Watch on YouTube</a> (Crash Course)</p>
+        <div class="learned">
+          <h4>What I Learned</h4>
+          <ul>
+            <li>AI is already part of everyday life, from autocompleting text messages and recommending videos to helping banks with loan decisions and doctors with diagnoses.</li>
+            <li>An AI does not "know" anything when it is first created. Like a baby, it has to learn, and the video shows this by teaching a robot to tell whether a photo shows the host.</li>
+            <li>Today's AI is built for specific, narrow tasks such as sorting photos into "me" or "not me", not the all-purpose thinking machine often shown in movies.</li>
+            <li>The field is not very old. Many ideas, such as artificial neural networks, were first proposed at a conference in the 1950s, and progress slowed during an "AI winter" until faster computers around 2005 helped revive it.</li>
+          </ul>
+          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Topic 2 ===== -->
+    <section class="concept" id="vid-ml" aria-labelledby="h-v2">
+      <h2 id="h-v2">Topic 2: Machine Learning and Deep Learning</h2>
+      <article class="vcard">
+        <h3>But what is a neural network? | Chapter 1, Deep learning</h3>
+        <ul class="vmeta">
+          <li>Creator: 3Blue1Brown (Grant Sanderson)</li>
+          <li>Published: October 2017</li>
+          <li>Length: about 19 minutes</li>
+        </ul>
+        <p><b>Description:</b> A visual, animated introduction to neural networks that builds up the idea step by step, using the example of recognizing handwritten digits.</p>
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/aircAruvnKk" title="But what is a neural network? Chapter 1, Deep learning by 3Blue1Brown (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener">Watch on YouTube</a> (3Blue1Brown)</p>
+        <div class="learned">
+          <h4>What I Learned</h4>
+          <ul>
+            <li>A neural network is made of layers of simple "neurons", each holding a number. In the digit example, the first layer takes in a grid of pixel brightness values from a small 28 by 28 image.</li>
+            <li>The connections between neurons have weights, and each neuron has a bias. These adjustable numbers, called parameters, are what the network changes when it learns.</li>
+            <li>The middle "hidden" layers are hoped to pick up pieces of the picture, such as small edges and patterns, which later layers combine into whole digits.</li>
+            <li>"Learning" means finding good values for thousands of weights and biases so the network gives correct answers. This connects directly to the neural network and deep learning sections earlier on this page.</li>
+          </ul>
+          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Topic 3 ===== -->
+    <section class="concept" id="vid-llm" aria-labelledby="h-v3">
+      <h2 id="h-v3">Topic 3: Generative AI and Large Language Models</h2>
+      <article class="vcard">
+        <h3>[1hr Talk] Intro to Large Language Models</h3>
+        <ul class="vmeta">
+          <li>Creator: Andrej Karpathy</li>
+          <li>Published: November 2023</li>
+          <li>Length: about 1 hour</li>
+        </ul>
+        <p><b>Description:</b> A general-audience introduction to large language models, the technology behind systems like ChatGPT. It covers what an LLM is, how it is trained, where the field is heading, and the security challenges that come with it.</p>
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/zjkBMFhNj_g" title="[1hr Talk] Intro to Large Language Models by Andrej Karpathy (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Watch on YouTube</a> (Andrej Karpathy)</p>
+        <div class="learned">
+          <h4>What I Learned</h4>
+          <ul>
+            <li>A large language model is essentially two files: a very large file of parameters (the learned numbers) and a small piece of code that runs them. The talk uses Meta's openly released Llama 2 70B model as the example.</li>
+            <li>Training can be thought of as compressing a large part of the internet into the parameters. The model learns by predicting the next word, which forces it to absorb a lot of knowledge about the world.</li>
+            <li>An LLM produces plausible text from learned patterns instead of looking facts up, so it can "dream" or hallucinate. This is why its answers must be checked.</li>
+            <li>LLMs are being given tools such as a browser, a calculator, and code, and the talk compares this to a new kind of operating system. It also warns about security problems such as jailbreaks, prompt injection, and data poisoning.</li>
+          </ul>
+          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Topic 4 ===== -->
+    <section class="concept" id="vid-agents" aria-labelledby="h-v4">
+      <h2 id="h-v4">Topic 4: AI Agents and Agentic AI</h2>
+      <article class="vcard">
+        <h3>5 Types of AI Agents: Autonomous Functions and Real-World Applications</h3>
+        <ul class="vmeta">
+          <li>Creator: IBM Technology (Martin Keen)</li>
+          <li>Published: April 2025</li>
+        </ul>
+        <p><b>Description:</b> IBM's Martin Keen explains the five main types of AI agents, how each one makes decisions, and how adaptable each is, with real-world applications.</p>
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/fXizBc03D7E" title="5 Types of AI Agents: Autonomous Functions and Real-World Applications by IBM Technology (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=fXizBc03D7E" target="_blank" rel="noopener">Watch on YouTube</a> (IBM Technology)</p>
+        <div class="learned">
+          <h4>What I Learned</h4>
+          <ul>
+            <li>There are five common types of AI agents, and they go from simple to sophisticated: simple reflex, model-based reflex, goal-based, utility-based, and learning agents.</li>
+            <li>Simple reflex agents follow fixed "if this, then that" rules, while model-based agents also keep an internal picture of the world so they can handle things they cannot see directly.</li>
+            <li>Goal-based agents plan actions to reach a goal, and utility-based agents go further by weighing trade-offs to pick the best option. This matches the planning and decision-making steps in the agent workflow in Part 5.</li>
+            <li>Learning agents improve with experience and feedback, which makes them the most adaptable type.</li>
+          </ul>
+          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Topic 5 ===== -->
+    <section class="concept" id="vid-industry" aria-labelledby="h-v5">
+      <h2 id="h-v5">Topic 5: Applications of AI in Industry</h2>
+      <article class="vcard">
+        <h3>Andrew Ng: Artificial Intelligence is the New Electricity</h3>
+        <ul class="vmeta">
+          <li>Creator: Stanford Graduate School of Business (speaker: Andrew Ng)</li>
+          <li>Published: February 2017</li>
+          <li>Length: over 1 hour, including audience questions</li>
+        </ul>
+        <p><b>Description:</b> A Stanford talk in which AI pioneer Andrew Ng explains why he expects AI to transform almost every industry, the way electricity did about a century ago, and how businesses can work with the technology. It is from 2017, so it predates today's generative AI, but its ideas about industry still hold up.</p>
+        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/21EiKfQYZXc" title="Andrew Ng: Artificial Intelligence is the New Electricity, Stanford Graduate School of Business (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=21EiKfQYZXc" target="_blank" rel="noopener">Watch on YouTube</a> (Stanford Graduate School of Business)</p>
+        <div class="learned">
+          <h4>What I Learned</h4>
+          <ul>
+            <li>Ng compares AI to electricity: about a century ago electricity transformed every major industry, and he argues AI will do the same, so it is hard to name an industry it will not affect.</li>
+            <li>Much of the value of AI today comes from supervised learning, where a model learns to turn an input into an output, such as an email into "spam" or "not spam". This matches the supervised learning section in Part 2.</li>
+            <li>He offers a rule of thumb: tasks a person can do with about a second of thought are good candidates for AI to automate.</li>
+            <li>Despite the hype, he says AI is still very limited compared with human intelligence. Jobs will change, so education and training need to adapt, which links to the industry and ethics sections of this page.</li>
+          </ul>
+          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
+        </div>
+      </article>
+
+      <h3>Video summary</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Topic</th><th scope="col">Video</th><th scope="col">Creator</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Introduction to AI</th><td>What Is Artificial Intelligence? Crash Course AI #1</td><td>Crash Course / PBS Digital Studios</td></tr>
+            <tr><th scope="row">ML and deep learning</th><td>But what is a neural network?</td><td>3Blue1Brown</td></tr>
+            <tr><th scope="row">Generative AI and LLMs</th><td>Intro to Large Language Models</td><td>Andrej Karpathy</td></tr>
+            <tr><th scope="row">AI agents</th><td>5 Types of AI Agents</td><td>IBM Technology</td></tr>
+            <tr><th scope="row">AI in industry</th><td>AI is the New Electricity</td><td>Stanford GSB (Andrew Ng)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PART 10+ SECTIONS GO HERE -->
 
     <footer>
       Part 1 of the AI Learning Website, Assignment 15. Created by [Your Name].
@@ -2503,7 +2687,7 @@
   "use strict";
 
   /* ---------- sidebar highlight ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a, #toc7 a, #toc8 a"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("#toc a, #toc2 a, #toc3 a, #toc4 a, #toc5 a, #toc6 a, #toc7 a, #toc8 a, #toc9 a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
