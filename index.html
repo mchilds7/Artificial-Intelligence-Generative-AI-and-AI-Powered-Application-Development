@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Learning Website</title>
 <meta name="description" content="An interactive introduction to artificial intelligence, machine learning, deep learning, generative AI, LLMs, AI agents, and multimodal AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%230f1c36%22/%3E%3Crect%20x=%228%22%20y=%228%22%20width=%2248%22%20height=%2248%22%20rx=%229%22%20fill=%22%23dce7fb%22/%3E%3Crect%20x=%2215%22%20y=%2215%22%20width=%2234%22%20height=%2234%22%20rx=%227%22%20fill=%22%2398b2ea%22/%3E%3Crect%20x=%2222%22%20y=%2222%22%20width=%2220%22%20height=%2220%22%20rx=%225%22%20fill=%22%235f80c6%22/%3E%3Crect%20x=%2228%22%20y=%2228%22%20width=%228%22%20height=%228%22%20rx=%223%22%20fill=%22%23ffffff%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2754d8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -604,6 +608,34 @@
   .pager .next { text-align: right; margin-left: auto; }
   @media (max-width: 560px) { .pager { flex-direction: column; } .pager a { max-width: none; } }
 
+  /* history timeline */
+  .eras { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 1.25rem 0 1.5rem; }
+  .eras div { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--cobalt); border-radius: 8px; padding: .7rem .9rem; }
+  .eras div:nth-child(1) { border-top-color: #9fb3dd; }
+  .eras div:nth-child(2) { border-top-color: #6f8fd6; }
+  .eras div:nth-child(3) { border-top-color: #3d66d6; }
+  .eras div:nth-child(4) { border-top-color: var(--cobalt-dark); }
+  .eras b { font: 800 1.02rem var(--head); display: block; }
+  .eras span { font: 700 .8rem var(--head); color: var(--cobalt-dark); display: block; margin: .1rem 0 .3rem; }
+  .eras p { margin: 0; font-size: .95rem; color: var(--muted); line-height: 1.45; }
+  .timeline { list-style: none; margin: 1.5rem 0; padding: 0 0 0 .2rem; max-width: 760px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 6.2rem; top: .4rem; bottom: .4rem; width: 3px; background: var(--line); border-radius: 2px; }
+  .timeline li { display: grid; grid-template-columns: 5.6rem 1fr; gap: 1.4rem; margin: 0 0 1.1rem; position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: 5.82rem; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--cobalt); border: 3px solid var(--paper); box-sizing: content-box; margin-left: -3px; }
+  .timeline .yr { font: 800 .95rem var(--head); color: var(--cobalt-dark); text-align: right; padding-top: .15rem; line-height: 1.25; }
+  .timeline b { font: 800 1.08rem var(--head); }
+  .timeline p { margin: .15rem 0 0; font-size: 1rem; }
+  @media (max-width: 560px) {
+    .timeline::before { left: .45rem; }
+    .timeline li { grid-template-columns: 1fr; gap: .1rem; padding-left: 1.9rem; }
+    .timeline li::before { left: 0; margin-left: 0; }
+    .timeline .yr { text-align: left; }
+  }
+
+  .steps7 { margin: .4rem 0 1.5rem; padding-left: 1.5rem; columns: 2; column-gap: 2.5rem; max-width: 640px; }
+  .steps7 li { margin-bottom: .35rem; break-inside: avoid; font-weight: 600; }
+  @media (max-width: 560px) { .steps7 { columns: 1; } }
+
 </style>
 </head>
 
@@ -618,7 +650,7 @@
     <ol class="parts" id="partNav">
       <li data-part="0" data-title="Overview"><a href="#home"><span class="n">&#8962;</span>Overview</a></li>
       <li data-part="1" data-title="Introduction to AI"><a href="#part-1"><span class="n">1</span>Introduction to AI</a>
-        <ul class="sub"><li><a href="#what-is-ai">What is AI?</a></li><li><a href="#machine-learning">Machine learning</a></li><li><a href="#deep-learning">Deep learning</a></li><li><a href="#generative-ai">Generative AI</a></li><li><a href="#llm">Large language models</a></li><li><a href="#ai-agent">AI agents</a></li><li><a href="#multimodal">Multimodal AI</a></li><li><a href="#traditional-vs-ai">Traditional programming vs AI</a></li></ul>
+        <ul class="sub"><li><a href="#what-is-ai">What is AI?</a></li><li><a href="#machine-learning">Machine learning</a></li><li><a href="#deep-learning">Deep learning</a></li><li><a href="#generative-ai">Generative AI</a></li><li><a href="#llm">Large language models</a></li><li><a href="#ai-agent">AI agents</a></li><li><a href="#multimodal">Multimodal AI</a></li><li><a href="#traditional-vs-ai">Traditional programming vs AI</a></li><li><a href="#ai-history">How AI has evolved</a></li></ul>
       </li>
       <li data-part="2" data-title="AI Technologies"><a href="#part-2"><span class="n">2</span>AI Technologies</a>
         <ul class="sub"><li><a href="#ml-tech">2.1 Machine learning</a></li><li><a href="#dl-tech">2.2 Deep learning</a></li><li><a href="#genai-tech">2.3 Generative AI</a></li></ul>
@@ -658,7 +690,7 @@
   <p><a class="startbtn" href="#part-1">Start with Part 1</a></p>
 </header>
 <div class="homegrid">
-  <a class="hcard" href="#part-1"><span class="hn">Part 1</span><b>Introduction to AI</b><span class="hd">What AI, machine learning, deep learning, generative AI, language models, agents, and multimodal AI are, plus a live demo comparing rules with learning.</span></a>
+  <a class="hcard" href="#part-1"><span class="hn">Part 1</span><b>Introduction to AI</b><span class="hd">What AI, machine learning, deep learning, generative AI, language models, agents, and multimodal AI are, a live demo comparing rules with learning, and a timeline of how AI has evolved.</span></a>
   <a class="hcard" href="#part-2"><span class="hn">Part 2</span><b>AI Technologies</b><span class="hd">How the three kinds of machine learning work, the main neural network types, and how generative AI makes text, images, video, audio, and code.</span></a>
   <a class="hcard" href="#part-3"><span class="hn">Part 3</span><b>AI Tools</b><span class="hd">Eight real AI tools compared side by side: chatbots, coding assistants, image and video generators, and study and slide tools.</span></a>
   <a class="hcard" href="#part-4"><span class="hn">Part 4</span><b>Hands-on Applications</b><span class="hd">A working AI chatbot, a set of AI-generated images, and an AI-assisted data analysis project.</span></a>
@@ -673,7 +705,7 @@
 <div class="part" id="part-1" data-part="1">
 <header class="partbanner">
       <h2>Part 1. Introduction to Artificial Intelligence</h2>
-      <p class="lede">Eight core ideas, explained in plain language, with a demo at the end where you can compare a hand-written program with one that learns from examples.</p>
+      <p class="lede">Eight core ideas explained in plain language, with a live demo comparing a hand-written program with one that learns from examples, followed by the story of how AI has evolved.</p>
 
       <div class="layers">
         <svg viewBox="0 0 720 420" role="group" aria-label="Nested diagram: artificial intelligence contains machine learning, which contains deep learning, which contains generative AI, which contains large language models">
@@ -897,6 +929,42 @@
       </div>
 
       <p class="note">What this shows: the rule list never changes unless a programmer edits it, so a legitimate message that happens to use a flagged word gets caught. The model has no rules at all. It counts which words appeared in spam and in normal messages, and gets better as it sees more labeled examples. With only a dozen examples it is also easy to fool, which is why real systems train on millions.</p>
+    </section>
+
+    <section class="concept" id="ai-history" aria-labelledby="h-hist">
+      <h2 id="h-hist">How AI Has Evolved</h2>
+      <p class="definition">AI has gone through several eras, from hand-written rules, to learning from data, to today's generative AI and agents. Progress came in bursts, separated by periods called "AI winters" when hopes outran results and funding dried up.</p>
+
+      <div class="eras" aria-label="The four eras of AI">
+        <div><b>Rules</b><span>1950s to 1980s</span><p>Programmers write the knowledge by hand.</p></div>
+        <div><b>Machine learning</b><span>1990s to 2000s</span><p>Systems learn patterns from data.</p></div>
+        <div><b>Deep learning</b><span>2012 onward</span><p>Many-layered neural networks dominate.</p></div>
+        <div><b>Generative AI and agents</b><span>2022 onward</span><p>AI creates content and carries out tasks.</p></div>
+      </div>
+
+      <ol class="timeline">
+        <li><span class="yr">1950</span><div><b>The Turing test</b><p>Alan Turing publishes "Computing Machinery and Intelligence" and proposes testing whether a machine can hold a conversation indistinguishable from a person's.</p></div></li>
+        <li><span class="yr">1956</span><div><b>The field is named</b><p>The term "artificial intelligence" is coined for a summer workshop at Dartmouth College, widely seen as the birth of AI as a research field.</p></div></li>
+        <li><span class="yr">1960s to 1970s</span><div><b>Early programs and the first AI winter</b><p>Early programs play games and solve logic puzzles, and the ELIZA chatbot (1966) imitates a conversation. When these systems fail to scale to real-world problems, funding drops in the first "AI winter".</p></div></li>
+        <li><span class="yr">1980s</span><div><b>Expert systems and backpropagation</b><p>Businesses adopt expert systems, programs that encode specialists' rules. In 1986 the backpropagation method is popularized, making it practical to train neural networks.</p></div></li>
+        <li><span class="yr">Late 1980s to 1990s</span><div><b>Second winter, and a shift to data</b><p>Expert systems prove costly and brittle, causing a second AI winter. Meanwhile researchers increasingly turn to machine learning, where systems learn from data.</p></div></li>
+        <li><span class="yr">1997</span><div><b>Deep Blue beats the chess champion</b><p>IBM's Deep Blue defeats world chess champion Garry Kasparov.</p></div></li>
+        <li><span class="yr">2011</span><div><b>Watson and voice assistants</b><p>IBM's Watson wins the quiz show Jeopardy!, and Apple launches the Siri voice assistant on the iPhone.</p></div></li>
+        <li><span class="yr">2012</span><div><b>The deep learning breakthrough</b><p>A deep neural network called AlexNet wins the ImageNet image recognition contest by a wide margin, powered by large datasets and graphics processors (GPUs). The deep learning boom begins.</p></div></li>
+        <li><span class="yr">2016</span><div><b>AlphaGo beats a Go champion</b><p>DeepMind's AlphaGo defeats Lee Sedol, one of the world's best Go players, using deep learning and reinforcement learning.</p></div></li>
+        <li><span class="yr">2017</span><div><b>The transformer</b><p>Google researchers introduce the transformer architecture in the paper "Attention Is All You Need". It becomes the foundation of modern language models.</p></div></li>
+        <li><span class="yr">2020</span><div><b>GPT-3</b><p>OpenAI's GPT-3 shows that a very large language model can write fluent text on almost any topic.</p></div></li>
+        <li><span class="yr">2022</span><div><b>Generative AI reaches everyone</b><p>Image generators such as DALL-E 2, Midjourney, and Stable Diffusion go public, and in November ChatGPT launches and reaches a mass audience within days.</p></div></li>
+        <li><span class="yr">2023 to 2024</span><div><b>Multimodal AI goes mainstream</b><p>Models that handle text, images, and audio together become common, and AI assistants are built into search engines, office programs, and phones.</p></div></li>
+        <li><span class="yr">2025 to 2026</span><div><b>The rise of AI agents</b><p>AI coding assistants and agents that carry out multi-step tasks become widely used, and "agentic AI" becomes a major focus (see Parts 3 and 5).</p></div></li>
+      </ol>
+
+      <h3>Why did AI take off so quickly?</h3>
+      <div class="terms">
+        <div><b>Much more data</b><span>The internet, smartphones, and sensors created enormous collections of text, images, and video to learn from.</span></div>
+        <div><b>Far more computing power</b><span>GPUs and cloud computing made it possible to train huge neural networks that were out of reach before.</span></div>
+        <div><b>Better algorithms</b><span>Advances such as backpropagation, deep networks, and the transformer made learning from data far more effective.</span></div>
+      </div>
     </section>
 </div>
 
@@ -1185,6 +1253,14 @@
               <output id="denoiseLbl" for="denoise">Step 0 of 10: pure noise</output>
             </div>
             <figcaption>An illustration of the diffusion idea, drawn by hand for this page. Real models work mathematically, guided by the prompt, rather than by fading a layer of noise.</figcaption>
+          </div>
+          <div class="fig" id="aiSamples" hidden>
+            <h4 style="margin-top:0">Examples of AI-generated images</h4>
+            <p>These images were generated with AI for Part 4 of this site, using the prompts shown there.</p>
+            <div class="minis">
+              <figure style="margin:0"><img class="gen2" data-base="images/intelligent-robot" alt="AI-generated image of an intelligent robot" style="width:100%;height:auto;border-radius:8px" hidden><figcaption>Prompt: a friendly humanoid robot reading a book in a sunlit library</figcaption></figure>
+              <figure style="margin:0"><img class="gen2" data-base="images/smart-city" alt="AI-generated image of a future smart city" style="width:100%;height:auto;border-radius:8px" hidden><figcaption>Prompt: a future smart city at sunrise with green rooftops and drones</figcaption></figure>
+            </div>
           </div>
           <!-- Add your own AI-generated image here, for example:
           <figure class="fig"><img src="images/lighthouse.png" alt="Describe the image" style="max-width:100%;height:auto"><figcaption>Generated with [tool name] using the prompt above.</figcaption></figure>
@@ -2121,6 +2197,17 @@
         </svg>
         <figcaption>Select a step or use the controls below to watch an agent work through a real task.</figcaption>
       </figure>
+
+      <h3 style="margin-top:1.5rem">The seven steps</h3>
+      <ol class="steps7">
+        <li>Receive a user request.</li>
+        <li>Understand the task.</li>
+        <li>Plan the execution steps.</li>
+        <li>Select appropriate tools.</li>
+        <li>Execute the task.</li>
+        <li>Evaluate the results.</li>
+        <li>Provide the final response.</li>
+      </ol>
 
       <div class="wfctl">
         <label for="wfExample">Example task:</label>
@@ -4039,6 +4126,23 @@
 
   window.addEventListener("hashchange", function () { route(false); });
   route(true);
+})();
+</script>
+<script>
+/* Part 2.3: show AI-generated sample images only if the files exist */
+(function () {
+  "use strict";
+  var box = document.getElementById("aiSamples");
+  if (!box) return;
+  var EXT = [".png", ".jpg", ".jpeg", ".webp"];
+  Array.prototype.forEach.call(box.querySelectorAll("img.gen2"), function (img) {
+    var base = img.getAttribute("data-base"), i = 0, fig = img.parentNode;
+    fig.hidden = true;
+    function next() { if (i < EXT.length) img.src = base + EXT[i++]; }
+    img.addEventListener("load", function () { img.hidden = false; fig.hidden = false; box.hidden = false; });
+    img.addEventListener("error", next);
+    next();
+  });
 })();
 </script>
 </body>
