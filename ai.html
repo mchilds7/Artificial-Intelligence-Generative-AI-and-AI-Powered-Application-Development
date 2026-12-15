@@ -636,6 +636,10 @@
   .steps7 li { margin-bottom: .35rem; break-inside: avoid; font-weight: 600; }
   @media (max-width: 560px) { .steps7 { columns: 1; } }
 
+  .usecase { margin-top: 1.1rem; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--cobalt); border-radius: 8px; padding: .3rem 1rem .8rem; }
+  .usecase h4 { color: var(--cobalt-dark); }
+  .usecase p { margin: 0 0 .4rem; font-size: 1rem; }
+
 </style>
 </head>
 
@@ -1256,15 +1260,12 @@
           </div>
           <div class="fig" id="aiSamples" hidden>
             <h4 style="margin-top:0">Examples of AI-generated images</h4>
-            <p>These images were generated with AI for Part 4 of this site, using the prompts shown there.</p>
+            <p>These images were created with AI for Part 4 of this site, using the prompts shown there.</p>
             <div class="minis">
               <figure style="margin:0"><img class="gen2" data-base="images/intelligent-robot" alt="AI-generated image of an intelligent robot" style="width:100%;height:auto;border-radius:8px" hidden><figcaption>Prompt: a friendly humanoid robot reading a book in a sunlit library</figcaption></figure>
               <figure style="margin:0"><img class="gen2" data-base="images/smart-city" alt="AI-generated image of a future smart city" style="width:100%;height:auto;border-radius:8px" hidden><figcaption>Prompt: a future smart city at sunrise with green rooftops and drones</figcaption></figure>
             </div>
           </div>
-          <!-- Add your own AI-generated image here, for example:
-          <figure class="fig"><img src="images/lighthouse.png" alt="Describe the image" style="max-width:100%;height:auto"><figcaption>Generated with [tool name] using the prompt above.</figcaption></figure>
-          -->
           <p><b>Common uses:</b> concept art, marketing graphics, product mockups, and editing or extending existing photos.</p>
         </div>
 
@@ -1352,7 +1353,7 @@
 <!-- ===================== PART 3 ===================== -->
     <header class="partbanner">
       <h2>Part 3. AI Tools Exploration and Comparison</h2>
-      <p>This part looks at eight real AI tools, two or fewer per category, covering all five categories from the assignment. Each tool is described by its purpose, features, how it works, uses, strengths, and limits, followed by a side-by-side comparison.</p>
+      <p>This part looks at eight real AI tools, two or fewer per category, covering all five categories from the assignment. Each tool is described by its purpose, features, how it works, uses, strengths, and limits, followed by a side-by-side comparison. Each tool also includes a worked example of a typical use, with a sample prompt.</p>
       <ul class="selected" aria-label="The eight selected tools">
         <li><a href="#tool-chatgpt">ChatGPT</a></li>
         <li><a href="#tool-gemini">Google Gemini</a></li>
@@ -1396,12 +1397,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Very versatile: one tool for many kinds of tasks.</li><li>Large ecosystem of features and integrations.</li><li>Handles text, voice, images, and files.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>Can state wrong information confidently.</li><li>Models, features, and limits change often and depend on your plan.</li><li>Anything you type is shared with a company, so avoid private data.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> ask it to explain transformers to a high school student, then to write three quiz questions about the explanation.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[summarize the result or add a screenshot]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation, including anything you had to correct]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A student wants to understand how transformers work.</p>
+          <p><b>Example prompt:</b> <i>"Explain how a transformer language model works to a high school student, then write three quiz questions about your explanation."</i></p>
+          <p><b>What to expect:</b> A plain-language explanation covering tokens, attention, and next-word prediction, followed by three questions. Follow-ups such as "make it simpler" or "give me an analogy" refine the answer.</p>
+          <p><b>What to check:</b> Verify the facts, ask for sources, and confirm each quiz answer is actually correct.</p>
         </div>
       </article>
 
@@ -1430,12 +1431,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Strong multimodal abilities.</li><li>Tight integration with Google Workspace and Android.</li><li>Free tier available.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>The most advanced features are tied to paid Google AI plans.</li><li>Connecting it to your accounts means deciding what data to share.</li><li>Like any LLM, it can make mistakes.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> upload a photo of a diagram or page of notes and ask Gemini to turn it into a one-page summary with three key terms.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[summarize the result or add a screenshot]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A student photographs handwritten class notes and wants a study guide.</p>
+          <p><b>Example prompt:</b> <i>"Turn the attached photo of my notes into a one-page study guide with a short summary and three key terms."</i></p>
+          <p><b>What to expect:</b> Typed, organized notes with headings, definitions of the key terms, and a short summary.</p>
+          <p><b>What to check:</b> Compare the result with the original photo, because messy handwriting can be misread.</p>
         </div>
       </article>
     </section>
@@ -1471,12 +1472,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Works inside the editor and platform developers already use.</li><li>Pull-request workflow keeps AI changes visible and reviewable.</li><li>Supports many editors and languages.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>Suggestions can be wrong, outdated, or insecure, so all code needs review.</li><li>Heavier agent use is limited by plan allowances.</li><li>Relies on the quality of your prompts and project context.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> in VS Code, ask Copilot to add a dark-mode toggle to a small JavaScript page, then read and test every change it makes.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[describe the code it wrote or add a screenshot]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[did it run correctly? what did you fix?]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A developer wants a dark-mode toggle added to a small JavaScript project.</p>
+          <p><b>Example prompt:</b> <i>"Add a dark mode toggle button to this page that remembers the choice, and keep the existing styles working."</i></p>
+          <p><b>What to expect:</b> Edits across the HTML, CSS, and JavaScript files, shown as changes the developer can accept or reject.</p>
+          <p><b>What to check:</b> Run and test the page, read every change, and check that nothing else broke.</p>
         </div>
       </article>
 
@@ -1505,12 +1506,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Artifacts make agent work easier to verify than raw logs.</li><li>Agents can test their own work in a real browser.</li><li>Parallel agents save time on separate tasks.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>A newer platform that is still evolving quickly.</li><li>Autonomy means mistakes can spread if you do not review carefully.</li><li>Usage limits and plans may change; check current terms.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> ask the agent to build a simple to-do list web page, open it in the browser, and show you screenshots as proof it works.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[describe the Artifacts and the result or add a screenshot]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A developer hands off the building of a simple web page to an agent.</p>
+          <p><b>Example prompt:</b> <i>"Build a simple to-do list web page with add, complete, and delete. Open it in the browser and show screenshots proving each feature works."</i></p>
+          <p><b>What to expect:</b> A written plan, the code files, and screenshots or a recording from the agent testing the page in a browser, all presented as reviewable artifacts.</p>
+          <p><b>What to check:</b> Compare the screenshots with how the page really behaves by trying every feature yourself.</p>
         </div>
       </article>
     </section>
@@ -1545,12 +1546,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Known for striking, polished artistic style.</li><li>Fine control through parameters and references.</li><li>Large community sharing prompts and techniques.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>Paid subscription; it has not offered a free tier.</li><li>Less precise than some tools at exact text or layouts.</li><li>Facing copyright lawsuits over its training data, so commercial use deserves care.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> use the lighthouse prompt from Part 2 ("A watercolor painting of a lighthouse at sunrise, soft pastel colors"), then change one detail and compare the results.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[add the image and describe it]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A designer wants a quick concept image for a poster.</p>
+          <p><b>Example prompt:</b> <i>"A watercolor painting of a lighthouse at sunrise, soft pastel colors --ar 16:9"</i></p>
+          <p><b>What to expect:</b> A set of candidate images to choose from, with options to vary, upscale, or adjust a favorite. Changing the time of day or the art style changes the look noticeably.</p>
+          <p><b>What to check:</b> Look closely for odd details such as warped shapes or garbled text, and check the terms of use before commercial use.</p>
         </div>
       </article>
     </section>
@@ -1584,12 +1585,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>High visual quality and realistic motion in its latest models.</li><li>Several control modes, not just a text box.</li><li>Fits into a professional editing workflow.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>Clips are short, and credits run out quickly.</li><li>Physics and fine details can still look wrong.</li><li>Newest models require a paid plan, and realistic video raises misuse and consent concerns.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> upload a still image, such as your lighthouse picture, and generate a five-second clip with gentle camera movement.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[describe the clip or link to it]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation, including how many credits it used]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A creator wants to animate a still image for social media.</p>
+          <p><b>Example prompt:</b> <i>"Slow push-in on the lighthouse at sunrise, gentle waves, soft clouds drifting, 5 seconds."</i></p>
+          <p><b>What to expect:</b> A short video clip based on the image. Each second of video uses credits, so short test clips come first.</p>
+          <p><b>What to check:</b> Watch for warping or physics mistakes, and regenerate with a revised prompt if needed.</p>
         </div>
       </article>
     </section>
@@ -1624,12 +1625,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Answers stay tied to your sources, with citations you can check.</li><li>Many output formats from one set of documents.</li><li>Free to start.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>Only as good as the sources you upload.</li><li>It can still misread or oversimplify, so check the citations.</li><li>Some formats are limited by plan or age.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> upload your class notes or this assignment's instructions, generate an Audio Overview and a short quiz, and check three answers against the original.</p>
-          <p><b>Sources I uploaded:</b> <span class="fill">[list the sources]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[describe the overview or quiz, or add a screenshot]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A student uploads class readings and wants to study from them.</p>
+          <p><b>Example prompt:</b> <i>"What are the five key ideas in these sources? (after uploading the notes and readings)"</i></p>
+          <p><b>What to expect:</b> Answers with citations that point back to passages in the uploaded sources, plus optional extras such as an audio overview, flashcards, and a quiz.</p>
+          <p><b>What to check:</b> Click the citations to confirm they say what the answer claims, and check quiz answers against the sources.</p>
         </div>
       </article>
 
@@ -1657,12 +1658,12 @@
           <div class="pros"><h4>Advantages</h4><ul><li>Very fast first draft that already looks designed.</li><li>Flexible editing and easy export.</li><li>Free plan available.</li></ul></div>
           <div class="cons"><h4>Limitations</h4><ul><li>AI-written content still needs fact-checking.</li><li>Results can look similar to other AI-made decks without customization.</li><li>Free plan limits and export quirks can matter.</li></ul></div>
         </div>
-        <div class="myuse">
-          <h4>Example of how I used it</h4>
-          <p><b>Suggested activity:</b> generate a five-slide deck on a topic from this course, edit two slides by hand, and export it to PowerPoint.</p>
-          <p><b>Prompt I used:</b> <span class="fill">[paste your exact prompt]</span></p>
-          <p><b>What it produced:</b> <span class="fill">[describe the deck or add a screenshot]</span></p>
-          <p><b>What worked and what did not:</b> <span class="fill">[your evaluation, including what you had to fix]</span></p>
+        <div class="usecase">
+          <h4>Example of how it can be used</h4>
+          <p><b>Scenario:</b> A teacher wants a first-draft slide deck on a new topic.</p>
+          <p><b>Example prompt:</b> <i>"Create a 5-slide presentation on recycling for middle school students."</i></p>
+          <p><b>What to expect:</b> A drafted outline turned into a designed deck that can be edited slide by slide and exported to PowerPoint or PDF.</p>
+          <p><b>What to check:</b> Fact-check every slide and replace generic images or wording with something specific to the audience.</p>
         </div>
       </article>
     </section>
@@ -1750,7 +1751,7 @@
         <li>Explains AI concepts and answers questions on machine learning and deep learning.</li>
         <li>Gives examples of generative AI applications, and can discuss tools, ethics, and risks.</li>
         <li>Remembers the conversation, so follow-up questions work.</li>
-        <li>Replies are generated by a large language model, not picked from a list of scripted answers, so it can also handle everyday conversation.</li>
+        <li>When the AI service is connected (AI mode), replies are generated by a large language model rather than picked from scripted answers, so it can also handle everyday conversation. Until then it runs in a clearly labeled basic mode.</li>
         <li>No private API key is stored on this page.</li>
       </ul>
 
@@ -1790,60 +1791,60 @@
     <!-- ========== APPLICATION 2: IMAGES ========== -->
     <section class="concept" id="app-images" aria-labelledby="h-images">
       <h2 id="h-images">Application 2: AI Image Generation</h2>
-      <p class="definition">This application uses an AI image generator to create five images on the theme of intelligent machines, and records the exact prompt behind each one.</p>
+      <p class="definition">This application uses an AI tool to create five images on the theme of intelligent machines, and records the exact prompt behind each one.</p>
 
       <h3>The tool</h3>
-      <p><b>Tool used:</b> <span class="fill">[name of the image generator you used, for example Gemini, ChatGPT, Midjourney, or Adobe Firefly]</span></p>
-      <p><b>Description:</b> <span class="fill">[2 to 3 sentences about the tool: who makes it, how you access it, and whether it was free]</span></p>
-      <p>Most current image generators work as described in Part 2. They use a diffusion model that starts with random noise and removes it step by step, steered by the meaning of your text prompt, until a picture appears. The same prompt can produce different pictures each time because the starting noise is random.</p>
+      <p><b>Tool used:</b> Claude, an AI assistant made by Anthropic.</p>
+      <p><b>Description:</b> Claude is a language model that is used through a chat app and website. It does not make pictures the way diffusion tools such as Midjourney do. Instead it writes SVG, a text-based vector graphics format that a browser draws as an image. For each picture below, the prompt was given to the AI, the AI wrote the SVG code, and the file was saved and displayed on this page.</p>
+      <p><b>How this differs from a diffusion generator:</b> Diffusion models (Part 2) start from random noise and refine it into a picture, which suits photographs and painterly scenes. Writing SVG produces clean, flat, scalable illustrations built from shapes. It cannot reach photographic realism, and fine detail has to be described shape by shape. That is why each prompt below asks for a flat vector illustration.</p>
 
       <h3>The five images</h3>
-      <p>Each card shows the image, the exact prompt, and a note on what the result showed. Generate each image with the prompt shown, save it in the <code>images</code> folder with the file name shown, and then write your own observation.</p>
+      <p>Each card shows the image, the exact prompt given to the AI, and a note on how well the result matched the prompt.</p>
 
       <div class="gallery">
         <figure class="shot">
-          <div class="frame"><img class="gen" data-base="images/intelligent-robot" alt="AI-generated image of an intelligent robot" hidden><div class="missing"><span>Image not added yet</span><code>images/intelligent-robot.png</code></div></div>
+          <div class="frame"><img class="gen" data-base="images/intelligent-robot" alt="Illustration of a friendly humanoid robot with glowing eyes reading a book in a sunlit library" hidden><div class="missing"><span>Image could not load</span><code>images/intelligent-robot.svg</code></div></div>
           <div class="body">
             <h4>1. Intelligent robot</h4>
-            <div class="pbox"><b>Prompt</b><span class="ptext">A friendly humanoid robot with expressive glowing eyes reading a book in a sunlit library, soft natural light, detailed, realistic digital illustration</span></div>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A friendly humanoid robot with glowing eyes reading a book in a sunlit library, warm soft light, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>What I noticed:</b> <span class="fill">[describe the result: what matched the prompt, what did not]</span></p>
+            <p><b>How it turned out:</b> Everything named in the prompt appears: a humanoid robot with glowing cyan eyes, an open book, a library with full bookshelves, and a window with a beam of warm light. Because the style was flat vector illustration, the lighting is simplified into a translucent yellow beam instead of realistic shading.</p>
           </div>
         </figure>
         <figure class="shot">
-          <div class="frame"><img class="gen" data-base="images/smart-factory" alt="AI-generated image of a smart factory" hidden><div class="missing"><span>Image not added yet</span><code>images/smart-factory.png</code></div></div>
+          <div class="frame"><img class="gen" data-base="images/smart-factory" alt="Illustration of a smart factory where two robotic arms work on a red car on a conveyor under glowing data screens" hidden><div class="missing"><span>Image could not load</span><code>images/smart-factory.svg</code></div></div>
           <div class="body">
             <h4>2. Smart factory</h4>
-            <div class="pbox"><b>Prompt</b><span class="ptext">A clean, modern smart factory floor with robotic arms assembling electric cars, glowing blue data displays, workers monitoring tablets, wide-angle photo, bright industrial lighting</span></div>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A clean, modern smart factory floor with two robotic arms working on a car on a conveyor, glowing blue data screens, workers holding tablets, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+            <p><b>How it turned out:</b> The robot arms, the car, the data screens, and two workers with tablets all appear. The charts on the screens are symbolic rather than real data, and a flat drawing cannot show anything specific to an electric car, so the car is a generic red sedan.</p>
           </div>
         </figure>
         <figure class="shot">
-          <div class="frame"><img class="gen" data-base="images/autonomous-vehicle" alt="AI-generated image of an autonomous vehicle" hidden><div class="missing"><span>Image not added yet</span><code>images/autonomous-vehicle.png</code></div></div>
+          <div class="frame"><img class="gen" data-base="images/autonomous-vehicle" alt="Illustration of a self-driving car on a rainy city street at dusk with sensor beams sweeping the road" hidden><div class="missing"><span>Image could not load</span><code>images/autonomous-vehicle.svg</code></div></div>
           <div class="body">
             <h4>3. Autonomous vehicle</h4>
-            <div class="pbox"><b>Prompt</b><span class="ptext">A sleek self-driving car on a rainy city street at dusk, sensor lights tracing the road ahead, reflections on wet asphalt, cinematic photograph</span></div>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A sleek self-driving car on a rainy city street at dusk, cyan sensor beams sweeping the road ahead, glowing tail lights, wet reflections, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+            <p><b>How it turned out:</b> Rain streaks, a dusk sky, lit skyscrapers, glowing tail lights, and a roof sensor with dashed beams express the self-driving idea. The beams are an artistic symbol, not a technical diagram of how lidar really works, and the car is simple compared with a photograph.</p>
           </div>
         </figure>
         <figure class="shot">
-          <div class="frame"><img class="gen" data-base="images/human-robot-collaboration" alt="AI-generated image of a human and a robot working together" hidden><div class="missing"><span>Image not added yet</span><code>images/human-robot-collaboration.png</code></div></div>
+          <div class="frame"><img class="gen" data-base="images/human-robot-collaboration" alt="Illustration of an engineer pointing at a circuit board held by a collaborative robot arm at a workbench" hidden><div class="missing"><span>Image could not load</span><code>images/human-robot-collaboration.svg</code></div></div>
           <div class="body">
             <h4>4. Human-robot collaboration</h4>
-            <div class="pbox"><b>Prompt</b><span class="ptext">An engineer and a collaborative robot arm working side by side at a workbench, the engineer pointing at a circuit board while the robot holds it steady, warm lighting, realistic photo</span></div>
+            <div class="pbox"><b>Prompt</b><span class="ptext">An engineer wearing safety glasses and a robot arm working side by side at a workbench, the engineer pointing at a circuit board while the robot holds it steady, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+            <p><b>How it turned out:</b> The story in the prompt is clear: the engineer points while the robot arm holds the board steady. A dashed line with a check mark was added to suggest the two are working together. Hands and grippers are simplified, which is typical at this level of detail.</p>
           </div>
         </figure>
         <figure class="shot">
-          <div class="frame"><img class="gen" data-base="images/smart-city" alt="AI-generated image of a future smart city" hidden><div class="missing"><span>Image not added yet</span><code>images/smart-city.png</code></div></div>
+          <div class="frame"><img class="gen" data-base="images/smart-city" alt="Illustration of a future smart city at sunrise with green roofs, an elevated train, drones, and connected streetlights" hidden><div class="missing"><span>Image could not load</span><code>images/smart-city.svg</code></div></div>
           <div class="body">
             <h4>5. Future smart city</h4>
-            <div class="pbox"><b>Prompt</b><span class="ptext">A future smart city at sunrise with green rooftops, solar panels, elevated trains, delivery drones, and connected streetlights, aerial view, optimistic, highly detailed illustration</span></div>
+            <div class="pbox"><b>Prompt</b><span class="ptext">A future smart city at sunrise with green rooftops, solar panels, an elevated train, delivery drones, and connected streetlights, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>What I noticed:</b> <span class="fill">[describe the result]</span></p>
+            <p><b>How it turned out:</b> Every element in the prompt appears: green roofs, solar panels, an elevated train, drones carrying parcels, and streetlights with signal arcs. The sunrise is shown as a warm sky and a low sun, and the many windows show how vector art builds up complexity from repeated shapes.</p>
           </div>
         </figure>
       </div>
@@ -1879,18 +1880,18 @@
         <button type="button" class="copybtn" id="copyBuilt" style="margin-top:.6rem">Copy prompt</button>
       </div>
 
-      <h3>My prompt experiment</h3>
-      <p>I generated the same subject twice, once with a short prompt and once with a detailed one, to compare.</p>
+      <h3>Prompt experiment: short versus detailed</h3>
+      <p>The same subject was drawn twice, once from a very short prompt and once from a detailed one, to compare.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Version</th><th scope="col">Prompt</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Short</th><td>A robot</td><td><span class="fill">[describe what you got: how generic was it?]</span></td></tr>
-            <tr><th scope="row">Detailed</th><td>A friendly humanoid robot with expressive glowing eyes reading a book in a sunlit library, soft natural light, detailed, realistic digital illustration</td><td><span class="fill">[describe how it differed: setting, mood, style]</span></td></tr>
+            <tr><th scope="row">Short</th><td>A robot</td><td><img src="images/robot-short-prompt.svg" alt="Plain gray robot on an empty background" style="width:100%;max-width:260px;border-radius:6px;display:block;margin-bottom:.4rem">A plain gray robot, centered, on an empty background. With so little to go on, the AI chose a generic design, a neutral pose, and no setting, mood, or story.</td></tr>
+            <tr><th scope="row">Detailed</th><td>A friendly humanoid robot with glowing eyes reading a book in a sunlit library, warm soft light, flat vector illustration</td><td><img src="images/intelligent-robot.svg" alt="Friendly robot reading a book in a sunlit library" style="width:100%;max-width:260px;border-radius:6px;display:block;margin-bottom:.4rem">The same kind of subject now sits in a specific scene, with bookshelves, a book in its hands, warm window light, glowing eyes, and a smile. Each phrase in the prompt shows up as something visible.</td></tr>
           </tbody>
         </table>
       </div>
-      <p><b>What I learned:</b> <span class="fill">[2 to 3 sentences on how adding detail changed the output, and whether any word surprised you]</span></p>
+      <p><b>What this shows:</b> adding detail changed almost everything except the subject. Setting, action, lighting, and mood words each produced something visible in the picture, while the short prompt left all of those choices to the AI. Details worth including are the ones you want to see, because anything left out is filled in with a generic default.</p>
 
       <h3>Advantages and limitations of AI image generation</h3>
       <div class="proscons" style="max-width:900px">
@@ -1912,7 +1913,7 @@
             <li><b>Environmental cost:</b> large models use significant computing power.</li>
           </ul></div>
       </div>
-      <p class="caption">The five images in this section were generated with AI using the prompts shown. The diagrams elsewhere on this page were drawn by hand.</p>
+      <p class="caption">The five images in this section were created by an AI (Claude) from the prompts shown, as SVG vector graphics. The diagrams elsewhere on this page are hand-coded illustrations.</p>
     </section>
 
     <!-- ========== APPLICATION 3: DATA ANALYSIS ========== -->
@@ -1993,10 +1994,35 @@
       </div>
       <div class="aiout" id="aiOut" aria-live="polite"><p><i>The AI's interpretation will appear here. If it does not connect, copy the prompt into ChatGPT, Gemini, Claude, or another AI tool instead.</i></p></div>
 
-      <h4>My AI interpretation session</h4>
-      <p><b>AI tool I used:</b> <span class="fill">[name of the tool]</span></p>
-      <p><b>What the AI said (summary):</b> <span class="fill">[summarize or paste the key points of the AI's explanation]</span></p>
-      <p><b>What I checked and what I agreed or disagreed with:</b> <span class="fill">[compare the AI's claims to the charts and numbers above; note anything it got wrong, overstated, or missed]</span></p>
+      <h4>AI interpretation session</h4>
+      <p><b>AI tool used:</b> Claude (Anthropic), given the exact prompt shown above.</p>
+      <p><b>The AI's response:</b></p>
+      <div class="aiout">
+        <p><b>Main patterns</b></p>
+        <p>Study time is the clearest driver. Students who studied under 5 hours a week averaged about 65, compared with about 82 for those studying 12 or more hours, and the model adds roughly 1.6 points for every extra weekly hour. Previous score comes next (r = 0.44), then attendance (r = 0.24). Tutored students scored about 3 points higher, and sleep shows no clear link. Together the five factors explain about 70% of the differences in final scores, with a typical error near 5 points.</p>
+        <p><b>Be careful</b></p>
+        <ul>
+          <li>Correlation is not causation: students were not randomly assigned to tutoring.</li>
+          <li>The data is synthetic and small (80 students), so the patterns are illustrative.</li>
+          <li>The 30% that is unexplained means individual predictions can miss by 5 points or more.</li>
+          <li>A weak sleep correlation does not prove sleep is unimportant.</li>
+        </ul>
+        <p><b>Recommendations</b></p>
+        <ol>
+          <li>Flag students with low study time and low earlier scores for early support.</li>
+          <li>Offer study-habit coaching, since study hours matter most.</li>
+          <li>Pilot tutoring with a comparison group before expanding it, and treat predictions as conversation starters, not decisions.</li>
+        </ol>
+      </div>
+      <p><b>Checking the AI's claims against the analysis above</b></p>
+      <ul class="plain">
+        <li><b>Confirmed:</b> studying under 5 hours averaged 64.8 versus 81.5 for 12 or more hours (see Findings), so "about 65" and "about 82" are correct.</li>
+        <li><b>Confirmed:</b> the regression coefficient for study hours is 1.62 points per hour, matching "roughly 1.6". Looked at alone, the slope is 1.5.</li>
+        <li><b>Confirmed:</b> the correlations of 0.44 (previous score) and 0.24 (attendance), sleep at -0.11, R&sup2; of 0.70, and a typical error of 5.3 points all match the numbers shown.</li>
+        <li><b>Confirmed with a nuance:</b> tutored students did average 3.1 points higher (75.2 versus 72.1). After the model accounts for the other attributes, the tutoring effect rises to about 4.5 points. The AI did not mention that difference, which shows other factors partly mask tutoring's effect.</li>
+        <li><b>Extra check:</b> the 6 students with under 5 study hours and a previous score under 65 averaged only 58.2, well below the overall 73.1, which supports the recommendation to flag that group early.</li>
+        <li><b>Judgment:</b> the caution about sleep is fair, and the advice to pilot tutoring with a comparison group fits the causation warning. The AI's answer is a good starting point, but it still needs a person to review it before any decision about real students.</li>
+      </ul>
 
       <h3>7. Findings and conclusions</h3>
       <p><b>Findings</b> (calculated from the data above):</p>
@@ -2705,7 +2731,6 @@
             <li>Today's AI is built for specific, narrow tasks such as sorting photos into "me" or "not me", not the all-purpose thinking machine often shown in movies.</li>
             <li>The field is not very old. Many ideas, such as artificial neural networks, were first proposed at a conference in the 1950s, and progress slowed during an "AI winter" until faster computers around 2005 helped revive it.</li>
           </ul>
-          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
         </div>
       </article>
     </section>
@@ -2731,7 +2756,6 @@
             <li>The middle "hidden" layers are hoped to pick up pieces of the picture, such as small edges and patterns, which later layers combine into whole digits.</li>
             <li>"Learning" means finding good values for thousands of weights and biases so the network gives correct answers. This connects directly to the neural network and deep learning sections earlier on this page.</li>
           </ul>
-          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
         </div>
       </article>
     </section>
@@ -2757,7 +2781,6 @@
             <li>An LLM produces plausible text from learned patterns instead of looking facts up, so it can "dream" or hallucinate. This is why its answers must be checked.</li>
             <li>LLMs are being given tools such as a browser, a calculator, and code, and the talk compares this to a new kind of operating system. It also warns about security problems such as jailbreaks, prompt injection, and data poisoning.</li>
           </ul>
-          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
         </div>
       </article>
     </section>
@@ -2782,7 +2805,6 @@
             <li>Goal-based agents plan actions to reach a goal, and utility-based agents go further by weighing trade-offs to pick the best option. This matches the planning and decision-making steps in the agent workflow in Part 5.</li>
             <li>Learning agents improve with experience and feedback, which makes them the most adaptable type.</li>
           </ul>
-          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
         </div>
       </article>
     </section>
@@ -2808,7 +2830,6 @@
             <li>He offers a rule of thumb: tasks a person can do with about a second of thought are good candidates for AI to automate.</li>
             <li>Despite the hype, he says AI is still very limited compared with human intelligence. Jobs will change, so education and training need to adapt, which links to the industry and ethics sections of this page.</li>
           </ul>
-          <p><b>My own takeaway:</b> <span class="fill">[add one point in your own words]</span></p>
         </div>
       </article>
 
@@ -3394,7 +3415,7 @@
   startChat();
 
   /* ---------- image gallery: try common file extensions ---------- */
-  var EXT = [".png", ".jpg", ".jpeg", ".webp"];
+  var EXT = [".png", ".jpg", ".jpeg", ".webp", ".svg"];
   Array.prototype.forEach.call(document.querySelectorAll("img.gen"), function (img) {
     var base = img.getAttribute("data-base"), i = 0, missing = img.parentNode.querySelector(".missing");
     function next() {
@@ -4134,7 +4155,7 @@
   "use strict";
   var box = document.getElementById("aiSamples");
   if (!box) return;
-  var EXT = [".png", ".jpg", ".jpeg", ".webp"];
+  var EXT = [".png", ".jpg", ".jpeg", ".webp", ".svg"];
   Array.prototype.forEach.call(box.querySelectorAll("img.gen2"), function (img) {
     var base = img.getAttribute("data-base"), i = 0, fig = img.parentNode;
     fig.hidden = true;

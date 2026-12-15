@@ -1,15 +1,15 @@
-Put your five AI-generated images in this folder, using exactly these names:
+These are the images used on the site (Part 4, Application 2, and Part 2.3).
 
-  intelligent-robot.png
-  smart-factory.png
-  autonomous-vehicle.png
-  human-robot-collaboration.png
-  smart-city.png
+  intelligent-robot.svg
+  smart-factory.svg
+  autonomous-vehicle.svg
+  human-robot-collaboration.svg
+  smart-city.svg
+  robot-short-prompt.svg   (the "short prompt" example in the prompt experiment)
 
-JPG, JPEG, or WEBP also work (for example smart-city.jpg). ai.html looks for
-each name with those extensions and shows a placeholder until the file exists.
+They were created by an AI (Claude) as SVG vector graphics.
 
-Tips:
-- Keep each file under about 1 MB so the page loads quickly.
-- After adding an image, open ai.html and update its alt text and the
-  "What I noticed" notes so they describe YOUR actual result.
+Optional: to use pictures from a different AI image generator instead, save them here
+with the same names but ending in .png, .jpg, .jpeg, or .webp (for example smart-city.png).
+The page looks for PNG, JPG, JPEG, and WEBP first, and uses the SVG only if none exists.
+If you do that, update the "Tool used" description in Part 4 so it matches.
