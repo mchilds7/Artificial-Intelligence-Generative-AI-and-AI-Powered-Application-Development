@@ -1285,7 +1285,7 @@
             <figcaption>A hand-drawn illustration: each frame must agree with its neighbors so the ball appears to move smoothly.</figcaption>
           </figure>
           <p><b>Common uses:</b> ads, storyboards, explainer clips, and visual effects. <b>Limits:</b> clips are usually short, and the physics or details can look wrong.</p>
-          <p class="warn">Realistic fake videos of real people can mislead viewers. Many platforms ask creators to label AI-generated video.</p>
+          <p><b>Keep in mind:</b> Realistic fake videos of real people can mislead viewers. Many platforms ask creators to label AI-generated video.</p>
         </div>
 
         <!-- AUDIO -->
@@ -1302,14 +1302,14 @@
             </ul>
           </div>
           <p><b>Common uses:</b> background music, voice-overs, audiobooks, accessibility tools that read text aloud, and sound effects.</p>
-          <p class="warn">Copying a real person's voice without permission raises serious consent and fraud concerns. Use only voices you have the right to use.</p>
+          <p><b>Keep in mind:</b> Copying a real person's voice without permission raises serious consent and fraud concerns. Use only voices you have the right to use.</p>
         </div>
 
         <!-- CODE -->
         <div class="tabpanel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
           <h3>Generating computer programs</h3>
           <p><b>How it works:</b> language models are trained on large amounts of public code and documentation, so they learn the syntax and common patterns of many programming languages. Given a description, they write code; given an error message, they suggest a fix. AI coding agents go further, editing several files and running tests.</p>
-          <p><b>Tools:</b> GitHub Copilot, Cursor, ChatGPT, Gemini, Claude.</p>
+          <p><b>Tools:</b> GitHub Copilot, Google Antigravity, ChatGPT, Gemini, Claude.</p>
           <div class="prompt"><b>Example prompt</b>Write a JavaScript function that checks whether a word or phrase is a palindrome, ignoring case and punctuation.</div>
           <div class="output"><b>Example output (written by Claude for this page)</b>
 <pre class="code">function isPalindrome(text) {
@@ -1324,7 +1324,7 @@
             <button type="button" id="palBtn">Test it</button>
             <output id="palOut" for="palIn" aria-live="polite"></output>
           </div>
-          <p class="warn">AI-written code can contain bugs and security flaws. Read it, test it, and make sure you understand it before using it.</p>
+          <p><b>Keep in mind:</b> AI-written code can contain bugs and security flaws. Read it, test it, and make sure you understand it before using it.</p>
         </div>
 
         <!-- DOCS -->
@@ -1343,7 +1343,7 @@
             </ol>
           </div>
           <p><b>Common uses:</b> first drafts of slide decks, meeting summaries, reports, lesson plans, and formatting or rewriting existing documents.</p>
-          <p class="warn">Always check names, numbers, and claims. The layout may look polished even when a fact is wrong.</p>
+          <p><b>Keep in mind:</b> Always check names, numbers, and claims. The layout may look polished even when a fact is wrong.</p>
         </div>
       </div>
     </section>
@@ -1353,10 +1353,10 @@
 <!-- ===================== PART 3 ===================== -->
     <header class="partbanner">
       <h2>Part 3. AI Tools Exploration and Comparison</h2>
-      <p>This part looks at eight real AI tools, two or fewer per category, covering all five categories from the assignment. Each tool is described by its purpose, features, how it works, uses, strengths, and limits, followed by a side-by-side comparison. Each tool also includes a worked example of a typical use, with a sample prompt.</p>
+      <p>This part looks at eight real AI tools, two or fewer per category, covering all five categories from the assignment. Each tool is described by its purpose, features, how it works, uses, strengths, and limits, followed by a side-by-side comparison.</p>
       <ul class="selected" aria-label="The eight selected tools">
         <li><a href="#tool-chatgpt">ChatGPT</a></li>
-        <li><a href="#tool-gemini">Google Gemini</a></li>
+        <li><a href="#tool-claude">Claude</a></li>
         <li><a href="#tool-copilot">GitHub Copilot</a></li>
         <li><a href="#tool-antigravity">Google Antigravity</a></li>
         <li><a href="#tool-midjourney">Midjourney</a></li>
@@ -1364,7 +1364,6 @@
         <li><a href="#tool-notebooklm">NotebookLM</a></li>
         <li><a href="#tool-gamma">Gamma</a></li>
       </ul>
-      <p class="notice">AI products change fast. The descriptions below were checked in December 2026 against company announcements and news coverage. Plans, limits, and prices change often, so confirm details on each tool's official site before relying on them.</p>
     </header>
 
     <!-- ========== 3.1 CHATBOTS ========== -->
@@ -1406,37 +1405,35 @@
         </div>
       </article>
 
-      <article class="toolcard" id="tool-gemini" aria-labelledby="n-gemini">
-        <header><h3 id="n-gemini">Google Gemini</h3><p class="by">Made by Google <span class="badge">Chatbot / LLM</span></p></header>
+      <article class="toolcard" id="tool-claude" aria-labelledby="n-claude">
+        <header><h3 id="n-claude">Claude</h3><p class="by">Made by Anthropic <span class="badge">Chatbot / LLM</span></p></header>
         <div class="tgrid">
-          <div><h4>Main purpose</h4><p>Google's AI assistant, designed to work across text, images, audio, and video and to connect with the Google services you already use.</p></div>
-          <div><h4>How it works</h4><p>It is powered by Google's Gemini family of models, which were built to handle several kinds of data (text, images, audio, video) in one model rather than separate ones. It can pull in results from Google Search, and with your permission it can connect to apps such as Gmail, Calendar, and Maps to act on your information.</p></div>
+          <div><h4>Main purpose</h4><p>An AI assistant for writing, analysis, coding, and working with long documents, available in a chat app and on the web.</p></div>
+          <div><h4>How it works</h4><p>Claude is a large language model trained on large amounts of text and then refined with human feedback and a set of written principles so that it is helpful and honest. For each reply it predicts text one token at a time, and depending on the plan and settings it can also use tools such as web search, file analysis, and code.</p></div>
         </div>
         <h4>Major features</h4>
         <ul>
-          <li>Multimodal chat: ask questions about photos, documents, and more.</li>
-          <li>Deep Research for longer, multi-source reports.</li>
-          <li>Voice conversations and connections to Google apps.</li>
-          <li>Desktop apps for Windows and macOS.</li>
-          <li>Agent-style features announced in 2026, with availability varying by plan and region.</li>
+          <li>Conversations that can include long documents, files, and images.</li>
+          <li>Artifacts: documents, code, and small web apps that appear in a panel beside the chat.</li>
+          <li>Coding help, including Claude Code, a command-line tool where Claude edits and tests code in a project.</li>
+          <li>Web search and connections to other apps on supported plans.</li>
+          <li>Free and paid plans with different usage limits.</li>
         </ul>
         <h4>Practical applications</h4>
         <ul>
-          <li>Turning a photo of handwritten notes into a study guide.</li>
-          <li>Researching a topic and getting a structured report.</li>
-          <li>Planning schedules and events using your calendar and email.</li>
-          <li>Summarizing long documents or videos.</li>
+          <li>Writing and editing reports, essays, and emails.</li>
+          <li>Explaining code and building small web projects.</li>
+          <li>Summarizing and comparing long documents.</li>
+          <li>Interpreting tables and data in plain language.</li>
         </ul>
         <div class="proscons">
-          <div class="pros"><h4>Advantages</h4><ul><li>Strong multimodal abilities.</li><li>Tight integration with Google Workspace and Android.</li><li>Free tier available.</li></ul></div>
-          <div class="cons"><h4>Limitations</h4><ul><li>The most advanced features are tied to paid Google AI plans.</li><li>Connecting it to your accounts means deciding what data to share.</li><li>Like any LLM, it can make mistakes.</li></ul></div>
+          <div class="pros"><h4>Advantages</h4><ul><li>Handles long documents and detailed instructions well.</li><li>Produces working code and complete documents in one place.</li><li>Explains its reasoning in clear language.</li></ul></div>
+          <div class="cons"><h4>Limitations</h4><ul><li>Can still state wrong information with confidence.</li><li>Does not generate photographic images, although it can draw with code such as SVG.</li><li>Usage limits apply, especially on the free plan.</li></ul></div>
         </div>
         <div class="usecase">
-          <h4>Example of how it can be used</h4>
-          <p><b>Scenario:</b> A student photographs handwritten class notes and wants a study guide.</p>
-          <p><b>Example prompt:</b> <i>"Turn the attached photo of my notes into a one-page study guide with a short summary and three key terms."</i></p>
-          <p><b>What to expect:</b> Typed, organized notes with headings, definitions of the key terms, and a short summary.</p>
-          <p><b>What to check:</b> Compare the result with the original photo, because messy handwriting can be misread.</p>
+          <h4>How I used it</h4>
+          <p>I used Claude to help build this whole website. I described each part of the assignment, and Claude wrote the HTML, CSS, and JavaScript for the pages, the interactive quiz, the data analysis charts, and the code behind the chatbot. I also asked it to draw the five images in Part 4 as SVG graphics and to interpret the student performance data in Application 3.</p>
+          <p>What worked well was how quickly it produced working code, and I could ask for changes, such as a simpler layout, and get them right away. What I had to watch was that its first drafts were not always right, for example a drawing where the robot arms pointed the wrong way, so every result needed to be tested and checked before I used it.</p>
         </div>
       </article>
     </section>
@@ -1445,7 +1442,6 @@
     <section class="concept" id="tools-code" aria-labelledby="h-code">
       <h2 id="h-code">3.2 AI Programming Assistants</h2>
       <p class="definition">AI programming assistants help write, explain, fix, and test code, from suggesting the next line to carrying out whole tasks across a project.</p>
-      <p class="notice">Cursor, one of the examples in the assignment, was renamed Grok Build on November 30, 2026, after SpaceX acquired it. I chose GitHub Copilot and Google Antigravity instead.</p>
 
       <article class="toolcard" id="tool-copilot" aria-labelledby="n-copilot">
         <header><h3 id="n-copilot">GitHub Copilot</h3><p class="by">Made by GitHub (Microsoft) <span class="badge">Programming assistant</span></p></header>
@@ -1683,7 +1679,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">ChatGPT</th><td>Chatbot / LLM</td><td>OpenAI</td><td>Text, voice, images, files</td><td>Text, images, files, actions</td><td>All-round assistant</td><td>Free and paid plans</td><td>Can be confidently wrong</td></tr>
-            <tr><th scope="row">Google Gemini</th><td>Chatbot / LLM</td><td>Google</td><td>Text, images, audio, video, files</td><td>Text, images, reports</td><td>Multimodal tasks and Google apps</td><td>Free and paid Google AI plans</td><td>Top features need paid plans</td></tr>
+            <tr><th scope="row">Claude</th><td>Chatbot / LLM</td><td>Anthropic</td><td>Text, files, images</td><td>Text, code, documents, small web apps</td><td>Writing, coding, and long documents</td><td>Free and paid plans</td><td>Can be confidently wrong</td></tr>
             <tr><th scope="row">GitHub Copilot</th><td>Programming</td><td>GitHub (Microsoft)</td><td>Code, project context, prompts</td><td>Code, edits, pull requests</td><td>Everyday coding inside an editor</td><td>Plans with usage allowances</td><td>Output needs careful review</td></tr>
             <tr><th scope="row">Google Antigravity</th><td>Programming</td><td>Google</td><td>Task descriptions</td><td>Code changes plus Artifacts (plans, screenshots)</td><td>Delegating whole tasks to agents</td><td>Free for individuals at launch; check current plans</td><td>New and fast-changing</td></tr>
             <tr><th scope="row">Midjourney</th><td>Image</td><td>Midjourney, Inc.</td><td>Text prompts, reference images</td><td>Images, short clips</td><td>Artistic, polished visuals</td><td>Paid subscription</td><td>Weaker at exact text and layouts</td></tr>
@@ -1693,7 +1689,6 @@
           </tbody>
         </table>
       </div>
-      <p class="caption">Cost models describe the general structure only. Confirm current limits and prices on each tool's official site.</p>
 
       <h3>How to choose</h3>
       <p>No single tool is best. A common pattern is to combine them: a chatbot to plan and draft, NotebookLM to study from sources, Gamma to build slides, and an image or video tool for visuals. Developers often pair a coding assistant with their own review and testing.</p>
@@ -1704,7 +1699,7 @@
         <select id="pickTask">
           <option value="">Choose a task</option>
           <option value="ask">Ask questions or draft writing</option>
-          <option value="google">Work with my Gmail, Calendar, or photos</option>
+          <option value="docs">Write or analyze long documents</option>
           <option value="code">Get help writing code in my editor</option>
           <option value="agent">Hand a whole coding task to an AI agent</option>
           <option value="image">Create an artistic image</option>
@@ -1743,7 +1738,6 @@
           <button type="submit" id="chatSend">Send</button>
         </form>
       </div>
-      <p class="caption">Press Enter to send and Shift+Enter for a new line. Try a follow-up such as "can you give an example?" or "explain that more simply".</p>
 
       <h3>Features</h3>
       <ul class="checklist">
@@ -1785,7 +1779,6 @@
         <li><b>Safety:</b> the key lives only as an encrypted setting on the proxy, which also limits message size and which websites may use it.</li>
         <li><b>Basic mode:</b> if the proxy is not connected or is unreachable, the page falls back to a small built-in knowledge base. This is not a real AI model, so it is limited, and the chat badge says so.</li>
       </ul>
-      <p class="notice">Setup for the proxy (about 10 minutes, free) is in the <code>chatbot-proxy</code> folder of this project.</p>
     </section>
 
     <!-- ========== APPLICATION 2: IMAGES ========== -->
@@ -1794,12 +1787,12 @@
       <p class="definition">This application uses an AI tool to create five images on the theme of intelligent machines, and records the exact prompt behind each one.</p>
 
       <h3>The tool</h3>
-      <p><b>Tool used:</b> Claude, an AI assistant made by Anthropic.</p>
-      <p><b>Description:</b> Claude is a language model that is used through a chat app and website. It does not make pictures the way diffusion tools such as Midjourney do. Instead it writes SVG, a text-based vector graphics format that a browser draws as an image. For each picture below, the prompt was given to the AI, the AI wrote the SVG code, and the file was saved and displayed on this page.</p>
-      <p><b>How this differs from a diffusion generator:</b> Diffusion models (Part 2) start from random noise and refine it into a picture, which suits photographs and painterly scenes. Writing SVG produces clean, flat, scalable illustrations built from shapes. It cannot reach photographic realism, and fine detail has to be described shape by shape. That is why each prompt below asks for a flat vector illustration.</p>
+      <p><b>Tool used:</b> Claude, an AI assistant made by Anthropic</p>
+      <p><b>Description:</b> I used Claude through its chat app. Claude is a language model, so it does not make pictures the way diffusion tools such as Midjourney do. Instead I gave it each prompt and it wrote SVG, a text-based vector graphics format that a browser draws as an image. I saved each result as a file and displayed it on this page.</p>
+      <p><b>How this differs from a diffusion generator:</b> Diffusion models (Part 2) start from random noise and refine it into a picture, which suits photographs and painterly scenes. Writing SVG produces clean, flat, scalable illustrations built from shapes. It cannot reach photographic realism, and fine detail has to be described shape by shape. That is why I asked for a flat vector illustration in each prompt below.</p>
 
       <h3>The five images</h3>
-      <p>Each card shows the image, the exact prompt given to the AI, and a note on how well the result matched the prompt.</p>
+      <p>Each card shows the image, the exact prompt I gave the AI, and a note on how well the result matched it.</p>
 
       <div class="gallery">
         <figure class="shot">
@@ -1808,7 +1801,7 @@
             <h4>1. Intelligent robot</h4>
             <div class="pbox"><b>Prompt</b><span class="ptext">A friendly humanoid robot with glowing eyes reading a book in a sunlit library, warm soft light, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>How it turned out:</b> Everything named in the prompt appears: a humanoid robot with glowing cyan eyes, an open book, a library with full bookshelves, and a window with a beam of warm light. Because the style was flat vector illustration, the lighting is simplified into a translucent yellow beam instead of realistic shading.</p>
+            <p><b>How it turned out:</b> Everything I asked for appears: a humanoid robot with glowing cyan eyes, an open book, a library full of books, and a window with a beam of warm light. Because I asked for a flat vector style, the lighting is simplified into a translucent yellow beam instead of realistic shading.</p>
           </div>
         </figure>
         <figure class="shot">
@@ -1817,7 +1810,7 @@
             <h4>2. Smart factory</h4>
             <div class="pbox"><b>Prompt</b><span class="ptext">A clean, modern smart factory floor with two robotic arms working on a car on a conveyor, glowing blue data screens, workers holding tablets, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>How it turned out:</b> The robot arms, the car, the data screens, and two workers with tablets all appear. The charts on the screens are symbolic rather than real data, and a flat drawing cannot show anything specific to an electric car, so the car is a generic red sedan.</p>
+            <p><b>How it turned out:</b> The robot arms, the car, the data screens, and two workers with tablets all appear. The charts on the screens are symbolic rather than real data, and since a flat drawing can't show anything specific to an electric car, the car is a generic red sedan.</p>
           </div>
         </figure>
         <figure class="shot">
@@ -1826,7 +1819,7 @@
             <h4>3. Autonomous vehicle</h4>
             <div class="pbox"><b>Prompt</b><span class="ptext">A sleek self-driving car on a rainy city street at dusk, cyan sensor beams sweeping the road ahead, glowing tail lights, wet reflections, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>How it turned out:</b> Rain streaks, a dusk sky, lit skyscrapers, glowing tail lights, and a roof sensor with dashed beams express the self-driving idea. The beams are an artistic symbol, not a technical diagram of how lidar really works, and the car is simple compared with a photograph.</p>
+            <p><b>How it turned out:</b> The rain, dusk sky, lit skyscrapers, glowing tail lights, and a roof sensor with dashed beams all help show the self-driving idea. The beams are an artistic symbol, not a technical diagram of how lidar really works, and the car is simple compared with a photograph.</p>
           </div>
         </figure>
         <figure class="shot">
@@ -1835,7 +1828,7 @@
             <h4>4. Human-robot collaboration</h4>
             <div class="pbox"><b>Prompt</b><span class="ptext">An engineer wearing safety glasses and a robot arm working side by side at a workbench, the engineer pointing at a circuit board while the robot holds it steady, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>How it turned out:</b> The story in the prompt is clear: the engineer points while the robot arm holds the board steady. A dashed line with a check mark was added to suggest the two are working together. Hands and grippers are simplified, which is typical at this level of detail.</p>
+            <p><b>How it turned out:</b> The story I asked for comes through: the engineer points while the robot arm holds the board steady. The dashed line with a check mark suggests the two are working together. The hands and grippers are simplified, which is typical at this level of detail.</p>
           </div>
         </figure>
         <figure class="shot">
@@ -1844,7 +1837,7 @@
             <h4>5. Future smart city</h4>
             <div class="pbox"><b>Prompt</b><span class="ptext">A future smart city at sunrise with green rooftops, solar panels, an elevated train, delivery drones, and connected streetlights, flat vector illustration</span></div>
             <button type="button" class="copybtn">Copy prompt</button>
-            <p><b>How it turned out:</b> Every element in the prompt appears: green roofs, solar panels, an elevated train, drones carrying parcels, and streetlights with signal arcs. The sunrise is shown as a warm sky and a low sun, and the many windows show how vector art builds up complexity from repeated shapes.</p>
+            <p><b>How it turned out:</b> Every element I listed appears: green roofs, solar panels, an elevated train, drones carrying parcels, and streetlights with signal arcs. The sunrise is shown with a warm sky and a low sun, and the many windows show how vector art builds up complexity from repeated shapes.</p>
           </div>
         </figure>
       </div>
@@ -1880,8 +1873,8 @@
         <button type="button" class="copybtn" id="copyBuilt" style="margin-top:.6rem">Copy prompt</button>
       </div>
 
-      <h3>Prompt experiment: short versus detailed</h3>
-      <p>The same subject was drawn twice, once from a very short prompt and once from a detailed one, to compare.</p>
+      <h3>My prompt experiment: short versus detailed</h3>
+      <p>I asked for the same subject twice, once with a very short prompt and once with a detailed one, to compare the results.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Version</th><th scope="col">Prompt</th><th scope="col">Result</th></tr></thead>
@@ -1891,7 +1884,7 @@
           </tbody>
         </table>
       </div>
-      <p><b>What this shows:</b> adding detail changed almost everything except the subject. Setting, action, lighting, and mood words each produced something visible in the picture, while the short prompt left all of those choices to the AI. Details worth including are the ones you want to see, because anything left out is filled in with a generic default.</p>
+      <p><b>What I learned:</b> adding detail changed almost everything except the subject. The setting, action, lighting, and mood words each produced something I could see in the picture, while the short prompt left all of those choices to the AI. I learned to include the details I want to see, because anything I leave out gets filled in with a generic default.</p>
 
       <h3>Advantages and limitations of AI image generation</h3>
       <div class="proscons" style="max-width:900px">
@@ -1913,7 +1906,6 @@
             <li><b>Environmental cost:</b> large models use significant computing power.</li>
           </ul></div>
       </div>
-      <p class="caption">The five images in this section were created by an AI (Claude) from the prompts shown, as SVG vector graphics. The diagrams elsewhere on this page are hand-coded illustrations.</p>
     </section>
 
     <!-- ========== APPLICATION 3: DATA ANALYSIS ========== -->
@@ -1994,8 +1986,8 @@
       </div>
       <div class="aiout" id="aiOut" aria-live="polite"><p><i>The AI's interpretation will appear here. If it does not connect, copy the prompt into ChatGPT, Gemini, Claude, or another AI tool instead.</i></p></div>
 
-      <h4>AI interpretation session</h4>
-      <p><b>AI tool used:</b> Claude (Anthropic), given the exact prompt shown above.</p>
+      <h4>My AI interpretation session</h4>
+      <p><b>AI tool used:</b> Claude (Anthropic). I gave it the exact prompt shown above.</p>
       <p><b>The AI's response:</b></p>
       <div class="aiout">
         <p><b>Main patterns</b></p>
@@ -2690,7 +2682,6 @@
     <section class="concept" id="ai-quiz" aria-labelledby="h-quiz">
       <h2 id="h-quiz">Test Your AI Knowledge</h2>
       <div class="quiz" id="quizBody" aria-live="off"></div>
-      <p class="caption">Questions and answer choices appear in a new random order every time you start or restart the quiz.</p>
     </section>
 </div>
 
@@ -2706,7 +2697,6 @@
         <li><a href="#vid-agents">AI agents</a></li>
         <li><a href="#vid-industry">AI in industry</a></li>
       </ul>
-      <p class="notice">All videos belong to their creators and are embedded from YouTube using its standard player. If a video does not play, use the "Watch on YouTube" link under it.</p>
     </header>
 
     <!-- ===== Topic 1 ===== -->
@@ -3139,8 +3129,8 @@
 (function () {
   "use strict";
   var picks = {
-    ask:    [["ChatGPT", "A flexible all-round assistant for questions, writing, and analysis."], ["Google Gemini", "A strong alternative, especially if you work with images or Google apps."]],
-    google: [["Google Gemini", "It can connect, with your permission, to Gmail, Calendar, and other Google services."]],
+    ask:    [["ChatGPT", "A flexible all-round assistant for questions, writing, and analysis."], ["Claude", "Strong at writing, long documents, and code."]],
+    docs:   [["Claude", "Handles long documents and detailed instructions, and can turn them into reports, code, or small web pages."], ["ChatGPT", "A flexible alternative with web search and file analysis."]],
     code:   [["GitHub Copilot", "Suggests and edits code directly inside your editor and on GitHub."]],
     agent:  [["Google Antigravity", "Built so that agents plan, build, and test a task while you review their Artifacts."], ["GitHub Copilot", "Its coding agent can take an issue and open a pull request."]],
     image:  [["Midjourney", "Known for polished, artistic results from a text prompt."], ["ChatGPT", "Can also generate images inside a chat, which is handy for quick drafts."]],
@@ -3249,7 +3239,7 @@
   var lastTopic = null;
 
   var WELCOME = "Hi, I'm AI Buddy! I can explain AI, machine learning, deep learning, generative AI, and more, or we can just chat. What would you like to talk about?";
-  var NOTE_BASIC = "Basic mode: no AI service is connected, so replies come from a small built-in knowledge base rather than a real AI model. Connect the proxy (see the chatbot-proxy folder) for full conversations.";
+  var NOTE_BASIC = "Basic mode: replies come from a small built-in knowledge base rather than a full AI model.";
 
   function startChat() {
     log.textContent = ""; history = []; lastTopic = null;
@@ -3290,7 +3280,7 @@
     if (CHAT_API_URL) {
       work = askAI().then(function (reply) { setMode("ai"); return reply; }, function (err) {
         if (window.console) console.warn("AI service error:", err && err.message);
-        setMode("basic", "The AI service did not respond, so this reply came from basic mode. Check the proxy setup or try again.");
+        setMode("basic", "The AI service did not respond, so this reply came from basic mode. Please try again.");
         return localReply(text);
       });
     } else {
