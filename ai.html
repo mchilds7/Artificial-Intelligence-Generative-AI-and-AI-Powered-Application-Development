@@ -640,6 +640,11 @@
   .usecase h4 { color: var(--cobalt-dark); }
   .usecase p { margin: 0 0 .4rem; font-size: 1rem; }
 
+  .vframe.vfail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; text-align: center; padding: 1.2rem; color: #fff; background: #0f1c36 center / cover no-repeat; }
+  .vframe.vfail p { margin: 0; color: #fff; font: 700 1.1rem var(--head); max-width: 32ch; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+  .vframe.vfail a, .vframe .vnojs { display: inline-block; background: #fff; color: #0f1c36; font: 700 1rem var(--head); padding: .55rem 1.2rem; border-radius: 8px; text-decoration: none; }
+  .vframe .vnojs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
 </style>
 </head>
 
@@ -2711,7 +2716,7 @@
           <li>Length: about 11 minutes</li>
         </ul>
         <p><b>Description:</b> The first episode of the Crash Course AI series explains what AI can and cannot do, shows how a computer can be taught to recognize a photo, and traces how the field got to where it is today.</p>
-        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/a0_lo_GDcFw" title="What Is Artificial Intelligence? Crash Course AI #1 (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vframe"><iframe id="yt-a0_lo_GDcFw" data-vid="a0_lo_GDcFw" src="https://www.youtube.com/embed/a0_lo_GDcFw?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="What Is Artificial Intelligence? Crash Course AI #1 (YouTube video)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><a class="vnojs" href="https://www.youtube.com/watch?v=a0_lo_GDcFw" target="_blank" rel="noopener">Watch this video on YouTube</a></noscript></div>
         <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=a0_lo_GDcFw" target="_blank" rel="noopener">Watch on YouTube</a> (Crash Course)</p>
         <div class="learned">
           <h4>What I Learned</h4>
@@ -2736,7 +2741,7 @@
           <li>Length: about 19 minutes</li>
         </ul>
         <p><b>Description:</b> A visual, animated introduction to neural networks that builds up the idea step by step, using the example of recognizing handwritten digits.</p>
-        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/aircAruvnKk" title="But what is a neural network? Chapter 1, Deep learning by 3Blue1Brown (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vframe"><iframe id="yt-aircAruvnKk" data-vid="aircAruvnKk" src="https://www.youtube.com/embed/aircAruvnKk?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="But what is a neural network? Chapter 1, Deep learning by 3Blue1Brown (YouTube video)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><a class="vnojs" href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener">Watch this video on YouTube</a></noscript></div>
         <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener">Watch on YouTube</a> (3Blue1Brown)</p>
         <div class="learned">
           <h4>What I Learned</h4>
@@ -2761,7 +2766,7 @@
           <li>Length: about 1 hour</li>
         </ul>
         <p><b>Description:</b> A general-audience introduction to large language models, the technology behind systems like ChatGPT. It covers what an LLM is, how it is trained, where the field is heading, and the security challenges that come with it.</p>
-        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/zjkBMFhNj_g" title="[1hr Talk] Intro to Large Language Models by Andrej Karpathy (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vframe"><iframe id="yt-zjkBMFhNj_g" data-vid="zjkBMFhNj_g" src="https://www.youtube.com/embed/zjkBMFhNj_g?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="[1hr Talk] Intro to Large Language Models by Andrej Karpathy (YouTube video)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><a class="vnojs" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Watch this video on YouTube</a></noscript></div>
         <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Watch on YouTube</a> (Andrej Karpathy)</p>
         <div class="learned">
           <h4>What I Learned</h4>
@@ -2785,7 +2790,7 @@
           <li>Published: April 2025</li>
         </ul>
         <p><b>Description:</b> IBM's Martin Keen explains the five main types of AI agents, how each one makes decisions, and how adaptable each is, with real-world applications.</p>
-        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/fXizBc03D7E" title="5 Types of AI Agents: Autonomous Functions and Real-World Applications by IBM Technology (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vframe"><iframe id="yt-fXizBc03D7E" data-vid="fXizBc03D7E" src="https://www.youtube.com/embed/fXizBc03D7E?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="5 Types of AI Agents: Autonomous Functions and Real-World Applications by IBM Technology (YouTube video)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><a class="vnojs" href="https://www.youtube.com/watch?v=fXizBc03D7E" target="_blank" rel="noopener">Watch this video on YouTube</a></noscript></div>
         <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=fXizBc03D7E" target="_blank" rel="noopener">Watch on YouTube</a> (IBM Technology)</p>
         <div class="learned">
           <h4>What I Learned</h4>
@@ -2810,7 +2815,7 @@
           <li>Length: over 1 hour, including audience questions</li>
         </ul>
         <p><b>Description:</b> A Stanford talk in which AI pioneer Andrew Ng explains why he expects AI to transform almost every industry, the way electricity did about a century ago, and how businesses can work with the technology. It is from 2017, so it predates today's generative AI, but its ideas about industry still hold up.</p>
-        <div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/21EiKfQYZXc" title="Andrew Ng: Artificial Intelligence is the New Electricity, Stanford Graduate School of Business (YouTube video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vframe"><iframe id="yt-21EiKfQYZXc" data-vid="21EiKfQYZXc" src="https://www.youtube.com/embed/21EiKfQYZXc?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="Andrew Ng: Artificial Intelligence is the New Electricity, Stanford Graduate School of Business (YouTube video)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><noscript><a class="vnojs" href="https://www.youtube.com/watch?v=21EiKfQYZXc" target="_blank" rel="noopener">Watch this video on YouTube</a></noscript></div>
         <p class="vlink">Source: <a href="https://www.youtube.com/watch?v=21EiKfQYZXc" target="_blank" rel="noopener">Watch on YouTube</a> (Stanford Graduate School of Business)</p>
         <div class="learned">
           <h4>What I Learned</h4>
@@ -4154,6 +4159,41 @@
     img.addEventListener("error", next);
     next();
   });
+})();
+</script>
+<script>
+/* Part 9: make the embedded videos reliable. If YouTube refuses to play a video inside the page,
+   show a "Watch on YouTube" card instead of a broken player. */
+(function () {
+  "use strict";
+  var frames = Array.prototype.slice.call(document.querySelectorAll(".vframe iframe[data-vid]"));
+  if (!frames.length) return;
+  var web = /^https?:$/.test(location.protocol);
+
+  // tell the player which site it is embedded on (improves compatibility)
+  if (web) frames.forEach(function (f) {
+    var u = f.getAttribute("src"); if (u.indexOf("origin=") === -1) f.setAttribute("src", u + "&origin=" + encodeURIComponent(location.origin));
+  });
+
+  function fallback(f) {
+    var box = f.parentNode, id = f.getAttribute("data-vid");
+    if (box.classList.contains("vfail")) return;
+    box.textContent = "";
+    box.classList.add("vfail");
+    box.style.backgroundImage = "linear-gradient(rgba(15,28,54,.55),rgba(15,28,54,.75)), url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)";
+    var p = document.createElement("p"); p.textContent = "This video can't be played inside the page.";
+    var a = document.createElement("a"); a.href = "https://www.youtube.com/watch?v=" + id; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Watch on YouTube";
+    box.appendChild(p); box.appendChild(a);
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    frames.forEach(function (f) {
+      try { new YT.Player(f.id, { events: { onError: function () { fallback(f); } } }); } catch (e) {}
+    });
+  };
+  var tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; tag.async = true;
+  tag.onerror = function () {};
+  document.head.appendChild(tag);
 })();
 </script>
 </body>
