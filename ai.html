@@ -645,11 +645,122 @@
   .vframe.vfail a, .vframe .vnojs { display: inline-block; background: #fff; color: #0f1c36; font: 700 1rem var(--head); padding: .55rem 1.2rem; border-radius: 8px; text-decoration: none; }
   .vframe .vnojs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
+  /* =========================================================
+     TOP NAVIGATION BAR + sidebar becomes "in this part"
+     ========================================================= */
+  html { scroll-padding-top: 5.5rem; }
+  .topbar { position: sticky; top: 0; z-index: 60; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(15, 28, 54, .08); }
+  .topin { max-width: 1200px; margin: 0 auto; padding: .55rem 1.25rem; display: flex; align-items: center; gap: 1.2rem; }
+  .tbrand { display: flex; align-items: center; gap: .6rem; font: 800 1.1rem var(--head); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .topnav { margin-left: auto; }
+  .topnav ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+  .topnav a { display: block; padding: .45rem .7rem; border-radius: 8px; font: 600 .92rem var(--head); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .topnav a:hover { background: var(--sky); }
+  .topnav a[aria-current="page"] { background: var(--cobalt); color: #fff; }
+  .tmenu { display: none; margin-left: auto; font: 700 .95rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 8px; padding: .45rem .9rem; cursor: pointer; }
+  @media (max-width: 1100px) {
+    .tmenu { display: block; }
+    .topnav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px rgba(15, 28, 54, .12); display: none; margin: 0; }
+    .topnav.open { display: block; }
+    .topnav ul { flex-direction: column; padding: .5rem 1rem 1rem; max-width: 1200px; margin: 0 auto; }
+    .topnav a { padding: .7rem .8rem; font-size: 1rem; }
+  }
+  .side .brand { display: none; }
+  .side .parts > li { display: none; }
+  .side .parts > li.open { display: block; }
+  .side .parts > li.open > a { pointer-events: none; background: none; box-shadow: none; padding: 0 0 .5rem; margin: 0; font: 800 .78rem var(--head); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .side .parts > li.open > a .n { display: none; }
+  .side .parts > li.open > a::before { content: "In this part: "; font-weight: 600; }
+  .side .parts { margin-top: 0; }
+  @media (min-width: 960px) { .side { top: 72px; max-height: calc(100vh - 72px); padding-top: 2.2rem; } }
+  @media (max-width: 959px) { .side { display: none !important; } }
+  body[data-view="home"] .shell { grid-template-columns: 1fr; }
+  body[data-view="home"] .side { display: none; }
+  body[data-view="home"] main { max-width: 1000px; }
+  .jump { display: none; margin: .5rem 0 1rem; }
+  .jump label { display: block; font: 700 .9rem var(--head); margin-bottom: .25rem; }
+  .jump select { width: 100%; font: inherit; font-size: 1rem; padding: .55rem .7rem; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  @media (max-width: 959px) { .jump { display: block; } }
+
+  /* =========================================================
+     AI-assisted teaching video player
+     ========================================================= */
+  .tv { max-width: 860px; background: #0b1530; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(15, 28, 54, .25); margin: 1.25rem 0; }
+  .tvstage { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0f1c36, #1a3a72); }
+  .tvstage .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s; }
+  .tvstage .scene.on { opacity: 1; visibility: visible; }
+  .tvstage .scene svg { width: 100%; height: 100%; display: block; }
+  .tvstage svg text { font-family: var(--head); fill: #fff; }
+  .tvstage svg .mono { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+  .tvbig { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 800 1.3rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 999px; padding: .9rem 2rem; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+  .tvbig:hover { background: #3a66ee; }
+  .tvbig[hidden] { display: none; }
+  .tvcap { background: #07102a; color: #fff; padding: .8rem 1.1rem; min-height: 5.2rem; font-size: 1.02rem; line-height: 1.55; }
+  .tvcap.off { color: transparent; user-select: none; }
+  .tvprog { height: 5px; background: #1b2b4d; }
+  .tvprog i { display: block; height: 100%; width: 0; background: #5ee6ff; transition: width .4s; }
+  .tvctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .7rem 1rem; background: #0f1c36; }
+  .tvctl button { font: 700 .92rem var(--head); background: #22345c; color: #fff; border: 0; border-radius: 8px; padding: .5rem .95rem; cursor: pointer; }
+  .tvctl button:hover:not(:disabled) { background: #2f4a82; }
+  .tvctl button.main { background: var(--cobalt); min-width: 5.5rem; }
+  .tvctl button:disabled { opacity: .45; cursor: not-allowed; }
+  .tvcount { margin-left: auto; color: #c9d4ea; font: 600 .88rem var(--head); }
+  .tvdots { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .9rem; background: #0f1c36; }
+  .tvdots button { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid #5f80c6; background: transparent; color: #dce7fb; font: 700 .82rem var(--head); cursor: pointer; }
+  .tvdots button.on { background: #5ee6ff; border-color: #5ee6ff; color: #0f1c36; }
+  .tvdots button.past { background: #2f4a82; }
+  .transcript { max-width: 860px; margin: 1rem 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1rem; }
+  .transcript summary { cursor: pointer; font: 700 1rem var(--head); }
+  .transcript ol { margin: .6rem 0 .2rem; padding-left: 1.3rem; }
+  .transcript li { margin-bottom: .5rem; font-size: 1rem; }
+  /* scene animations (play when a scene becomes active) */
+  .tv .a { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .tv .scene.on .up { animation: tvUp .7s var(--d, 0s) both; }
+  .tv .scene.on .pop { animation: tvPop .6s var(--d, 0s) both; }
+  .tv .scene.on .slide { animation: tvSlide .8s var(--d, 0s) both; }
+  .tv .scene.on .growR { transform-origin: left center; animation: tvGrow .9s var(--d, 0s) both; }
+  .tv .scene.on .growL { transform-origin: right center; animation: tvGrow .9s var(--d, 0s) both; }
+  .tv .scene.on .draw { stroke-dasharray: 700; stroke-dashoffset: 700; opacity: 1; animation: tvDraw 2.6s var(--d, 0s) forwards; }
+  .tv .scene.on .pulse { animation: tvPulse 1.6s var(--d, 0s) infinite; opacity: .4; }
+  .tv .scene.on .spin { opacity: 1; transform-origin: 200px 250px; transform-box: view-box; animation: tvSpin 9s linear infinite; }
+  @keyframes tvUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes tvPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+  @keyframes tvSlide { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: none; } }
+  @keyframes tvGrow { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+  @keyframes tvDraw { to { stroke-dashoffset: 0; } }
+  @keyframes tvPulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+  @keyframes tvSpin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tv .a, .tv .scene.on .a { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+    .tvprog i { transition: none; }
+  }
+
 </style>
 </head>
 
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topin">
+    <a class="tbrand" href="#home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1c36"/><rect x="8" y="8" width="48" height="48" rx="9" fill="#dce7fb"/><rect x="15" y="15" width="34" height="34" rx="7" fill="#98b2ea"/><rect x="22" y="22" width="20" height="20" rx="5" fill="#5f80c6"/><rect x="28" y="28" width="8" height="8" rx="3" fill="#fff"/></svg><span>AI Learning Website</span></a>
+    <button type="button" class="tmenu" id="tmenu" aria-expanded="false" aria-controls="topnav">Menu</button>
+    <nav class="topnav" id="topnav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Overview</a></li>
+        <li><a href="#part-1">Basics</a></li>
+        <li><a href="#part-2">Technologies</a></li>
+        <li><a href="#part-3">Tools</a></li>
+        <li><a href="#part-4">Applications</a></li>
+        <li><a href="#part-5">Agents</a></li>
+        <li><a href="#part-6">Industries</a></li>
+        <li><a href="#part-7">Ethics</a></li>
+        <li><a href="#part-8">Quiz</a></li>
+        <li><a href="#part-9">Videos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
 <div class="shell">
 
@@ -683,7 +794,7 @@
         <ul class="sub"><li><a href="#ai-quiz">AI learning quiz</a></li></ul>
       </li>
       <li data-part="9" data-title="Video Center"><a href="#part-9"><span class="n">9</span>Video Center</a>
-        <ul class="sub"><li><a href="#vid-intro">Introduction to AI</a></li><li><a href="#vid-ml">ML and deep learning</a></li><li><a href="#vid-llm">Generative AI and LLMs</a></li><li><a href="#vid-agents">AI agents</a></li><li><a href="#vid-industry">AI in industry</a></li></ul>
+        <ul class="sub"><li><a href="#vid-teaching">AI-assisted teaching video</a></li><li><a href="#vid-intro">Introduction to AI</a></li><li><a href="#vid-ml">ML and deep learning</a></li><li><a href="#vid-llm">Generative AI and LLMs</a></li><li><a href="#vid-agents">AI agents</a></li><li><a href="#vid-industry">AI in industry</a></li></ul>
       </li>
     </ol>
   </nav>
@@ -707,7 +818,7 @@
   <a class="hcard" href="#part-6"><span class="hn">Part 6</span><b>AI in Industry</b><span class="hd">How AI is changing education, healthcare, manufacturing, transportation, finance, business, and logistics.</span></a>
   <a class="hcard" href="#part-7"><span class="hn">Part 7</span><b>Ethics and Responsible AI</b><span class="hd">Privacy, bias, copyright, misinformation, human oversight, and why AI output must be verified.</span></a>
   <a class="hcard" href="#part-8"><span class="hn">Part 8</span><b>Quiz</b><span class="hd">25 questions with instant feedback, explanations, and a score.</span></a>
-  <a class="hcard" href="#part-9"><span class="hn">Part 9</span><b>Video Center</b><span class="hd">Five educational videos, each with notes on what I learned.</span></a>
+  <a class="hcard" href="#part-9"><span class="hn">Part 9</span><b>Video Center</b><span class="hd">An AI-assisted teaching video plus five educational videos, each with notes on what I learned.</span></a>
 </div>
 </div>
 
@@ -1796,7 +1907,7 @@
       <p><b>Description:</b> I used Claude through its chat app. Claude is a language model, so it does not make pictures the way diffusion tools such as Midjourney do. Instead I gave it each prompt and it wrote SVG, a text-based vector graphics format that a browser draws as an image. I saved each result as a file and displayed it on this page.</p>
       <p><b>How this differs from a diffusion generator:</b> Diffusion models (Part 2) start from random noise and refine it into a picture, which suits photographs and painterly scenes. Writing SVG produces clean, flat, scalable illustrations built from shapes. It cannot reach photographic realism, and fine detail has to be described shape by shape. That is why I asked for a flat vector illustration in each prompt below.</p>
 
-      <h3>The five images</h3>
+      <h3>AI-Generated Image Gallery</h3>
       <p>Each card shows the image, the exact prompt I gave the AI, and a note on how well the result matched it.</p>
 
       <div class="gallery">
@@ -2694,8 +2805,9 @@
 <!-- ===================== PART 9 ===================== -->
     <header class="partbanner">
       <h2>Part 9. AI Educational Video Center</h2>
-      <p>Reading is only one way to learn. This video center collects five respected explainers, one for each major theme of this page, organized by topic. Every video is shown with its creator, a short description, and a "What I Learned" section with my key takeaways.</p>
+      <p>Reading is only one way to learn. This video center starts with an AI-assisted teaching video I made about how machines learn, followed by five respected explainers, one for each major theme of this page, organized by topic. Every video is shown with its creator, a short description, and a "What I Learned" section with my key takeaways.</p>
       <ul class="vtopics" aria-label="Video topics">
+        <li><a href="#vid-teaching">AI-assisted teaching video</a></li>
         <li><a href="#vid-intro">Introduction to AI</a></li>
         <li><a href="#vid-ml">Machine learning and deep learning</a></li>
         <li><a href="#vid-llm">Generative AI and LLMs</a></li>
@@ -2703,6 +2815,50 @@
         <li><a href="#vid-industry">AI in industry</a></li>
       </ul>
     </header>
+
+        <!-- ===== AI-assisted teaching video ===== -->
+    <section class="concept" id="vid-teaching" aria-labelledby="h-vt">
+      <h2 id="h-vt">AI-Assisted Teaching Video: How Does a Machine Learn?</h2>
+      <p class="definition">A short animated lesson that teaches how machine learning differs from traditional programming, using spam email as the example. It plays right here on the page with narration and captions.</p>
+
+      <div class="tv" id="tv" role="region" aria-label="AI-assisted teaching video: How does a machine learn?">
+        <div class="tvstage" id="tvStage">
+          <button type="button" class="tvbig" id="tvBig">Play lesson</button>
+        </div>
+        <div class="tvcap" id="tvCap"></div>
+        <div class="tvprog" aria-hidden="true"><i id="tvFill"></i></div>
+        <div class="tvctl">
+          <button type="button" id="tvPrev">Previous</button>
+          <button type="button" id="tvPlay" class="main">Play</button>
+          <button type="button" id="tvNext">Next</button>
+          <button type="button" id="tvVoice" aria-pressed="true">Narration: On</button>
+          <button type="button" id="tvCc" aria-pressed="true">Captions: On</button>
+          <span class="tvcount" id="tvCount"></span>
+        </div>
+        <div class="tvdots" id="tvDots" role="group" aria-label="Choose a scene"></div>
+      </div>
+
+      <div class="minis" style="margin-top:1.25rem">
+        <div class="fig">
+          <h4 style="margin-top:0">How this video was made with AI</h4>
+          <ul class="plain">
+            <li><b>Script and storyboard:</b> I used Claude to plan the eight scenes and write the narration.</li>
+            <li><b>Visuals:</b> Claude helped me code the animated diagrams as SVG and CSS, and the player in JavaScript.</li>
+            <li><b>Narration:</b> read aloud by your browser's built-in text-to-speech voice, so it may sound different on different devices.</li>
+          </ul>
+        </div>
+        <div class="fig">
+          <h4 style="margin-top:0">Key takeaways</h4>
+          <ul class="plain">
+            <li>Traditional programming: a person writes the rules.</li>
+            <li>Machine learning: the computer learns the rules from examples with answers.</li>
+            <li>Learning is a loop of guessing, comparing, and adjusting.</li>
+            <li>Models can be wrong or biased, so results should always be checked.</li>
+          </ul>
+        </div>
+      </div>
+      <details class="transcript"><summary>Show the full transcript</summary><ol id="tvTranscript"></ol></details>
+    </section>
 
     <!-- ===== Topic 1 ===== -->
     <section class="concept" id="vid-intro" aria-labelledby="h-v1">
@@ -4092,6 +4248,17 @@
     nav.appendChild(link(parts[i - 1], "Previous", "prev"));
     if (i < parts.length - 1) nav.appendChild(link(parts[i + 1], "Next", "next"));
     p.appendChild(nav);
+    // "jump to section" menu for small screens
+    var subLinks = items[i].querySelectorAll(".sub a"), banner = p.querySelector(".partbanner");
+    if (subLinks.length && banner) {
+      var wrap = document.createElement("div"); wrap.className = "jump";
+      var lab = document.createElement("label"); lab.textContent = "Jump to a section"; lab.setAttribute("for", "jump" + i);
+      var sel = document.createElement("select"); sel.id = "jump" + i;
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Choose a section"; sel.appendChild(o0);
+      Array.prototype.forEach.call(subLinks, function (a) { var o = document.createElement("option"); o.value = a.getAttribute("href"); o.textContent = a.textContent; sel.appendChild(o); });
+      sel.addEventListener("change", function () { if (sel.value) { location.hash = sel.value; sel.value = ""; } });
+      wrap.appendChild(lab); wrap.appendChild(sel); banner.parentNode.insertBefore(wrap, banner.nextSibling);
+    }
   });
 
   function watch(part) {
@@ -4118,6 +4285,13 @@
       li.firstElementChild.setAttribute("aria-current", on ? "page" : "false");
       if (on && n !== "0") title = li.getAttribute("data-title") + " | ";
     });
+    document.body.setAttribute("data-view", n === "0" ? "home" : "part");
+    Array.prototype.forEach.call(document.querySelectorAll("#topnav a"), function (a) {
+      var on = a.getAttribute("href") === (n === "0" ? "#home" : "#part-" + n);
+      a.setAttribute("aria-current", on ? "page" : "false");
+    });
+    var tn = document.getElementById("topnav"); if (tn) tn.classList.remove("open");
+    var tm = document.getElementById("tmenu"); if (tm) tm.setAttribute("aria-expanded", "false");
     document.title = title + "AI Learning Website";
     watch(part);
   }
@@ -4194,6 +4368,203 @@
   var tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; tag.async = true;
   tag.onerror = function () {};
   document.head.appendChild(tag);
+})();
+</script>
+<script>
+/* mobile menu button for the top navigation bar */
+(function () {
+  var b = document.getElementById("tmenu"), n = document.getElementById("topnav");
+  if (!b || !n) return;
+  b.addEventListener("click", function () { var o = n.classList.toggle("open"); b.setAttribute("aria-expanded", o ? "true" : "false"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+})();
+</script>
+<script>
+/* =====================================================================
+   AI-assisted teaching video: "How does a machine learn?"
+   Eight animated scenes with captions and optional narration
+   (the browser's built-in text-to-speech voice).
+   ===================================================================== */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("tvStage");
+  if (!stage) return;
+
+  /* ---- drawing helpers ---- */
+  function open() { return '<svg viewBox="0 0 800 450" aria-hidden="true" focusable="false">'; }
+  function t(x, y, txt, size, fill, d, o) {
+    o = o || {};
+    return '<text class="a ' + (o.cls || "up") + (o.mono ? " mono" : "") + '" style="--d:' + (d || 0) + 's;fill:' + (fill || "#fff") + '" x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="' + (o.w || 700) + '" text-anchor="' + (o.anchor || "middle") + '">' + txt + '</text>';
+  }
+  function r(x, y, w, h, fill, d, o) {
+    o = o || {};
+    return '<rect class="a ' + (o.cls || "pop") + '" style="--d:' + (d || 0) + 's" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx === undefined ? 14 : o.rx) + '" fill="' + fill + '"' + (o.stroke ? ' stroke="' + o.stroke + '" stroke-width="3"' : "") + "/>";
+  }
+  function arrow(x1, x2, y, d) {
+    return '<path class="a up" style="--d:' + d + 's" d="M' + x1 + " " + y + "H" + (x2 - 6) + "M" + (x2 - 16) + " " + (y - 10) + "L" + x2 + " " + y + "L" + (x2 - 16) + " " + (y + 10) + '" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function box(x, y, w, h, fill, label, sub, d, dark) {
+    var c = dark ? "#0f1c36" : "#fff";
+    return r(x, y, w, h, fill, d) + t(x + w / 2, y + h / 2 - (sub ? 4 : -9), label, 28, c, d + 0.15) + (sub ? t(x + w / 2, y + h / 2 + 24, sub, 16, c, d + 0.25, { w: 600 }) : "");
+  }
+  function envelope(x, y, d) {
+    return '<g class="a slide" style="--d:' + d + 's"><rect x="' + x + '" y="' + y + '" width="96" height="62" rx="8" fill="#dce7fb"/><path d="M' + (x + 4) + " " + (y + 6) + "L" + (x + 48) + " " + (y + 38) + "L" + (x + 92) + " " + (y + 6) + '" stroke="#5f80c6" stroke-width="4" fill="none" stroke-linejoin="round"/></g>';
+  }
+  function tag(x, y, label, fill, d) {
+    return r(x, y, 96, 30, fill, d + 0.3, { rx: 15 }) + t(x + 48, y + 21, label, 16, "#fff", d + 0.4);
+  }
+
+  /* ---- the eight scenes ---- */
+  function s1() {
+    return open() +
+      '<g class="a pop" style="--d:.1s"><rect x="340" y="70" width="120" height="120" rx="26" fill="#dce7fb"/><rect x="360" y="90" width="80" height="80" rx="18" fill="#98b2ea"/><rect x="378" y="108" width="44" height="44" rx="12" fill="#5f80c6"/><rect x="392" y="122" width="16" height="16" rx="6" fill="#fff"/></g>' +
+      t(400, 265, "How does a machine learn?", 46, "#fff", 0.5) + t(400, 315, "A short AI-assisted lesson", 24, "#98b2ea", 0.9) +
+      t(400, 378, "From hand-written rules to learning from examples", 19, "#dce7fb", 1.3, { w: 600 }) + "</svg>";
+  }
+  function s2() {
+    return open() + t(400, 66, "Traditional programming", 36, "#fff", 0.1) +
+      box(60, 140, 190, 100, "#2754d8", "Data", "for example, an email", 0.3) + t(285, 205, "+", 46, "#fff", 0.7) +
+      box(320, 140, 190, 100, "#e8a317", "Rules", "written by a person", 0.9, true) + arrow(522, 572, 190, 1.4) +
+      box(585, 140, 190, 100, "#2e8b57", "Answers", "spam or not spam", 1.7) +
+      r(170, 290, 460, 110, "#0a1226", 2.3, { stroke: "#5ee6ff" }) +
+      t(200, 335, 'if the message contains "free prize":', 21, "#5ee6ff", 2.7, { anchor: "start", mono: true, w: 500 }) +
+      t(236, 376, "mark it as SPAM", 21, "#ff9aa0", 3.2, { anchor: "start", mono: true, w: 500 }) + "</svg>";
+  }
+  function s3() {
+    return open() + t(400, 66, "Machine learning flips it around", 36, "#fff", 0.1) +
+      box(50, 130, 180, 96, "#2754d8", "Data", "many emails", 0.3) + t(256, 192, "+", 46, "#fff", 0.7) +
+      box(284, 130, 180, 96, "#2e8b57", "Answers", "the labels", 0.9) + arrow(478, 528, 178, 1.5) +
+      box(540, 130, 215, 96, "#e8a317", "Rules", "found by the computer", 1.8, true) +
+      t(400, 282, "Examples that already have answers", 20, "#98b2ea", 2.2, { w: 600 }) +
+      envelope(80, 300, 2.5) + envelope(260, 300, 2.8) + envelope(440, 300, 3.1) + envelope(620, 300, 3.4) +
+      tag(80, 378, "Spam", "#e5484d", 2.5) + tag(260, 378, "Not spam", "#2e8b57", 2.8) + tag(440, 378, "Spam", "#e5484d", 3.1) + tag(620, 378, "Not spam", "#2e8b57", 3.4) + "</svg>";
+  }
+  function s4() {
+    var rows = [["free", 280, "R"], ["meeting", 220, "L"], ["prize", 230, "R"], ["homework", 190, "L"], ["winner", 180, "R"], ["tomorrow", 130, "L"]], o = open();
+    o += t(400, 58, "Learning from patterns", 36, "#fff", 0.1) + t(235, 104, "Looks normal", 18, "#7be0a0", 0.3) + t(640, 104, "Looks like spam", 18, "#ff9aa0", 0.3);
+    o += '<rect class="a up" style="--d:.3s" x="428" y="118" width="4" height="310" fill="#5f80c6"/>';
+    rows.forEach(function (w, k) {
+      var y = 128 + k * 50, d = 0.6 + k * 0.5;
+      o += t(150, y + 22, w[0], 22, "#dce7fb", d - 0.1, { anchor: "end", w: 600 });
+      o += w[2] === "R" ? '<rect class="a growR" style="--d:' + d + 's" x="432" y="' + y + '" width="' + w[1] + '" height="32" rx="6" fill="#e5484d"/>' : '<rect class="a growL" style="--d:' + d + 's" x="' + (428 - w[1]) + '" y="' + y + '" width="' + w[1] + '" height="32" rx="6" fill="#2e8b57"/>';
+    });
+    return o + "</svg>";
+  }
+  function s5() {
+    return open() + t(400, 58, "Learning is a loop", 36, "#fff", 0.1) +
+      '<circle class="a spin" cx="200" cy="250" r="96" fill="none" stroke="#5f80c6" stroke-width="4" stroke-dasharray="14 12"/>' +
+      r(150, 136, 100, 40, "#2754d8", 0.4, { rx: 20 }) + t(200, 163, "1 Guess", 19, "#fff", 0.5) +
+      r(238, 288, 112, 40, "#2754d8", 1.2, { rx: 20 }) + t(294, 315, "2 Compare", 19, "#fff", 1.3) +
+      r(50, 288, 106, 40, "#2754d8", 2.0, { rx: 20 }) + t(103, 315, "3 Adjust", 19, "#fff", 2.1) +
+      t(200, 258, "repeat", 20, "#98b2ea", 2.6, { w: 600 }) +
+      r(450, 110, 310, 270, "#0a1226", 0.6, { stroke: "#5f80c6", rx: 12 }) +
+      '<path class="a up" style="--d:.9s" d="M480 150V350H735" stroke="#98b2ea" stroke-width="3" fill="none"/>' +
+      '<path class="a draw" style="--d:1.4s" pathLength="700" d="M490 162C540 255 600 330 735 342" stroke="#5ee6ff" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      t(605, 140, "Mistakes shrink with practice", 18, "#5ee6ff", 1.0) + t(612, 374, "More training", 16, "#98b2ea", 1.1, { w: 600 }) + "</svg>";
+  }
+  function s6() {
+    var L = [[140, 3], [300, 4], [500, 4], [660, 2]], pos = [], o = open(), i, j, k;
+    L.forEach(function (c) { var col = []; for (j = 0; j < c[1]; j++) col.push([c[0], 232 + (j - (c[1] - 1) / 2) * 64]); pos.push(col); });
+    o += t(400, 56, "A neural network", 36, "#fff", 0.1) + t(400, 98, "Each connection has a weight, and training adjusts those weights", 18, "#dce7fb", 0.4, { w: 600 });
+    for (i = 0; i < 3; i++) pos[i].forEach(function (a) { pos[i + 1].forEach(function (b) { o += '<line class="a up" style="--d:' + (0.6 + i * 0.3) + 's" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#5f80c6" stroke-width="2" stroke-opacity=".55"/>'; }); });
+    pos.forEach(function (col, li) {
+      col.forEach(function (p) {
+        o += '<circle class="a pop" style="--d:' + (0.5 + li * 0.3) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="' + (li === 3 ? "#e8a317" : "#2754d8") + '" stroke="#dce7fb" stroke-width="3"/>';
+        o += '<circle class="a pulse" style="--d:' + (1.4 + li * 0.7) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="#5ee6ff"/>';
+      });
+    });
+    return o + t(140, 410, "Input", 19, "#98b2ea", 0.9, { w: 600 }) + t(400, 410, "Hidden layers", 19, "#98b2ea", 0.9, { w: 600 }) + t(660, 410, "Output", 19, "#98b2ea", 0.9, { w: 600 }) + "</svg>";
+  }
+  function s7() {
+    function row(y, text, badge, fill, d) {
+      return r(40, y, 250, 90, "#fff", d, { rx: 12 }) + t(165, y + 54, text, 19, "#0f1c36", d + 0.1) +
+        arrow(300, 350, y + 45, d + 0.5) + r(358, y + 10, 130, 70, "#2754d8", d + 0.9) + t(423, y + 53, "Model", 24, "#fff", d + 1.0) +
+        arrow(498, 540, y + 45, d + 1.4) + r(548, y + 10, 220, 70, fill, d + 1.8) + t(658, y + 56, badge, 30, "#fff", d + 1.9);
+    }
+    return open() + t(400, 58, "Using the trained model", 36, "#fff", 0.1) + t(165, 98, "A new email", 16, "#98b2ea", 0.3, { w: 600 }) +
+      row(110, "Claim your free prize now", "SPAM", "#e5484d", 0.4) + row(250, "See you at the meeting", "NOT SPAM", "#2e8b57", 3.2) +
+      t(400, 400, "It combines the clues from every word and makes a prediction", 20, "#98b2ea", 6.2, { w: 600 }) + "</svg>";
+  }
+  function s8() {
+    var items = ["AI learns patterns from examples.", "More varied data usually means better results.", "Models can be wrong or biased, so always check."], o = open() + t(400, 72, "Key takeaways", 40, "#fff", 0.1);
+    items.forEach(function (x, k) { var y = 150 + k * 90, d = 0.6 + k * 0.9; o += '<circle class="a pop" style="--d:' + d + 's" cx="110" cy="' + y + '" r="27" fill="#2754d8"/>' + t(110, y + 10, k + 1, 28, "#fff", d + 0.1) + t(160, y + 10, x, 25, "#fff", d + 0.2, { anchor: "start", w: 600 }); });
+    return o + t(400, 415, "Thanks for watching!", 32, "#5ee6ff", 3.8) + "</svg>";
+  }
+
+  var SC = [
+    { t: "Welcome", draw: s1, n: "Hi! In this short lesson, you will see how a computer can learn from examples instead of following rules written by a person. We will use one simple problem: telling spam email from normal email." },
+    { t: "Traditional programming", draw: s2, n: "In traditional programming, a person writes the rules. The computer takes the data, follows the rules, and produces answers. For spam, a programmer might write: if the message contains free prize, mark it as spam. That works for simple cases, but nobody can write a rule for every trick." },
+    { t: "Machine learning flips it", draw: s3, n: "Machine learning flips this around. We give the computer many examples together with the right answers. Here, they are emails already labeled spam or not spam. The computer works out the rules by itself, and those learned rules are called a model." },
+    { t: "Learning from patterns", draw: s4, n: "From the labeled examples, the model notices patterns. Words like free and prize show up mostly in spam, so they get a strong spam score. Words like meeting and homework show up in normal email, so they push the other way." },
+    { t: "Learning is a loop", draw: s5, n: "Learning happens through a loop. The model makes a guess, compares it with the correct answer, measures how wrong it was, and adjusts its numbers a little. After thousands of repeats, the mistakes shrink." },
+    { t: "A neural network", draw: s6, n: "Deep learning uses a neural network, which is many layers of simple units. Each connection has a weight, and training adjusts those weights. The same idea powers image recognition and large language models, just on a much bigger scale." },
+    { t: "Using the model", draw: s7, n: "After training, we can show the model a new message it has never seen. It combines the clues from every word and makes a prediction, such as spam or not spam. These two results are just an illustration." },
+    { t: "Key takeaways", draw: s8, n: "To sum up. Machine learning finds patterns in examples instead of following hand-written rules. More varied data usually means better results. And because models can be wrong or biased, people should always check the results. Thanks for watching!" }
+  ];
+
+  /* ---- build scenes, dots, transcript ---- */
+  var big = $("tvBig"), cap = $("tvCap"), fill = $("tvFill"), dots = $("tvDots"), count = $("tvCount");
+  var btnPlay = $("tvPlay"), btnPrev = $("tvPrev"), btnNext = $("tvNext"), btnVoice = $("tvVoice"), btnCc = $("tvCc");
+  var synth = ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) ? window.speechSynthesis : null;
+  SC.forEach(function (sc, i) {
+    var d = document.createElement("div"); d.className = "scene"; d.setAttribute("aria-hidden", "true"); d.innerHTML = sc.draw(); stage.insertBefore(d, big); sc.el = d;
+    var b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", "Go to scene " + (i + 1) + ": " + sc.t);
+    b.addEventListener("click", function () { go(i); if (!started) begin(false); }); dots.appendChild(b); sc.dot = b;
+    var li = document.createElement("li"); li.textContent = sc.n; $("tvTranscript").appendChild(li);
+  });
+  if (!synth) { btnVoice.textContent = "Narration: not supported"; btnVoice.disabled = true; btnVoice.setAttribute("aria-pressed", "false"); }
+
+  /* ---- player state ---- */
+  var idx = 0, playing = false, started = false, finished = false, narrate = !!synth, run = 0, timer = null, guard = null;
+
+  function stopAudio() { run++; clearTimeout(timer); clearTimeout(guard); if (synth) synth.cancel(); }
+  function render() {
+    SC.forEach(function (sc, k) { sc.el.classList.toggle("on", k === idx); sc.dot.className = k === idx ? "on" : (k < idx ? "past" : ""); sc.dot.setAttribute("aria-current", k === idx ? "step" : "false"); });
+    cap.textContent = SC[idx].n; fill.style.width = ((idx + 1) / SC.length * 100) + "%";
+    count.textContent = "Scene " + (idx + 1) + " of " + SC.length + ": " + SC[idx].t;
+    btnPrev.disabled = idx === 0; btnNext.disabled = idx === SC.length - 1;
+    btnPlay.textContent = playing ? "Pause" : (finished ? "Replay" : (started ? "Play" : "Play"));
+  }
+  function advance(token) {
+    if (token !== run || !playing) return;
+    if (idx < SC.length - 1) { idx++; render(); startScene(); } else { playing = false; finished = true; stopAudio(); render(); }
+  }
+  function startScene() {
+    stopAudio();
+    var token = run, words = SC[idx].n.split(/\s+/).length, est = words / 2.4 + 1.5, t0 = Date.now();
+    function finish() { clearTimeout(guard); timer = setTimeout(function () { advance(token); }, Math.max(0, est * 600 - (Date.now() - t0))); }
+    if (narrate && synth) {
+      var parts = SC[idx].n.match(/[^.!?]+[.!?]+/g) || [SC[idx].n], k = 0;
+      guard = setTimeout(function () { advance(token); }, (est * 1.8 + 3) * 1000);
+      (function next() {
+        if (token !== run) return;
+        if (k >= parts.length) { finish(); return; }
+        var u = new SpeechSynthesisUtterance(parts[k++].trim()); u.lang = "en-US"; u.rate = 1;
+        u.onend = next; u.onerror = function () { if (token === run) next(); };
+        synth.speak(u);
+      })();
+    } else {
+      timer = setTimeout(function () { advance(token); }, est * 1000 + 1500);
+    }
+  }
+  function go(i) { idx = Math.max(0, Math.min(SC.length - 1, i)); finished = false; render(); if (playing) startScene(); else stopAudio(); }
+  function begin(fromStart) { started = true; big.hidden = true; if (fromStart) idx = 0; finished = false; playing = true; render(); startScene(); }
+  function pause() { playing = false; stopAudio(); render(); }
+
+  big.addEventListener("click", function () { begin(true); });
+  btnPlay.addEventListener("click", function () { if (playing) pause(); else if (finished) begin(true); else begin(false); });
+  btnPrev.addEventListener("click", function () { go(idx - 1); });
+  btnNext.addEventListener("click", function () { go(idx + 1); });
+  btnVoice.addEventListener("click", function () { if (!synth) return; narrate = !narrate; btnVoice.textContent = "Narration: " + (narrate ? "On" : "Off"); btnVoice.setAttribute("aria-pressed", narrate ? "true" : "false"); if (playing) startScene(); });
+  btnCc.addEventListener("click", function () { var off = cap.classList.toggle("off"); btnCc.textContent = "Captions: " + (off ? "Off" : "On"); btnCc.setAttribute("aria-pressed", off ? "false" : "true"); });
+
+  // stop when the visitor leaves this part of the site or the tab
+  window.addEventListener("hashchange", function () { var part = document.getElementById("part-9"); if (playing && part && !part.classList.contains("on")) pause(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && playing) pause(); });
+  window.addEventListener("pagehide", stopAudio);
+
+  render();
 })();
 </script>
 </body>
