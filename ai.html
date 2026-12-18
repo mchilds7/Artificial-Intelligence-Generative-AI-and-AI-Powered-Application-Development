@@ -695,7 +695,8 @@
   .tvbig { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 800 1.3rem var(--head); background: var(--cobalt); color: #fff; border: 0; border-radius: 999px; padding: .9rem 2rem; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
   .tvbig:hover { background: #3a66ee; }
   .tvbig[hidden] { display: none; }
-  .tvcap { background: #07102a; color: #fff; padding: .8rem 1.1rem; min-height: 5.2rem; font-size: 1.02rem; line-height: 1.55; }
+  .tvmeta { font-size: 1rem; margin: .5rem 0; }
+  .tvcap { background: #07102a; color: #fff; padding: .8rem 1.1rem; min-height: 7.6rem; font-size: 1.02rem; line-height: 1.55; }
   .tvcap.off { color: transparent; user-select: none; }
   .tvprog { height: 5px; background: #1b2b4d; }
   .tvprog i { display: block; height: 100%; width: 0; background: #5ee6ff; transition: width .4s; }
@@ -2819,8 +2820,9 @@
         <!-- ===== AI-assisted teaching video ===== -->
     <section class="concept" id="vid-teaching" aria-labelledby="h-vt">
       <h2 id="h-vt">AI-Assisted Teaching Video: How Does a Machine Learn?</h2>
-      <p class="definition">A short animated lesson that teaches how machine learning differs from traditional programming, using spam email as the example. It plays right here on the page with narration and captions.</p>
+      <p class="definition">An animated lesson that teaches how machine learning works, from how it differs from traditional programming to neural networks, language models, and responsible use, using spam email as the main example. It plays right here on the page with narration and captions.</p>
 
+      <p class="tvmeta"><b>Length:</b> <span id="tvLen"></span> &nbsp;|&nbsp; <span id="tvScenes"></span> &nbsp;|&nbsp; narration and captions</p>
       <div class="tv" id="tv" role="region" aria-label="AI-assisted teaching video: How does a machine learn?">
         <div class="tvstage" id="tvStage">
           <button type="button" class="tvbig" id="tvBig">Play lesson</button>
@@ -2842,7 +2844,7 @@
         <div class="fig">
           <h4 style="margin-top:0">How this video was made with AI</h4>
           <ul class="plain">
-            <li><b>Script and storyboard:</b> I used Claude to plan the eight scenes and write the narration.</li>
+            <li><b>Script and storyboard:</b> I used Claude to plan the fifteen scenes and write the narration.</li>
             <li><b>Visuals:</b> Claude helped me code the animated diagrams as SVG and CSS, and the player in JavaScript.</li>
             <li><b>Narration:</b> read aloud by your browser's built-in text-to-speech voice, so it may sound different on different devices.</li>
           </ul>
@@ -4382,8 +4384,11 @@
 <script>
 /* =====================================================================
    AI-assisted teaching video: "How does a machine learn?"
-   Eight animated scenes with captions and optional narration
+   Fifteen animated scenes with captions and optional narration
    (the browser's built-in text-to-speech voice).
+   Each scene is held on screen for at least as long as its narration
+   would take at a normal speaking pace, so the lesson always runs
+   longer than five minutes.
    ===================================================================== */
 (function () {
   "use strict";
@@ -4404,6 +4409,9 @@
   function arrow(x1, x2, y, d) {
     return '<path class="a up" style="--d:' + d + 's" d="M' + x1 + " " + y + "H" + (x2 - 6) + "M" + (x2 - 16) + " " + (y - 10) + "L" + x2 + " " + y + "L" + (x2 - 16) + " " + (y + 10) + '" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   }
+  function down(x, y1, y2, d) {
+    return '<path class="a up" style="--d:' + d + 's" d="M' + x + " " + y1 + "V" + (y2 - 6) + "M" + (x - 10) + " " + (y2 - 16) + "L" + x + " " + y2 + "L" + (x + 10) + " " + (y2 - 16) + '" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
   function box(x, y, w, h, fill, label, sub, d, dark) {
     var c = dark ? "#0f1c36" : "#fff";
     return r(x, y, w, h, fill, d) + t(x + w / 2, y + h / 2 - (sub ? 4 : -9), label, 28, c, d + 0.15) + (sub ? t(x + w / 2, y + h / 2 + 24, sub, 16, c, d + 0.25, { w: 600 }) : "");
@@ -4414,15 +4422,25 @@
   function tag(x, y, label, fill, d) {
     return r(x, y, 96, 30, fill, d + 0.3, { rx: 15 }) + t(x + 48, y + 21, label, 16, "#fff", d + 0.4);
   }
+  function check(cx, cy, d, fill) {
+    return '<circle class="a pop" style="--d:' + d + 's" cx="' + cx + '" cy="' + cy + '" r="26" fill="' + (fill || "#2e8b57") + '"/><path class="a pop" style="--d:' + (d + 0.1) + 's" d="M' + (cx - 11) + " " + cy + "L" + (cx - 3) + " " + (cy + 9) + "L" + (cx + 12) + " " + (cy - 10) + '" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
 
-  /* ---- the eight scenes ---- */
-  function s1() {
+  /* ---- the fifteen scenes ---- */
+  function sWelcome() {
     return open() +
       '<g class="a pop" style="--d:.1s"><rect x="340" y="70" width="120" height="120" rx="26" fill="#dce7fb"/><rect x="360" y="90" width="80" height="80" rx="18" fill="#98b2ea"/><rect x="378" y="108" width="44" height="44" rx="12" fill="#5f80c6"/><rect x="392" y="122" width="16" height="16" rx="6" fill="#fff"/></g>' +
-      t(400, 265, "How does a machine learn?", 46, "#fff", 0.5) + t(400, 315, "A short AI-assisted lesson", 24, "#98b2ea", 0.9) +
+      t(400, 265, "How does a machine learn?", 46, "#fff", 0.5) + t(400, 315, "An AI-assisted lesson", 24, "#98b2ea", 0.9) +
       t(400, 378, "From hand-written rules to learning from examples", 19, "#dce7fb", 1.3, { w: 600 }) + "</svg>";
   }
-  function s2() {
+  function sBigPicture() {
+    return open() + t(400, 58, "Where does machine learning fit?", 34, "#fff", 0.1) +
+      r(90, 84, 620, 330, "#1a3566", 0.3, { stroke: "#98b2ea" }) + t(115, 120, "Artificial intelligence", 22, "#dce7fb", 0.5, { anchor: "start" }) +
+      r(130, 142, 540, 250, "#234a8f", 1.3, { stroke: "#98b2ea" }) + t(155, 177, "Machine learning", 22, "#dce7fb", 1.5, { anchor: "start" }) +
+      r(170, 200, 460, 170, "#2f63c0", 2.3, { stroke: "#dce7fb" }) + t(195, 235, "Deep learning", 22, "#fff", 2.5, { anchor: "start" }) +
+      r(210, 258, 380, 92, "#5f80c6", 3.3, { stroke: "#fff" }) + t(400, 314, "Generative AI", 28, "#fff", 3.5) + "</svg>";
+  }
+  function sTraditional() {
     return open() + t(400, 66, "Traditional programming", 36, "#fff", 0.1) +
       box(60, 140, 190, 100, "#2754d8", "Data", "for example, an email", 0.3) + t(285, 205, "+", 46, "#fff", 0.7) +
       box(320, 140, 190, 100, "#e8a317", "Rules", "written by a person", 0.9, true) + arrow(522, 572, 190, 1.4) +
@@ -4431,7 +4449,7 @@
       t(200, 335, 'if the message contains "free prize":', 21, "#5ee6ff", 2.7, { anchor: "start", mono: true, w: 500 }) +
       t(236, 376, "mark it as SPAM", 21, "#ff9aa0", 3.2, { anchor: "start", mono: true, w: 500 }) + "</svg>";
   }
-  function s3() {
+  function sFlip() {
     return open() + t(400, 66, "Machine learning flips it around", 36, "#fff", 0.1) +
       box(50, 130, 180, 96, "#2754d8", "Data", "many emails", 0.3) + t(256, 192, "+", 46, "#fff", 0.7) +
       box(284, 130, 180, 96, "#2e8b57", "Answers", "the labels", 0.9) + arrow(478, 528, 178, 1.5) +
@@ -4440,7 +4458,7 @@
       envelope(80, 300, 2.5) + envelope(260, 300, 2.8) + envelope(440, 300, 3.1) + envelope(620, 300, 3.4) +
       tag(80, 378, "Spam", "#e5484d", 2.5) + tag(260, 378, "Not spam", "#2e8b57", 2.8) + tag(440, 378, "Spam", "#e5484d", 3.1) + tag(620, 378, "Not spam", "#2e8b57", 3.4) + "</svg>";
   }
-  function s4() {
+  function sPatterns() {
     var rows = [["free", 280, "R"], ["meeting", 220, "L"], ["prize", 230, "R"], ["homework", 190, "L"], ["winner", 180, "R"], ["tomorrow", 130, "L"]], o = open();
     o += t(400, 58, "Learning from patterns", 36, "#fff", 0.1) + t(235, 104, "Looks normal", 18, "#7be0a0", 0.3) + t(640, 104, "Looks like spam", 18, "#ff9aa0", 0.3);
     o += '<rect class="a up" style="--d:.3s" x="428" y="118" width="4" height="310" fill="#5f80c6"/>';
@@ -4451,7 +4469,7 @@
     });
     return o + "</svg>";
   }
-  function s5() {
+  function sLoop() {
     return open() + t(400, 58, "Learning is a loop", 36, "#fff", 0.1) +
       '<circle class="a spin" cx="200" cy="250" r="96" fill="none" stroke="#5f80c6" stroke-width="4" stroke-dasharray="14 12"/>' +
       r(150, 136, 100, 40, "#2754d8", 0.4, { rx: 20 }) + t(200, 163, "1 Guess", 19, "#fff", 0.5) +
@@ -4463,8 +4481,28 @@
       '<path class="a draw" style="--d:1.4s" pathLength="700" d="M490 162C540 255 600 330 735 342" stroke="#5ee6ff" stroke-width="6" fill="none" stroke-linecap="round"/>' +
       t(605, 140, "Mistakes shrink with practice", 18, "#5ee6ff", 1.0) + t(612, 374, "More training", 16, "#98b2ea", 1.1, { w: 600 }) + "</svg>";
   }
-  function s6() {
-    var L = [[140, 3], [300, 4], [500, 4], [660, 2]], pos = [], o = open(), i, j, k;
+  function sThreeWays() {
+    function card(x, fill, dark, head, l1, l2, ex, d) {
+      var c = dark ? "#0f1c36" : "#fff";
+      return r(x, 110, 225, 290, fill, d) + t(x + 112, 160, head, 25, c, d + 0.2) + t(x + 112, 204, l1, 18, c, d + 0.4, { w: 600 }) + t(x + 112, 230, l2, 18, c, d + 0.5, { w: 600 }) +
+        '<rect class="a up" style="--d:' + (d + 0.6) + 's" x="' + (x + 25) + '" y="262" width="175" height="3" fill="' + c + '" opacity=".5"/>' + t(x + 112, 300, "Example", 15, c, d + 0.7, { w: 600 }) + t(x + 112, 338, ex, 21, c, d + 0.8);
+    }
+    return open() + t(400, 62, "Three ways machines learn", 36, "#fff", 0.1) +
+      card(30, "#2754d8", false, "Supervised", "Learns from labeled", "examples", "spam filter", 0.4) +
+      card(287, "#2e8b57", false, "Unsupervised", "Finds hidden groups in", "unlabeled data", "customer groups", 1.6) +
+      card(545, "#e8a317", true, "Reinforcement", "Learns by trial and", "error with rewards", "game-playing AI", 2.8) + "</svg>";
+  }
+  function sTrainTest() {
+    var o = open() + t(400, 58, "Training data and test data", 36, "#fff", 0.1), k;
+    for (k = 0; k < 10; k++) o += r(100 + k * 60, 100, 44, 44, k < 8 ? "#2754d8" : "#e8a317", 0.3 + k * 0.1, { rx: 8 });
+    o += t(332, 178, "Training data: the model learns from these", 17, "#98b2ea", 1.5, { w: 600 }) + t(632, 178, "Test data: held back", 17, "#ffd27a", 1.7, { w: 600 });
+    o += down(332, 192, 250, 2.0) + box(240, 258, 184, 74, "#2754d8", "Model", "learns the patterns", 2.3) +
+      arrow(432, 520, 295, 3.0) + down(632, 192, 250, 3.4) + box(530, 258, 230, 74, "#2e8b57", "Check accuracy", "on unseen messages", 3.6) +
+      t(400, 400, "If it only works on the training data, it has memorized instead of learned", 19, "#dce7fb", 4.6, { w: 600 }) + "</svg>";
+    return o;
+  }
+  function sNetwork() {
+    var L = [[140, 3], [300, 4], [500, 4], [660, 2]], pos = [], o = open(), i, j;
     L.forEach(function (c) { var col = []; for (j = 0; j < c[1]; j++) col.push([c[0], 232 + (j - (c[1] - 1) / 2) * 64]); pos.push(col); });
     o += t(400, 56, "A neural network", 36, "#fff", 0.1) + t(400, 98, "Each connection has a weight, and training adjusts those weights", 18, "#dce7fb", 0.4, { w: 600 });
     for (i = 0; i < 3; i++) pos[i].forEach(function (a) { pos[i + 1].forEach(function (b) { o += '<line class="a up" style="--d:' + (0.6 + i * 0.3) + 's" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#5f80c6" stroke-width="2" stroke-opacity=".55"/>'; }); });
@@ -4476,7 +4514,16 @@
     });
     return o + t(140, 410, "Input", 19, "#98b2ea", 0.9, { w: 600 }) + t(400, 410, "Hidden layers", 19, "#98b2ea", 0.9, { w: 600 }) + t(660, 410, "Output", 19, "#98b2ea", 0.9, { w: 600 }) + "</svg>";
   }
-  function s7() {
+  function sNextWord() {
+    var rows = [["mat", 372, "62%"], ["sofa", 126, "21%"], ["roof", 54, "9%"], ["moon", 8, "1%"]], o = open();
+    o += t(400, 58, "How language models write", 36, "#fff", 0.1) + t(400, 130, "The cat sat on the ____", 38, "#fff", 0.5, { mono: true, w: 500 });
+    rows.forEach(function (w, k) {
+      var y = 178 + k * 52, d = 1.6 + k * 0.6;
+      o += t(250, y + 24, w[0], 24, "#dce7fb", d - 0.1, { anchor: "end", w: 600 }) + '<rect class="a growR" style="--d:' + d + 's" x="270" y="' + y + '" width="' + w[1] + '" height="34" rx="6" fill="#5ee6ff"/>' + t(280 + w[1], y + 25, w[2], 20, "#fff", d + 0.4, { anchor: "start" });
+    });
+    return o + t(400, 425, "Illustrative probabilities for the next word", 17, "#98b2ea", 4.2, { w: 600 }) + "</svg>";
+  }
+  function sUsing() {
     function row(y, text, badge, fill, d) {
       return r(40, y, 250, 90, "#fff", d, { rx: 12 }) + t(165, y + 54, text, 19, "#0f1c36", d + 0.1) +
         arrow(300, 350, y + 45, d + 0.5) + r(358, y + 10, 130, 70, "#2754d8", d + 0.9) + t(423, y + 53, "Model", 24, "#fff", d + 1.0) +
@@ -4486,22 +4533,61 @@
       row(110, "Claim your free prize now", "SPAM", "#e5484d", 0.4) + row(250, "See you at the meeting", "NOT SPAM", "#2e8b57", 3.2) +
       t(400, 400, "It combines the clues from every word and makes a prediction", 20, "#98b2ea", 6.2, { w: 600 }) + "</svg>";
   }
-  function s8() {
-    var items = ["AI learns patterns from examples.", "More varied data usually means better results.", "Models can be wrong or biased, so always check."], o = open() + t(400, 72, "Key takeaways", 40, "#fff", 0.1);
-    items.forEach(function (x, k) { var y = 150 + k * 90, d = 0.6 + k * 0.9; o += '<circle class="a pop" style="--d:' + d + 's" cx="110" cy="' + y + '" r="27" fill="#2754d8"/>' + t(110, y + 10, k + 1, 28, "#fff", d + 0.1) + t(160, y + 10, x, 25, "#fff", d + 0.2, { anchor: "start", w: 600 }); });
-    return o + t(400, 415, "Thanks for watching!", 32, "#5ee6ff", 3.8) + "</svg>";
+  function sBias() {
+    var o = open() + t(400, 58, "Garbage in, garbage out", 36, "#fff", 0.1), rr, cc;
+    o += r(40, 110, 300, 250, "#0a1226", 0.3, { stroke: "#5f80c6", rx: 12 }) + t(190, 140, "Training data", 18, "#98b2ea", 0.5, { w: 600 });
+    for (rr = 0; rr < 4; rr++) for (cc = 0; cc < 6; cc++) {
+      var rare = (rr === 3 && cc === 5) || (rr === 1 && cc === 2);
+      o += '<circle class="a pop" style="--d:' + (0.7 + (rr * 6 + cc) * 0.06) + 's" cx="' + (80 + cc * 44) + '" cy="' + (180 + rr * 44) + '" r="15" fill="' + (rare ? "#e8a317" : "#2754d8") + '"/>';
+    }
+    o += t(190, 345, "One group barely appears", 16, "#ffd27a", 2.4, { w: 600 }) + arrow(348, 382, 235, 2.6) + box(386, 195, 110, 80, "#2754d8", "Model", "", 2.9) + arrow(504, 548, 235, 3.4);
+    o += r(556, 110, 215, 250, "#0a1226", 3.7, { stroke: "#5f80c6", rx: 12 }) + check(592, 160, 4.0) + t(702, 156, "Works well for", 17, "#fff", 4.1, { w: 600 }) + t(702, 178, "common cases", 17, "#fff", 4.15, { w: 600 }) +
+      '<circle class="a pop" style="--d:4.8s" cx="592" cy="270" r="26" fill="#e5484d"/><path class="a pop" style="--d:4.9s" d="M580 258L604 282M604 258L580 282" stroke="#fff" stroke-width="6" stroke-linecap="round"/>' + t(702, 266, "More errors for", 17, "#fff", 4.9, { w: 600 }) + t(702, 288, "the rare group", 17, "#fff", 4.95, { w: 600 });
+    return o + t(400, 410, "A model can only be as fair as the data it learns from", 20, "#98b2ea", 5.5, { w: 600 }) + "</svg>";
+  }
+  function sWorld() {
+    function tile(x, y, head, line, icon, d) {
+      return r(x, y, 340, 140, "#18366b", d, { stroke: "#5f80c6", rx: 14 }) + '<g class="a pop" style="--d:' + (d + 0.2) + 's">' + icon(x + 60, y + 70) + "</g>" + t(x + 118, y + 62, head, 25, "#fff", d + 0.3, { anchor: "start" }) + t(x + 118, y + 94, line, 17, "#dce7fb", d + 0.4, { anchor: "start", w: 600 });
+    }
+    function cross(cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#e5484d"/><path d="M' + cx + " " + (cy - 18) + "V" + (cy + 18) + "M" + (cx - 18) + " " + cy + "H" + (cx + 18) + '" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'; }
+    function factory(cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#e8a317"/><path d="M' + (cx - 20) + " " + (cy + 16) + "V" + (cy - 4) + "L" + (cx - 6) + " " + (cy - 14) + "V" + (cy - 4) + "L" + (cx + 8) + " " + (cy - 14) + "V" + (cy - 4) + "L" + (cx + 20) + " " + (cy - 4) + "V" + (cy + 16) + 'Z" fill="#0f1c36"/>'; }
+    function car(cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#2754d8"/><rect x="' + (cx - 22) + '" y="' + (cy - 4) + '" width="44" height="16" rx="5" fill="#fff"/><path d="M' + (cx - 14) + " " + (cy - 4) + "L" + (cx - 8) + " " + (cy - 15) + "H" + (cx + 8) + "L" + (cx + 14) + " " + (cy - 4) + 'Z" fill="#fff"/><circle cx="' + (cx - 12) + '" cy="' + (cy + 13) + '" r="5" fill="#0f1c36"/><circle cx="' + (cx + 12) + '" cy="' + (cy + 13) + '" r="5" fill="#0f1c36"/>'; }
+    function book(cx, cy) { return '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#2e8b57"/><path d="M' + (cx - 20) + " " + (cy - 12) + "H" + (cx - 2) + "V" + (cy + 14) + "H" + (cx - 20) + "ZM" + (cx + 2) + " " + (cy - 12) + "H" + (cx + 20) + "V" + (cy + 14) + "H" + (cx + 2) + 'Z" fill="#fff"/>'; }
+    return open() + t(400, 58, "AI in the real world", 36, "#fff", 0.1) +
+      tile(50, 95, "Healthcare", "Spots problems in scans", cross, 0.4) + tile(410, 95, "Factories", "Predicts machine failures", factory, 1.4) +
+      tile(50, 255, "Vehicles", "Helps cars see the road", car, 2.4) + tile(410, 255, "Schools", "Gives personal practice", book, 3.4) + "</svg>";
+  }
+  function sCharge() {
+    var items = ["Check facts with trusted sources.", "Protect private and personal data.", "Ask whether the results could be biased.", "Let a person make the final decision."], o = open() + t(400, 62, "Stay in charge of AI", 38, "#fff", 0.1);
+    items.forEach(function (x, k) { var y = 150 + k * 78, d = 0.6 + k * 0.9; o += check(110, y, d) + t(160, y + 9, x, 26, "#fff", d + 0.2, { anchor: "start", w: 600 }); });
+    return o + "</svg>";
+  }
+  function sSummary() {
+    var items = ["Machine learning finds patterns in examples.", "Learning is a loop: guess, compare, adjust.", "Fair, varied data gives better results.", "Models can be wrong, so always check."], o = open() + t(400, 66, "Key takeaways", 40, "#fff", 0.1);
+    items.forEach(function (x, k) { var y = 140 + k * 70, d = 0.6 + k * 0.9; o += '<circle class="a pop" style="--d:' + d + 's" cx="110" cy="' + y + '" r="25" fill="#2754d8"/>' + t(110, y + 9, k + 1, 26, "#fff", d + 0.1) + t(160, y + 9, x, 25, "#fff", d + 0.2, { anchor: "start", w: 600 }); });
+    return o + t(400, 425, "Thanks for watching!", 32, "#5ee6ff", 4.4) + "</svg>";
   }
 
   var SC = [
-    { t: "Welcome", draw: s1, n: "Hi! In this short lesson, you will see how a computer can learn from examples instead of following rules written by a person. We will use one simple problem: telling spam email from normal email." },
-    { t: "Traditional programming", draw: s2, n: "In traditional programming, a person writes the rules. The computer takes the data, follows the rules, and produces answers. For spam, a programmer might write: if the message contains free prize, mark it as spam. That works for simple cases, but nobody can write a rule for every trick." },
-    { t: "Machine learning flips it", draw: s3, n: "Machine learning flips this around. We give the computer many examples together with the right answers. Here, they are emails already labeled spam or not spam. The computer works out the rules by itself, and those learned rules are called a model." },
-    { t: "Learning from patterns", draw: s4, n: "From the labeled examples, the model notices patterns. Words like free and prize show up mostly in spam, so they get a strong spam score. Words like meeting and homework show up in normal email, so they push the other way." },
-    { t: "Learning is a loop", draw: s5, n: "Learning happens through a loop. The model makes a guess, compares it with the correct answer, measures how wrong it was, and adjusts its numbers a little. After thousands of repeats, the mistakes shrink." },
-    { t: "A neural network", draw: s6, n: "Deep learning uses a neural network, which is many layers of simple units. Each connection has a weight, and training adjusts those weights. The same idea powers image recognition and large language models, just on a much bigger scale." },
-    { t: "Using the model", draw: s7, n: "After training, we can show the model a new message it has never seen. It combines the clues from every word and makes a prediction, such as spam or not spam. These two results are just an illustration." },
-    { t: "Key takeaways", draw: s8, n: "To sum up. Machine learning finds patterns in examples instead of following hand-written rules. More varied data usually means better results. And because models can be wrong or biased, people should always check the results. Thanks for watching!" }
+    { t: "Welcome", draw: sWelcome, n: "Hi, and welcome! In this lesson, you will learn how a computer can learn from examples instead of following rules written by a person. We will build up the idea step by step, using one simple problem: telling spam email from normal email. By the end, you will also see how bigger AI systems, like chatbots, build on the same idea." },
+    { t: "The big picture", draw: sBigPicture, n: "First, the big picture. Artificial intelligence is the broad field of making computers do tasks that normally need human intelligence. Machine learning is one part of it, where computers learn patterns from data. Deep learning is a part of machine learning that uses many-layered neural networks. And generative AI, which creates new text, images, and more, is built with deep learning." },
+    { t: "Traditional programming", draw: sTraditional, n: "Now let's compare two approaches. In traditional programming, a person writes the rules. The computer takes the data, follows those rules, and produces answers. For spam, a programmer might write: if the message contains free prize, mark it as spam. That works for simple cases, but spammers keep changing their tricks, and nobody can write a rule for every possible message." },
+    { t: "Machine learning flips it", draw: sFlip, n: "Machine learning flips this around. Instead of writing rules, we give the computer many examples together with the right answers. Here, those are emails that people have already labeled as spam or not spam. The computer studies them and works out the rules by itself. Those learned rules are stored in something called a model." },
+    { t: "Learning from patterns", draw: sPatterns, n: "So what does the model actually learn? It notices patterns. Words like free and prize appear mostly in spam, so they get a strong spam score. Words like meeting and homework appear mostly in normal email, so they push the other way. The more examples the model sees, the better its sense of these patterns becomes." },
+    { t: "Learning is a loop", draw: sLoop, n: "Learning happens through a loop. First, the model makes a guess. Second, it compares that guess with the correct answer and measures how wrong it was. Third, it adjusts its internal numbers a little to do better next time. After thousands of repeats, the mistakes shrink, which is what the curve on the right shows." },
+    { t: "Three ways to learn", draw: sThreeWays, n: "There are three main ways machines learn. In supervised learning, the data comes with answers, like our labeled emails. In unsupervised learning, there are no answers, and the computer looks for hidden groups, such as customers who shop in similar ways. In reinforcement learning, a program learns by trial and error, earning rewards for good actions, like a game-playing AI." },
+    { t: "Training and test data", draw: sTrainTest, n: "To know whether a model really learned, we hold some data back. Most of the examples are used for training. The rest, called test data, are kept secret until the end. We then check how well the model does on messages it has never seen. If it only works on the training data, it has memorized, not learned." },
+    { t: "A neural network", draw: sNetwork, n: "Many modern models are neural networks, built from layers of simple units. Each connection between units has a weight, and training is the process of adjusting those weights. A network with many layers is what we call deep learning. The same idea powers image recognition, speech recognition, and large language models, just on a much bigger scale." },
+    { t: "How language models write", draw: sNextWord, n: "Large language models, the technology behind many chatbots, use the same learning idea on text. During training, they read huge amounts of writing and learn to predict the next word. Given the cat sat on the, the model rates every possible next word. It picks a likely one, then repeats, and that is how whole sentences appear. The percentages on screen are only an illustration." },
+    { t: "Using the model", draw: sUsing, n: "After training, we can show the model a message it has never seen. It combines the clues from every word and makes a prediction, such as spam or not spam. These two results are just an illustration. In real systems, predictions come with a level of confidence, because the model can be wrong." },
+    { t: "Garbage in, garbage out", draw: sBias, n: "A model can only learn from the data it is given. If the training data leaves out some groups, or reflects unfair decisions from the past, the model can repeat those problems. It may work well for common cases and make more mistakes for groups that were barely included. That is why people say: garbage in, garbage out." },
+    { t: "AI in the real world", draw: sWorld, n: "You can already see these ideas at work in the real world. In healthcare, models help spot problems in medical scans. In factories, they predict when a machine is about to fail. In vehicles, they help cars see the road. And in schools, AI tutors can give each student practice that fits their level." },
+    { t: "Stay in charge", draw: sCharge, n: "Using AI well means staying in charge. Check important facts against trusted sources, because AI can sound confident and still be wrong. Protect private and personal data. Ask whether the results could be biased. And let a person make the final decision whenever the stakes are high." },
+    { t: "Key takeaways", draw: sSummary, n: "To sum up. Machine learning finds patterns in examples instead of following hand-written rules. Learning is a loop of guessing, comparing, and adjusting. More varied, fair data usually gives better results. And because models can be wrong or biased, people should always check the results. Thanks for watching, and keep exploring AI!" }
   ];
+
+  /* each scene stays on screen at least as long as its narration takes at a normal pace (about 150 words per minute) */
+  function holdSeconds(i) { return SC[i].n.split(/\s+/).length / 2.4 + 1.5; }
 
   /* ---- build scenes, dots, transcript ---- */
   var big = $("tvBig"), cap = $("tvCap"), fill = $("tvFill"), dots = $("tvDots"), count = $("tvCount");
@@ -4513,6 +4599,10 @@
     b.addEventListener("click", function () { go(i); if (!started) begin(false); }); dots.appendChild(b); sc.dot = b;
     var li = document.createElement("li"); li.textContent = sc.n; $("tvTranscript").appendChild(li);
   });
+  var total = 0; SC.forEach(function (sc, i) { total += holdSeconds(i); });
+  var mins = Math.floor(total / 60), secs = Math.round((total % 60) / 15) * 15; if (secs === 60) { mins++; secs = 0; }
+  if ($("tvLen")) $("tvLen").textContent = "about " + mins + " minutes" + (secs ? " " + secs + " seconds" : "");
+  if ($("tvScenes")) $("tvScenes").textContent = SC.length + " scenes";
   if (!synth) { btnVoice.textContent = "Narration: not supported"; btnVoice.disabled = true; btnVoice.setAttribute("aria-pressed", "false"); }
 
   /* ---- player state ---- */
@@ -4524,7 +4614,7 @@
     cap.textContent = SC[idx].n; fill.style.width = ((idx + 1) / SC.length * 100) + "%";
     count.textContent = "Scene " + (idx + 1) + " of " + SC.length + ": " + SC[idx].t;
     btnPrev.disabled = idx === 0; btnNext.disabled = idx === SC.length - 1;
-    btnPlay.textContent = playing ? "Pause" : (finished ? "Replay" : (started ? "Play" : "Play"));
+    btnPlay.textContent = playing ? "Pause" : (finished ? "Replay" : "Play");
   }
   function advance(token) {
     if (token !== run || !playing) return;
@@ -4532,11 +4622,11 @@
   }
   function startScene() {
     stopAudio();
-    var token = run, words = SC[idx].n.split(/\s+/).length, est = words / 2.4 + 1.5, t0 = Date.now();
-    function finish() { clearTimeout(guard); timer = setTimeout(function () { advance(token); }, Math.max(0, est * 600 - (Date.now() - t0))); }
+    var token = run, hold = holdSeconds(idx), t0 = Date.now();
+    function finish() { clearTimeout(guard); timer = setTimeout(function () { advance(token); }, Math.max(0, hold * 1000 - (Date.now() - t0))); }
     if (narrate && synth) {
       var parts = SC[idx].n.match(/[^.!?]+[.!?]+/g) || [SC[idx].n], k = 0;
-      guard = setTimeout(function () { advance(token); }, (est * 1.8 + 3) * 1000);
+      guard = setTimeout(function () { advance(token); }, (hold * 1.8 + 3) * 1000);
       (function next() {
         if (token !== run) return;
         if (k >= parts.length) { finish(); return; }
@@ -4545,7 +4635,7 @@
         synth.speak(u);
       })();
     } else {
-      timer = setTimeout(function () { advance(token); }, est * 1000 + 1500);
+      timer = setTimeout(function () { advance(token); }, hold * 1000 + 500);
     }
   }
   function go(i) { idx = Math.max(0, Math.min(SC.length - 1, i)); finished = false; render(); if (playing) startScene(); else stopAudio(); }
